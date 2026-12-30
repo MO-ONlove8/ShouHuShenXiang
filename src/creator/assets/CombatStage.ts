@@ -12,7 +12,7 @@ import { handX, handY } from './BattleHeader';
 import { ReelFlight } from './ReelFlight';
 
 type Point={x:number;y:number};
-type Burst={key:string;at:number;pos:Point;duration:number;size:number;lift:number};
+type Burst={key:string;at:number;pos:Point;duration:number;size:number;lift:number;first:number};
 // A cast outlives its hit window only in this view. No new hit, sound or targeting event.
 const emberTail = .35;
 type FireCast={id:string;bornAt:number;endAt:number;origin:Point;direction:Point;
@@ -72,14 +72,14 @@ export class CombatStage {
     private castle=0;
     private x(p:Point){return 28+3.14*p.x;}
     private y(p:Point){return this.h-300-p.y*(this.h-420)/100;}
-    private angle(p:Point){return p?-Math.atan2(p.x*314,p.y*(this.h-420))*180/Math.PI:0;}
     constructor(parent:Node,private art:StageArt,private sound:BattleSound,private damage:Damage,private hud:PlayHud,overlay:Node){
         this.arcs=new Lightning(overlay,art);
         this.valley=new Piece(parent,art,'Valley');
         this.ground=new Pool(layer(parent,'Ground'),art);
         this.army=new Pool(layer(parent,'Army'),art);
         this.firePool=new Pool(layer(overlay,'Fire'),art);
-        this.flight=new ReelFlight(new Pool(layer(overlay,'Launch'),art),new Pool(layer(parent,'Storm'),art),sound);
+        this.flight=new ReelFlight(new Pool(layer(overlay,'Launch'),art),new Pool(layer(parent,'Storm'),art),sound,
+            new Pool(hud.blessings,art));
         this.fx=new Pool(layer(parent,'Effects'),art);
         this.bars=panel(overlay,'Health');
     }
@@ -103,11 +103,11 @@ export class CombatStage {
     private emit(name:string,t:number,now:number,kind=name):void {
         this.sound.trigger({id:++this.serial,t,kind,sound:name},now-t);
     }
-    private burst(key:string,pos:Point,at:number,duration=.28,size=.8,lift=0):void{
-        this.effects.push({key,pos,at,duration,size,lift});
+    private burst(key:string,pos:Point,at:number,duration=.28,size=.8,lift=0,first=0):void{
+        this.effects.push({key,pos,at,duration,size,lift,first});
     }
-    private events(frame:any,session:any,current:Map<string,any>,quiet:boolean):void{
-        const trace=session.traceSince(this.cursor),now=frame.now;
+    private events(frame:any,battle:any,current:Map<string,any>,quiet:boolean):void{
+        const trace=battle.session.traceSince(this.cursor),now=frame.now;
         this.cursor=trace.nextCursor;
         const lookup=(id:string)=>current.get(id)??this.units.get(id);
         for(const e of trace.entries){
@@ -121,24 +121,51 @@ export class CombatStage {
             if(e.action!=='combat')continue;
             if(e.kind==='ability-start'){
                 this.hud.cast(e.sourceId,t,e.role==='core');
-                if(e.role==='body'||(e.role==='core'&&e.god==='fire')||(e.role==='innate'&&e.god==='wind')){
+                if(e.role==='body'||(e.role==='innate'&&e.god==='wind')){
                     const source=frame.roster.units.find((u:any)=>u.id===e.sourceId);
                     if(source&&e.god==='thunder'&&e.role==='body')this.arcs.start(e.id,source.slot,this.h,t);
-                    else if(source)this.flight.launch(e.id,source.slot,e.god,t,e.sourceId);
+                    else if(source)this.flight.launch(e.id,source.slot,e.god,t,e.sourceId,e.role==='innate');
+                }else if(e.role==='core'&&(e.god==='fire'||e.god==='ice')){
+                    this.flight.carrier(battle.field.get(e.id));
+                }else if(e.role==='innate'&&e.god==='water'){
+                    const units=frame.roster.units,source=units.find((u:any)=>u.id===e.sourceId);
+                    const cast=battle.abilities.instances.get(e.id);
+                    if(source&&cast?.receivers)for(const id of cast.receivers){
+                        const target=units.find((u:any)=>u.id===id);
+                        if(target?.buff)this.flight.bless(id,source.slot,target.slot,t,target.buff.expiresAt);
+                    }
                 }
                 this.sound.launch(e.god,e.role,t,now,e.id);
+            }else if(e.kind==='pet-tide'){
+                // Only the first actual swing creates a tide. Capture the origin,
+                // never follow the pet as it changes target after the strike.
+                this.burst('reel_wave',e.center,t,.8,e.radius);
+                // Brief droplets identify the targets that accepted the element.
+                // These are not extra damage events, including on a reaction.
+                for(const id of e.targetIds){
+                    const enemy=lookup(id);
+                    if(enemy)this.burst('splash',enemy.position,t+.13,.47,.51,enemy.boss?40:10);
+                }
+                this.emit('reel_tide',t,now);
             }else if(e.kind==='resolved-hit'){
                 const u=lookup(e.targetId);
                 if(!u)continue;
                 const chained=e.segmentId?.startsWith('chain:');
                 if(chained)this.arcs.contact(e.attackId,this.x(u.position),this.y(u.position)-(u.boss?57:20),t);
+                const cast=battle.abilities.instances.get(e.attackId);
+                const accent=cast?.role==='innate'&&(cast.god==='wind'||cast.god==='thunder');
+                if(accent){
+                    const bolt=cast.god==='thunder';
+                    this.burst(bolt?'reel_focus':'reel_burst',u.position,t,bolt?.55:.5,1,u.boss?57:20,bolt?5:0);
+                    this.emit(bolt?'reel_focus':'reel_gust',t,now);
+                }
                 if(!(e.hpLoss>0))continue;
                 this.struck.set(e.targetId,t);
                 const p=u.position,lift=u.boss?57:20;
                 this.damage.show(this.x(p),this.y(p)-lift-21,Math.max(1,Math.round(e.hpLoss)),!!e.critical);
                 const key='reel_hit_'+e.element;
                 this.burst(this.art.sheets[key]?key:'hit'+element(e.element),p,t,.41,quiet?.72:e.critical?1.35:1,lift);
-                this.sound.hit(e.element,!!e.critical,t,now,e.attackId);
+                if(!accent)this.sound.hit(e.element,!!e.critical,t,now,e.attackId);
             }else if(e.kind==='overload-explosion')this.burst('ignite',e.center,t,.34);
             else if(e.kind==='actor-event'){
                 const a=e.event,u=lookup(a.enemyId);
@@ -195,10 +222,7 @@ export class CombatStage {
         if(pet){
             key='waterpet';
             const emerged=now-u.bornAt;
-            if(emerged>=0&&emerged<.8){
-                this.ground.draw('reel_tide',emerged*20,x,y,.94,.94,0,quiet?.55:1);
-                if(!quiet)offset=9*Math.sin(Math.PI*emerged/.8);
-            }
+            if(!quiet&&emerged>=0&&emerged<.38)offset=6*Math.sin(Math.PI*emerged/.38);
             pose=now-u.bornAt<.38?(now-u.bornAt)*28:prep>=0?31+prep*8:age<.23?39+age*21:
                 distance>.01?11+walk%1*10:21+now*10%10;
         }else if(frames){
@@ -299,7 +323,7 @@ export class CombatStage {
     }
     /** Render the last authoritative flight snapshot between simulation updates. */
     animateShots(time:number,quiet:boolean):void{
-        const dim=this.flight.draw(time,this.h,quiet);
+        const dim=this.flight.draw(time,this.h,quiet,this.halfWidth,this.halfHeight);
         const value=Math.round(255*(1-dim));
         this.valley.put(this.realm,0,0,0,1,this.h/844,0,1,false,value*0x010101);
     }
@@ -319,7 +343,7 @@ export class CombatStage {
         for(const u of actors)current.set(u.originalId??u.id,u);
         const leader=actors.find(u=>u.boss);
         if(leader)this.damage.reserveLeader(Math.max(77+this.hud.headerOffset,this.y(leader.position)-106),this.x(leader.position));
-        this.events(f,engine.battle.session,current,quiet);
+        this.events(f,engine.battle,current,quiet);
         this.flight.sync(f,engine.battle.field,current);
         this.sound.flush(f.now);
         for(const id of this.motions.keys())if(!current.has(id))this.motions.delete(id);
@@ -337,9 +361,22 @@ export class CombatStage {
             else if(z.kind.endsWith('vortex')){
                 const fade=clamp(age/.18)*clamp((z.endAt-now)/.18);
                 const radius=z.radius??8;
-                const size=(radius>=10?1:.84)*(quiet?.83:.92+.08*fade);
-                this.fx.draw('reel_wind',age*(quiet?10:24)%16,x,y,size,size,0,fade*(quiet?.55:.96));
-                if(z.kind==='fire_vortex')this.fx.draw('ignite',age*20%8,x,y-25,size,size,0,.73);
+                // The funnel is behind the actors so their silhouettes remain
+                // visible as they move. Inward ribbons trace the wider pull zone.
+                const size=(radius>=10?.91:.76)*(quiet?.83:.92+.08*fade);
+                const pull=engine.battle.abilities.instances.get(z.id)?.pullRadius??radius;
+                this.ground.draw('reel_wind',age*(quiet?8:20)%16,x,y,size,size,0,fade*(quiet?.55:.92));
+                if(!quiet)for(let j=0;j<6;j++){
+                    const p=(age*.88+j*.37)%1,spin=age*2.5+j*Math.PI/3;
+                    const r=pull*(1-.82*p),rx=Math.cos(spin)*3.14,ry=Math.sin(spin)*(this.h-420)/100;
+                    this.ground.draw('reel_trail_wind',age*22%6,x+r*rx,y+r*ry,.39,.48,
+                        -spin*180/Math.PI-110,fade*.78*Math.sin(p*Math.PI));
+                }
+                if(z.kind==='fire_vortex')this.ground.draw('ignite',age*20%8,x,y-25,size,size,0,.73);
+            }else if(z.kind==='focused_warning'){
+                const lock=engine.battle.abilities.instances.get(z.id)?.lock;
+                const target=current.get(lock?.originalId);
+                this.fx.draw('reel_focus',Math.min(4,age*20),x,y-(target?.boss?57:20),1,1,0,quiet?.65:1);
             }else if(z.kind==='frost_warning'){
                 this.fx.draw('frost',age*24,x,y,.72,.72,0,quiet?.56:.84);
                 // Queue once at the warning's actual end, including a whiff.
@@ -354,29 +391,13 @@ export class CombatStage {
         this.animateShots(now+Math.max(0,residual),quiet);
         this.arcs.begin(now,quiet);
         for(const a of f.projectiles){
-            const age=now-a.bornAt,angle=this.angle(a.facing);
+            const age=now-a.bornAt;
             const x=this.x(a.position),y=this.y(a.position);
             if(a.kind==='thunder'){
                 const lock=engine.battle.field.get(a.id)?.lock;
                 const target=current.get(lock?.originalId);
                 if(target&&target.lifeSegmentId===lock.lifeSegmentId){
                     this.arcs.head(a.id,this.x(target.position),this.y(target.position)-(target.boss?57:20),now,quiet);
-                }
-                continue;
-            }
-            if(a.kind==='phoenix'||a.kind==='ice_ball'){
-                // D356. The same ice skill has two distinct carriers. Use actual
-                // centerline and level width. No ordinary ice shot behind either.
-                const phase=age*(quiet?8:24);
-                const width=2*a.halfWidth;
-                const center=this.y(a.position);
-                if(a.kind==='phoenix'){
-                    const size=(width>=16?1:.82)*(.65+.35*clamp(age/.19));
-                    this.fx.draw('reel_phoenix',phase%16,x,center,size,size,angle,quiet?.68:1);
-                    if(a.synergy==='thunder_phoenix')this.fx.draw('chargedWing',phase%16,x,center,size*1.7,size*1.7,angle);
-                }else{
-                    const size=width/9;
-                    this.fx.draw('reel_orb',phase%12,x,center,size,size,angle,quiet?.7:1);
                 }
                 continue;
             }
@@ -393,7 +414,12 @@ export class CombatStage {
             if(!(now-e.at<e.duration))continue;
             this.effects[alive++]=e;
             if(now<e.at)continue;
-            const frame=(now-e.at)/e.duration*this.art.sheets[e.key].count;
+            const frame=e.first+(now-e.at)/e.duration*(this.art.sheets[e.key].count-e.first);
+            if(e.key==='reel_wave'){
+                const s=e.size/75;
+                this.fx.draw(e.key,frame,this.x(e.pos),this.y(e.pos),3.14*s,(this.h-420)/100*s,0,quiet?.55:1);
+                continue;
+            }
             this.fx.draw(e.key,frame,this.x(e.pos),this.y(e.pos)-e.lift,e.size,e.size,0,quiet?.55:1);
         }
         this.effects.length=alive;

@@ -4,6 +4,22 @@ import assert from 'node:assert/strict';
 import {VoiceBudget} from '../../src/creator/assets/VoiceBudget.ts';
 import bank from '../../src/creator/assets/resources/audio_bank.json' with {type:'json'};
 
+test('a point-blank first claw can play the tide just after the summon sound',()=>{
+    const budget=new VoiceBudget(bank);
+    assert.ok(budget.take('birth',1,0)>=0);
+    assert.ok(budget.take('reel_tide',1.25,0)>=0);
+    assert.equal(budget.take('reel_claw',1.25,0),-1);
+    assert.ok(budget.take('reel_claw',3.65,0)>=0);
+});
+test('innate feedback remains audible immediately after a plain hit',()=>{
+    for(const name of ['reel_gust','reel_focus','bless']){
+        const budget=new VoiceBudget(bank);
+        assert.ok(budget.take('reel_wind1',1,0)>=0);
+        assert.ok(budget.take(name,1.05,0)>=0);
+        assert.equal(budget.take(name,1.1,0),-1);
+    }
+});
+
 test('five elements keep their own impact variants and critical timbre',()=>{
     for(const god of ['wind','water','fire','ice','thunder']){
         const budget=new VoiceBudget(bank);

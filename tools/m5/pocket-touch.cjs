@@ -1,10 +1,11 @@
 // Exercise the installed offline file through actual Creator touches. Temporary profile only.
-const trio=process.env.M2_DELIVERY==='m5trio';
+const tide=process.env.M2_DELIVERY==='m5tide';
+const trio=tide||process.env.M2_DELIVERY==='m5trio';
 const reel=trio||process.env.M2_DELIVERY==='m5reel';
-process.env.M2_DELIVERY=trio?'m5trio':reel?'m5reel':'m5pocket';
+process.env.M2_DELIVERY=tide?'m5tide':trio?'m5trio':reel?'m5reel':'m5pocket';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {run}=require('../m2/play.cjs');
-const out=path.resolve(__dirname,trio?'../../production/technical/trio-check':reel?'../../production/technical/reel-check':'../../production/ui/pocket-court-2026-12-30/check');
+const out=path.resolve(__dirname,tide?'../../production/technical/tide-check':trio?'../../production/technical/trio-check':reel?'../../production/technical/reel-check':'../../production/ui/pocket-court-2026-12-30/check');
 fs.mkdirSync(out,{recursive:true});
 const results=[];
 run(async open=>{

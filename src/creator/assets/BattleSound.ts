@@ -3,7 +3,7 @@ import { StageArt, layer } from './StageArt';
 import { VoiceBudget } from './VoiceBudget';
 import type { Cue } from './Rehearsal';
 
-const core:Record<string,string>={wind:'reel_vortex',water:'reel_tide',fire:'reel_roar',ice:'reel_wing',thunder:'reel_storm'};
+const core:Record<string,string>={wind:'reel_vortex',water:'birth',fire:'reel_roar',ice:'reel_wing',thunder:'reel_storm'};
 const innate:Record<string,string>={water:'bless',fire:'beam',ice:'reel_frost'};
 const lift:Record<string,string>={wind:'reel_lift_wind',fire:'reel_lift_fire',ice:'reel_lift_ice',thunder:'reel_lift_thunder'};
 const bolts=['reel_bolt0','reel_bolt1','reel_bolt2'];

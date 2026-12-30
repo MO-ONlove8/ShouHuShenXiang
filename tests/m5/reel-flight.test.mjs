@@ -32,7 +32,7 @@ function fixture(){
         view.draw(now,844,false);
         return frames.filter(([key])=>key==='reel_head_ice');
     };
-    return {render,fire,sounds,frames,view};
+    return {render,fire,sounds,frames,view,field};
 }
 test('a projectile approaching contact plays one lead and its curved trail uses three spans',()=>{
     const {fire,render,sounds,frames}=fixture(),ice=fire('a');
@@ -73,4 +73,65 @@ test('removing a zone at its final strike keeps the third transient once and cle
     assert.ok(frames.some(([key,i])=>key==='reel_bolt'&&i>=24));
     view.reset();render(0);
     assert.deepEqual(frames,[]);
+});
+for(const [kind,key,speed,extent] of [['fire_dragon','reel_dragon',40,407],['phoenix','reel_phoenix',25,174]]){
+    for(const [edge,x,y] of [['left',-1,0],['right',1,0],['top',0,1],['corner',.6,.8]]){
+        test(kind+' continues past '+edge+' at the same speed until its tail clears the viewport',()=>{
+            const {render,sounds,frames,view,field}=fixture();
+            const endAt=Math.min(x?50/Math.abs(x):Infinity,y?50/y:Infinity)/speed;
+            const ray={id:'spell',kind,origin:{x:50,y:50},direction:{x,y},speed,bornAt:0,endAt,halfWidth:8};
+            field.set(ray.id,ray);
+            const sample=t=>{
+                render(t,t<endAt?[ray]:[]);
+                return frames.find(a=>a[0]===key);
+            };
+            const before=sample(endAt-.02);
+            ray.endReason='boundary';
+            const after=sample(endAt+.02);
+            assert.ok(before&&after);
+            assert.ok(Math.abs(after[2]-before[2]-.04*x*speed*3.14)<1e-6);
+            assert.ok(Math.abs(after[3]-before[3]+.04*y*speed*4.24)<1e-6);
+            const t=endAt+extent/(speed*Math.hypot(x*3.14,y*4.24));
+            const tail=sample(t);
+            assert.ok(tail,'tail should still be visible past the arena edge');
+            assert.deepEqual(sample(t),tail,'frozen combat clock must not advance a fly-out');
+            assert.equal(sample(t+5),undefined);
+            assert.deepEqual(sounds,[]);
+            view.reset();
+        });
+    }
+}
+test('reset and non-boundary cancellation both remove airborne skills and their charge overlay',()=>{
+    const {render,frames,view,field}=fixture();
+    const ray={id:'bird',kind:'phoenix',origin:{x:50,y:0},direction:{x:0,y:1},speed:25,
+        bornAt:0,endAt:4,halfWidth:6,synergy:'thunder_phoenix'};
+    field.set(ray.id,ray);
+    render(1,[ray]);assert.ok(frames.some(a=>a[0]==='chargedWing'));
+    render(1.05);assert.deepEqual(frames,[]);
+    render(3.9,[ray]);ray.endReason='boundary';render(4.1);assert.equal(frames.length,2);
+    view.reset();render(.1);assert.deepEqual(frames,[]);
+});
+test('a short outward shot that already crossed between samples still flies off the screen',()=>{
+    const {render,frames,view,field}=fixture();
+    const ray={id:'fast',kind:'fire_dragon',origin:{x:7,y:0},direction:{x:-1,y:0},
+        bornAt:0,speed:40,endAt:.175,halfWidth:5,endReason:'boundary'};
+    field.set(ray.id,ray);
+    view.carrier(ray);render(.25);
+    assert.equal(frames[0][0],'reel_dragon');
+    assert.ok(Math.abs(frames[0][2]-(28-3*3.14))<1e-5);
+    render(4);assert.deepEqual(frames,[]);
+});
+test('the water blessing stays with the two chosen heroes and clears on removal and expiry',()=>{
+    const {view,frames}=fixture();
+    const show=(now,units)=>{
+        frames.length=0;
+        view.sync({now,roster:{units},projectiles:[],zones:[]},new Map(),new Map());
+        view.draw(now,844,true);
+        return frames.filter(a=>a[0]==='reel_bless').map(a=>a[2]);
+    };
+    const team=[{id:'A',slot:0},{id:'B',slot:9},{id:'C',slot:4}];
+    view.bless('A',4,0,10,12.4);view.bless('B',4,9,10,12.4);
+    assert.deepEqual(show(10.5,team),[37.5,142.5]);
+    assert.deepEqual(show(12.2,team.slice(1)),[142.5]);
+    assert.deepEqual(show(12.4,team),[]);
 });

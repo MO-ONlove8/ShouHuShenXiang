@@ -61,6 +61,12 @@ function validateHost() {
 function tune(data, spec) {
     const {config,playerConfig}=data;
     playerConfig.learned_core_windup_s=spec.learned_core_windup_s;
+    // Live first-contact tide and outer wind capture. T1 retains the original tables.
+    playerConfig.gods.water.core.tide_radius_u=spec.pet_tide_radius_u;
+    data.runtimeConfig.engineering.converge_pet_contacts=true;
+    const vortex=playerConfig.gods.wind.core;
+    vortex.pull={...spec.vortex_pull};
+    for(const level of vortex.levels)level.pull_radius_u=spec.vortex_pull_radius_u[level.level-1];
     // Live split volleys share double lightning's distinct-first-target rule.
     // Preserve unmodified T1 tables for historical command replay and restoration.
     for(const card of Object.values(playerConfig.normal_cards)){
@@ -123,6 +129,7 @@ async function generate(clientVersion,clientViews=false,clientProjection) {
                 if (file.startsWith('../../src/m3/'))return;
                 assert.equal(sha(input),evidence.inputs[file]?.sha256,'T1 drift: '+file);
                 let contents=require('./targeted.cjs')(file,input);
+                contents=require('./tide.cjs')(file,contents);
                 for(const extend of extensions)contents=extend(file,contents);
                 if(clientViews)contents=require('./target-views.cjs')(file,contents);
                 if(clientViews)contents=require('./fast-events.cjs')(file,contents);

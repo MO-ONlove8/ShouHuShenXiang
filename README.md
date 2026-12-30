@@ -2,6 +2,12 @@
 
 竖屏五神守城游戏。召唤神灵，合成同神同阶的角色，在战斗中选择强化，守住城墙和神像。
 
+## 潮汐聚风
+
+火龙与冰凤凰从顶部或两侧飞出画面，尾焰和羽翼持续到完全离屏。雷神集中雷击、风神突风弹和水神队友增益各有独立的施放反馈。水宠首次有效爪击触发一圈水元素附着，龙卷扩大吸附范围，在原有伤害圈外慢慢聚拢敌人。
+
+[技能规则与验收](design/quick-specs/tide-flight-2026-12-30.md) · [战斗参数和重放](docs/architecture/tide-sketch.md)
+
 ## 五神赐福
 
 本次更新加入风卷、水宠破浪和爪击、冰凤凰、冰晶球与霜环。翻牌从金色法阵展开，确认后所选牌飞向阵位。多发普攻分头索敌，只有一个目标时保留原普攻威力。首次学习一级核心技能后，优先出手的神灵只需准备 0.6 秒。
@@ -42,7 +48,7 @@
 
 ```powershell
 node --test --test-concurrency=2 tests/t2/*.test.mjs tests/m2/*.test.mjs tests/m3/*.test.mjs tests/m4/*.test.mjs tests/m5/*.test.mjs
-$env:M2_DELIVERY = 'm5trio'
+$env:M2_DELIVERY = 'm5tide'
 node tools/m2/build.mjs web-mobile
 node tools/m2/offline.cjs
 node tools/m2/offline.cjs --check
@@ -66,6 +72,7 @@ node tools/m5/reel-strokes.cjs --check
 node tools/m5/reel-special.cjs --check
 node tools/m5/reel-cards.cjs --check
 node tools/m5/trio-vfx.cjs --check
+node tools/m5/tide-vfx.cjs --check
 ```
 
-运行时包使用本地账户，不包含平台登录凭据。离线试玩文件由构建命令生成到 production/technical/m5trio-2026-12-30。通过素材检查后，如需实际写回图集与音频，可在对应脚本中使用 --write 选项。
+运行时包使用本地账户，不包含平台登录凭据。离线试玩文件由构建命令生成到 production/technical/m5tide-2026-12-30。通过素材检查后，如需实际写回图集与音频，可在对应脚本中使用 --write 选项。

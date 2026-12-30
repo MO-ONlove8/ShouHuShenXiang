@@ -42,6 +42,7 @@ function rim(g:Graphics,x:number,y:number,r:number,c:string){
 
 export class PlayHud {
     readonly discharge:Node;
+    readonly blessings:Node;
     private base:Node;
     private bars:Graphics;
     private mud:Graphics;
@@ -142,6 +143,7 @@ export class PlayHud {
                 base,unit:units[col],hand:hands[col],star:stars[col],tier:word(px(row*7+col)+6,0,12)
             }));
         }
+        this.blessings=layer(root,'Boon');
         for(const x of [78,312]){
             this.relics.push(image('Daily'));this.counters.push(word(x,0,13));
         }

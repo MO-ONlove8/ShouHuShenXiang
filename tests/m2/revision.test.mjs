@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createEngine,liveCards} from '../../src/creator/assets/CombatCore.ts';
 
 // D348. Both roster readiness and projectile profiles must use the same seconds.
-test('M2.5 revision changes body and skill timers exactly once and leaves tide pet and actors alone',()=>{
+test('live timers change exactly once and retain base pet stats alongside the first-hit tide',()=>{
     const live=createEngine(37),old=createEngine(37,'t1');
     const expected={wind:[2.34,10.08,17.28],thunder:[1.872,8.64,14.4],water:[2.34,10.08,26.4],fire:[2.34,8.64,17.28],ice:[2.652,10.08,21.6]};
     for(const [god,times] of Object.entries(expected)){
@@ -11,7 +11,9 @@ test('M2.5 revision changes body and skill timers exactly once and leaves tide p
         assert.deepEqual([profile.body.interval_s,profile.innate.cooldown_s,profile.core.cooldown_s],times);
         assert.equal(live.data.config.gods[god].attack_interval_s,times[0]);
     }
-    assert.deepEqual(live.data.playerConfig.gods.water.core,old.data.playerConfig.gods.water.core);
+    const {tide_radius_u,...baseWater}=live.data.playerConfig.gods.water.core;
+    assert.equal(tide_radius_u,12);
+    assert.deepEqual(baseWater,old.data.playerConfig.gods.water.core);
     for(const key of ['actorConfig','dailyItems','runConfig','cards'])assert.deepEqual(live.data[key],old.data[key]);
     assert.deepEqual(live.data.config.rules,old.data.config.rules);
     const catalogue=liveCards(live);

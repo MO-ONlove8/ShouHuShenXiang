@@ -2,6 +2,16 @@
   "body_interval_factor": 1.3,
   "skill_cooldown_factor": 1.2,
   "learned_core_windup_s": 0.6,
+  "pet_tide_radius_u": 12,
+  "vortex_pull_radius_u": [14, 16],
+  "vortex_pull": {
+    "normal_distance_u": 10,
+    "boss_distance_u": 5,
+    "normal_speed_u_s": 4,
+    "boss_speed_u_s": 2,
+    "duration_s": 2.5,
+    "min_travel_s": 1
+  },
   "unchanged_skills": ["tide_pet"],
   "spawn": {
     "max_gap_s": 1.25,

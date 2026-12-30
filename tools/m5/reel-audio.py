@@ -124,6 +124,8 @@ def parts():
     # The new skills share the reel's own transient kit. Match each material
     # to its action: rushing air, breaking water, crystal wings and ground ice.
     skills={
+        'gust':[(0,'swish',-21,.76),(.026,'flap',-23,1.35),(.083,'wick',-21,.82),(.19,'swish',-26,1.47)],
+        'focus':[(0,'spark',-21,1.55),(.015,'knock',-22,1.09),(.047,'snap',-23,1.29),(.115,'fizz',-27,1.35)],
         'vortex':[(0,'swish',-22,.82),(.08,'swell',-22,1.03),(.19,'flap',-21,.73),(.42,'swish',-24,.70),(.77,'flap',-24,1.07)],
         'tide':[(0,'snap',-20,.85),(.04,'boom',-23,1.2),(.10,'chips',-20,.69),(.32,'flap',-22,.84),(.44,'ring',-26,1.29)],
         'claw':[(0,'swish',-24,1.38),(.038,'slap',-20,1.36),(.081,'chips',-24,1.45)],
@@ -131,10 +133,13 @@ def parts():
         'frost':[(0,'ring',-27,1.64),(.35,'knock',-20,1.25),(.358,'edge',-21,1.72),(.41,'chips',-21,.95)]}
     for key,parts_ in skills.items():
         layers=[((t,name,level_db,pitch,0,115,10800),{}) for t,name,level_db,pitch in parts_]
-        if key=='claw':
+        if key in ('gust','focus'):
+            yield render(key,layers,0,.52 if key=='gust' else .57,-20,key,5,.48,duck=1.2)
+        elif key=='claw':
             yield render(key,layers,0,.39,-21,'skill',5,.48,duck=1.2)
         else:
-            yield render(key,layers,0,1.26,-18.3,'frost' if key=='frost' else 'core',6,.72,duck=2.6)
+            yield render(key,layers,0,1.26,-18.3,
+                         key if key in ('tide','frost') else 'core',6,.72,duck=2.6)
 
 
 def level(x):
@@ -155,6 +160,9 @@ def main():
     mode.add_argument('--check', action='store_true')
     args = parser.parse_args()
     bank = json.loads(BANK.read_text(encoding='utf8'))
+    if args.write:
+        bank['clips']['bless'].update(group='bless',priority=5,gap=.48)
+    assert bank['clips']['bless']['group']=='bless'
     total = 0
     for key, pcm, config, target in parts():
         path = RES / 'sfx' / (key+'.mp3')
@@ -178,6 +186,9 @@ def main():
         'strike': {'impact':.40,'lift':.37,'critical':.28,'skill':.35},
         'dragon_hit': {'impact':.4,'lift':.37,'critical':.28,'skill':.35},
         'frost': {'impact':.38,'lift':.25},
+        'tide': {'impact':.38,'lift':.25,'skill':.35},
+        'focus': {'impact':.29,'lift':.22},
+        'gust': {'impact':.29,'lift':.22},
         'critical': {'impact':.385,'lift':.25},
         'skill': {'impact':.38,'lift':.25},
         'phase': {'impact':.5,'lift':.45},

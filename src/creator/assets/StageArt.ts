@@ -26,7 +26,7 @@ type Host = {__loadArena?:(ok:()=>void,fail:(reason:unknown)=>void,name:string)=
 declare const tt:unknown;
 type Resource = Texture2D | JsonAsset | AudioClip;
 const arenaTimeoutMs=30000;
-const reelTextures=['reel_strokes','reel_special','trio_vfx','offer_atlas'];
+const reelTextures=['reel_strokes','reel_special','trio_vfx','tide_vfx','offer_atlas'];
 
 /** Scene-local references. No mutation of imported frames. */
 export class StageArt {
@@ -170,6 +170,12 @@ export class StageArt {
                 tile(key,724+i%3*244,Math.floor(i/3)*468,120,232));
             tile('no',968,936,160,40);tile('yes',968,1020,160,40);
             tile('check',968,1104,32,32);tile('star',1036,1104,26,26);tile('shine',1300,936,54,206);
+        }else if(name==='tide_vfx'){
+            cut('focus',0,192,224,8,16,156,184,78,143);
+            cut('gust',448,192,192,8,8,120,120,60,38);
+            cut('burst',640,128,128,12,12,108,108,54,54);
+            cut('bless',768,128,160,12,24,84,104,42,75);
+            cut('wave',1088,192,192,8,16,180,180,90,90);
         }else if(name==='trio_vfx'){
             cut('wind',0,256,244,8,16,228,216,114,164);
             cut('tide',488,256,186,8,16,250,181,125,125);
