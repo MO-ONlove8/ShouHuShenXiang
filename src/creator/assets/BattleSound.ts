@@ -3,6 +3,11 @@ import { StageArt, layer } from './StageArt';
 import { VoiceBudget } from './VoiceBudget';
 import type { Cue } from './Rehearsal';
 
+const core:Record<string,string>={wind:'vortex',water:'birth',fire:'reel_roar',ice:'cast_ice',thunder:'reel_storm'};
+const innate:Record<string,string>={water:'bless',fire:'beam'};
+const lift:Record<string,string>={wind:'reel_lift_wind',fire:'reel_lift_fire',ice:'reel_lift_ice',thunder:'reel_lift_thunder'};
+const bolts=['reel_bolt0','reel_bolt1','reel_bolt2'];
+
 // Scene-local sources. Avoid uninterruptible one-shot playback. Only music seeks.
 export class BattleSound {
     readonly music:AudioSource;
@@ -16,6 +21,11 @@ export class BattleSound {
     private first?:AudioSource;
     private musicTimer?:ReturnType<typeof setTimeout>;
     private musicWanted=false;
+    private readonly nextImpact:Record<string,number>=Object.create(null);
+    private readonly dragons=new Map<string,number>();
+    private readonly accent:Cue={id:0,t:0,kind:''};
+    private dip=0;
+    private dipAt=0;
     private candidate?:Cue;
     private best=-1;
     private closed=false;
@@ -86,7 +96,59 @@ export class BattleSound {
         }
         this.channels.fill(undefined);
         this.candidate=undefined;this.best=-1;
+        this.dip=0;
+        if(this.budget)this.music.volume=this.budget.bank.music;
         this.budget?.reset();
+    }
+    /** Called on run changes. Pauses close channels but preserve airborne dragons. */
+    resetAttacks():void{
+        this.dragons.clear();
+        for(const k in this.nextImpact)this.nextImpact[k]=0;
+    }
+    // One reusable candidate per simulation update. No sound is reserved until flush().
+    private offer(sound:string,kind:string,t:number,now:number):void{
+        if(!this.enabled||!this.budget||!this.sources[sound])return;
+        const rank=this.budget.score(sound,t,now-t,kind);
+        if(rank<=this.best)return;
+        this.best=rank;
+        const cue=this.accent;
+        cue.sound=sound;cue.kind=kind;cue.t=t;
+        this.candidate=cue;
+    }
+    /** Example: launch(e.god,e.role,e.at,now,e.id) on an actual ability-start. */
+    launch(god:string,role:string,t:number,now:number,id?:string):void{
+        if(role==='core'&&god==='fire'&&id){
+            for(const [key,at] of this.dragons)if(t-at>5)this.dragons.delete(key);
+            this.dragons.set(id,t);
+        }
+        // Water has no lift in the film. A missed projectile never creates an impact.
+        const name=role==='core'?core[god]:role==='innate'?innate[god]??lift[god]:lift[god];
+        if(name)this.offer(name,role,t,now);
+    }
+    /** Example: hit(e.element,e.critical,e.at,now,e.attackId) after a resolved damaging contact. */
+    hit(god:string,critical:boolean,t:number,now:number,attackId?:string):void{
+        if(attackId&&this.dragons.delete(attackId)){
+            this.offer('reel_crush','impact',t,now);
+            return;
+        }
+        const name=critical?'reel_crit_'+god:'reel_'+god+(this.nextImpact[god]??0);
+        this.offer(name,god,t,now);
+    }
+    /** Example: strike(2,t,now) once at the third ground strike, irrespective of target count. */
+    strike(index:number,t:number,now:number):void{
+        if(bolts[index])this.offer(bolts[index],'strike',t,now);
+    }
+    // Restore the base gain on the simulation clock. The strongest active dip wins.
+    private duck(now:number,depth:number):void{
+        if(!this.budget||(!depth&&!this.dip))return;
+        const hold=this.dip>2?.12:.04,release=this.dip>2?.34:.16;
+        const u=Math.min(1,Math.max(0,(now-this.dipAt-hold)/release));
+        let db=this.dip*(1+Math.cos(Math.PI*u))*.5;
+        if(depth>db){
+            this.dipAt=now;
+            db=this.dip=depth;
+        }else if(u===1)this.dip=0;
+        this.music.volume=this.budget.bank.music*Math.pow(10,-db/20);
     }
     /** Example: audio.trigger(event,clock-event.t), once per event, never per redraw. */
     trigger(e:Cue,age:number):void{
@@ -98,9 +160,14 @@ export class BattleSound {
     flush(now:number):void{
         const e=this.candidate;
         this.candidate=undefined;this.best=-1;
-        if(!this.enabled||!e?.sound||!this.budget)return;
+        if(!this.enabled||!this.budget)return;
+        if(!e?.sound){this.duck(now,0);return;}
         const slot=this.budget.take(e.sound,e.t,now-e.t,e.kind);
-        if(slot>=0)this.play(slot,e);
+        if(slot<0){this.duck(now,0);return;}
+        const clip=this.budget.bank.clips[e.sound];
+        if(clip.group==='impact')this.nextImpact[e.kind]=1-(this.nextImpact[e.kind]??0);
+        this.duck(now,clip.duck_db??0);
+        this.play(slot,e);
     }
     private play(slot:number,e:Cue):void{
         const s=this.sources[e.sound!];
@@ -158,6 +225,7 @@ export class BattleSound {
         this.batchTimer=this.musicTimer=undefined;
         this.enabled=false;
         this.stopEffects();
+        this.resetAttacks();
         this.music.stop();
         this.music.clip=null;
         for(const key in this.sources)this.sources[key].clip=null;

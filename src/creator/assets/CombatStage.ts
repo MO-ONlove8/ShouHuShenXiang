@@ -8,14 +8,13 @@ import { Damage } from './Damage';
 import { BattleSound } from './BattleSound';
 import { box, panel, label } from './StageHud';
 import { PlayHud, gods } from './PlayHud';
-import { seatX, castY } from './BattleHeader';
+import { handX, handY } from './BattleHeader';
+import { ReelFlight } from './ReelFlight';
 
 type Point={x:number;y:number};
 type Burst={key:string;at:number;pos:Point;duration:number;size:number;lift:number};
 // A cast outlives its hit window only in this view. No new hit, sound or targeting event.
 const emberTail = .35;
-// Visual travel from a seat to the field. Combat positions and hit times stay authoritative.
-const launchSeconds = .16;
 type FireCast={id:string;bornAt:number;endAt:number;origin:Point;direction:Point;
     fireView?:{slot:number;aim:Point;boss?:boolean;type?:string}};
 const sprites:Record<string,string>={runner:'run',marcher:'march',thrower:'thrower',tempest:'peng',tide_film:'tide'};
@@ -47,8 +46,7 @@ export class CombatStage {
     private ground:Pool;
     private army:Pool;
     private fx:Pool;
-    private launches=new Map<string,{slot:number;at:number}>();
-    private rising:Pool;
+    private flight:ReelFlight;
     private firePool:Pool;
     private halfWidth=195;
     private halfHeight=422;
@@ -80,14 +78,15 @@ export class CombatStage {
         this.ground=new Pool(layer(parent,'Ground'),art);
         this.army=new Pool(layer(parent,'Army'),art);
         this.firePool=new Pool(layer(overlay,'Fire'),art);
-        this.rising=new Pool(layer(overlay,'Launch'),art);
+        this.flight=new ReelFlight(new Pool(layer(overlay,'Launch'),art),new Pool(layer(parent,'Storm'),art),sound);
         this.fx=new Pool(layer(parent,'Effects'),art);
         this.bars=panel(overlay,'Health');
     }
     reset():void{
         this.drawOrder.length=0;this.scratch.clear();
         this.flames.length=0;
-        this.launches.clear();this.rising.end();
+        this.flight.reset();
+        this.sound.resetAttacks();
         this.fireTime=0;
         this.firePool.end();
         this.arcs.reset();this.cursor=0;this.units.clear();this.motions.clear();this.struck.clear();this.poses.clear();this.changed.clear();
@@ -120,15 +119,13 @@ export class CombatStage {
             }
             if(e.action!=='combat')continue;
             if(e.kind==='ability-start'){
-                this.hud.cast(e.sourceId,t);
-                if(e.role==='body'||e.role==='core'){
+                this.hud.cast(e.sourceId,t,e.role==='core');
+                if(e.role==='body'||(e.role==='core'&&e.god==='fire')||(e.role==='innate'&&e.god==='wind')){
                     const source=frame.roster.units.find((u:any)=>u.id===e.sourceId);
                     if(source&&e.god==='thunder'&&e.role==='body')this.arcs.start(e.id,source.slot,this.h,t);
-                    else if(source&&now-t<launchSeconds)this.launches.set(e.id,{slot:source.slot,at:t});
+                    else if(source)this.flight.launch(e.id,source.slot,e.god,t,e.sourceId);
                 }
-                const special=e.role==='core'?['vortex','storm','birth','dragon','cast_ice']:
-                    e.role==='innate'?['cast_wind','cast_thunder','bless','beam','cast_ice']:null;
-                this.emit(special?special[element(e.god)]:'cast_'+e.god,t,now,e.role);
+                this.sound.launch(e.god,e.role,t,now,e.id);
             }else if(e.kind==='resolved-hit'){
                 const u=lookup(e.targetId);
                 if(!u)continue;
@@ -136,11 +133,11 @@ export class CombatStage {
                 if(chained)this.arcs.contact(e.attackId,this.x(u.position),this.y(u.position)-(u.boss?57:20),t);
                 if(!(e.hpLoss>0))continue;
                 this.struck.set(e.targetId,t);
-                const p=u.position,i=element(e.element),lift=u.boss?57:20;
+                const p=u.position,lift=u.boss?57:20;
                 this.damage.show(this.x(p),this.y(p)-lift-21,Math.max(1,Math.round(e.hpLoss)),!!e.critical);
-                if(!chained)this.burst('hit'+i,p,t,.24,.79,lift);
-                if(!quiet&&!chained)this.burst('spark'+i,p,t,.31,e.critical?1.18:.9,lift);
-                this.emit(e.critical?'critical':'hit_'+e.element,t,now);
+                const key='reel_hit_'+e.element;
+                this.burst(this.art.sheets[key]?key:'hit'+element(e.element),p,t,.41,quiet?.72:e.critical?1.35:1,lift);
+                this.sound.hit(e.element,!!e.critical,t,now,e.attackId);
             }else if(e.kind==='overload-explosion')this.burst('ignite',e.center,t,.34);
             else if(e.kind==='actor-event'){
                 const a=e.event,u=lookup(a.enemyId);
@@ -270,8 +267,8 @@ export class CombatStage {
             // One sprite, anchored at the caster and aligned through the locked enemy.
             // The combat ray is in field coordinates and has no space for the fort.
             const v=z.fireView;
-            const x=v?seatX(v.slot):this.x(z.origin);
-            const y=v?castY(v.slot,this.h):this.y(z.origin);
+            const x=v?handX(v.slot,'fire'):this.x(z.origin);
+            const y=v?handY(v.slot,this.h,'fire'):this.y(z.origin);
             const lift=v?.boss?57:v?.type==='tempest'?63:20;
             const dx=v?this.x(v.aim)-x:z.direction.x*314;
             const dy=v?y-this.y(v.aim)+lift:z.direction.y*(this.h-420);
@@ -291,9 +288,16 @@ export class CombatStage {
         this.flames.length=keep;
         this.firePool.end();
     }
+    /** Render the last authoritative flight snapshot between simulation updates. */
+    animateShots(time:number,quiet:boolean):void{
+        const dim=this.flight.draw(time,this.h,quiet);
+        const value=Math.round(255*(1-dim));
+        this.valley.put(this.realm,0,0,0,1,this.h/844,0,1,false,value*0x010101);
+    }
+    private realm='valley';
     show(f:any,engine:any,quiet:boolean,residual=0):void{
         const now=f.now;
-        this.valley.put('valley'+(f.realmIndex||''),0,0,0,1,this.h/844);
+        this.realm='valley'+(f.realmIndex||'');
         this.markCount=0;
         this.bars.clear();this.damage.reserveLeader(-100);
         const actors=this.drawOrder;
@@ -307,6 +311,7 @@ export class CombatStage {
         const leader=actors.find(u=>u.boss);
         if(leader)this.damage.reserveLeader(Math.max(77+this.hud.headerOffset,this.y(leader.position)-106),this.x(leader.position));
         this.events(f,engine.battle.session,current,quiet);
+        this.flight.sync(f,engine.battle.field,current);
         this.sound.flush(f.now);
         for(const id of this.motions.keys())if(!current.has(id))this.motions.delete(id);
         const ai=engine.battle.actors;
@@ -318,23 +323,19 @@ export class CombatStage {
         for(const z of f.zones){
             const x=this.x(z.center??z.origin),y=this.y(z.center??z.origin),age=now-z.bornAt;
             if(z.kind==='fire_beam')this.startFire(z);
-            else if(z.kind==='thunder'){
-                for(const t of z.strikeTimes){
-                    const d=now-t;
-                    if(d>=0&&d<.39)this.fx.draw('sky'+(Math.round(t*10)%3),d*30,x,y,.78,y/346,0,quiet?.4:.9);
-                }
-            }else if(z.kind.endsWith('vortex')){
+            else if(z.kind==='thunder')continue;
+            else if(z.kind.endsWith('vortex')){
                 this.fx.draw('vortex',age*20%48,x,y,.85,.85,0,quiet?.55:.9);
                 if(z.kind==='fire_vortex')this.fx.draw('ignite',age*20%8,x,y,.8,.8,0,.73);
             }else this.fx.draw(z.kind==='frost_warning'?'frost':'warning',age*24,x,y,.72,.72);
         }
         // At 120 Hz the fixed-step remainder can be a few ulps below zero.
         this.animateFire(now+Math.max(0,residual),quiet);
+        this.animateShots(now+Math.max(0,residual),quiet);
         this.arcs.begin(now,quiet);
-        for(const [id,launch] of this.launches)if(now-launch.at>=launchSeconds)this.launches.delete(id);
         for(const a of f.projectiles){
             const age=now-a.bornAt,angle=this.angle(a.facing);
-            let x=this.x(a.position),y=this.y(a.position);
+            const x=this.x(a.position),y=this.y(a.position);
             if(a.kind==='thunder'){
                 const lock=engine.battle.field.get(a.id)?.lock;
                 const target=current.get(lock?.originalId);
@@ -361,23 +362,8 @@ export class CombatStage {
                 if(ai.enemies.get(owner)?.type==='tide_thunder'){
                     this.fx.draw('chargeTip',age*24%this.art.sheets.chargeTip.count,x,y,.65,.65,180);
                 }else this.fx.draw('stone',age*32%18,x,y,.95,.95);
-                continue;
-            }
-            const launch=this.launches.get(a.id);
-            if(launch){
-                const amount=clamp(1-age/launchSeconds);
-                x+=(seatX(launch.slot)-x)*amount;
-                y+=(castY(launch.slot,this.h)-y)*amount;
-            }
-            // The ground effects layer sits under the rampart and would hide the start.
-            const pool=launch?this.rising:this.fx;
-            if(a.kind==='fire_dragon')pool.draw('dragon',age*24%24,x,y,.84,.84,angle);
-            else {
-                const i=element(a.metadata?.god??a.kind);
-                pool.draw('shot'+i,age*24%4,x,y,.87,Math.min(.86,.26+age*3),angle);
             }
         }
-        this.rising.end();
         this.arcs.end();
         let alive=0;
         for(const e of this.effects){

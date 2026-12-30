@@ -26,6 +26,7 @@ type Host = {__loadArena?:(ok:()=>void,fail:(reason:unknown)=>void,name:string)=
 declare const tt:unknown;
 type Resource = Texture2D | JsonAsset | AudioClip;
 const arenaTimeoutMs=30000;
+const reelTextures=['reel_strokes','reel_special'];
 
 /** Scene-local references. No mutation of imported frames. */
 export class StageArt {
@@ -75,7 +76,7 @@ export class StageArt {
         const data=await this.load('play_ui', JsonAsset);
         if(this.closed)throw Error('Scene closed');
         this.atlas=data.json as Atlas;
-        const names=this.atlas.homeStrips??[...Object.keys(this.atlas.strips),'valley','valley1','valley2','valley3','valley4'];
+        const names=this.atlas.homeStrips??[...Object.keys(this.atlas.strips),...reelTextures,'valley','valley1','valley2','valley3','valley4'];
         await Promise.all([
             this.images([...names,'play_ui','home','home1','home2','home3','home4']),
             withTitle&&typeof tt==='undefined'?this.loadTitle():undefined,
@@ -119,7 +120,7 @@ export class StageArt {
         const later=this.atlas.laterStrips??[];
         const arena=Object.keys(this.atlas.strips).filter(key=>!foes.includes(key)&&!later.includes(key));
         const backgrounds=['valley1','valley2','valley3','valley4'];
-        const tasks=[this.preparePack('arena',[...arena,'valley',...(later.length?[]:backgrounds)])];
+        const tasks=[this.preparePack('arena',[...arena,...reelTextures,'valley',...(later.length?[]:backgrounds)])];
         if(foes.length)tasks.push(this.preparePack('foes',foes));
         const extra=this.needsLater(stage);
         if(extra)tasks.push(this.preparePack('chapters',[...later,...backgrounds]));
@@ -148,6 +149,38 @@ export class StageArt {
         if(name==='arena')this.bundle=bundle;
         await this.images(images,bundle);
     }
+    // Packed from the approved film by tools/m5/reel-strokes.cjs and reel-special.cjs.
+    // Keep pivots on the contact point even when a bolt or trail is stretched.
+    private reel(name:string,texture:Texture2D):void{
+        const cut=(id:string,top:number,cw:number,ch:number,cols:number,count:number,
+            w:number,h:number,ox:number,oy:number,start=0)=>{
+            const frames:SpriteFrame[]=[];
+            for(let i=start;i<start+count;i++){
+                const f=new SpriteFrame();
+                f.reset({texture,rect:new Rect(i%cols*cw+2,top+Math.floor(i/cols)*ch+2,cw-4,ch-4)});
+                f.packable=false;frames.push(f);
+            }
+            this.sheets['reel_'+id]={w,h,cw,ch,ox,oy,cols,count,frames};
+        };
+        if(name==='reel_strokes'){
+            ['wind','water','fire','thunder','ice'].forEach((key,i)=>{
+                cut('hand_'+key,0,128,128,16,14,74,74,37,37,i*14);
+                cut('hit_'+key,0,128,128,16,10,74,74,37,37,70+i*10);
+            });
+            ['wind','water','fire','ice'].forEach((key,i)=>{
+                cut('head_'+key,0,128,128,16,6,74,74,37,37,120+i*6);
+                cut('trail_'+key,1152+i*76,340,76,6,6,91,19.5,82.33,9.75);
+            });
+            cut('arc',1456,160,384,12,12,84,206,42,203);
+        }else{
+            cut('bolt',0,168,320,12,36,286,358,143,325);
+            cut('storm',960,256,164,8,24,390,248,195,169);
+            cut('dragon',1452,256,420,8,12,308,510,154,103);
+            cut('charge',2292,204,204,10,10,200,200,100,100);
+        }
+        // An empty owner entry lets bundle retry skip this texture, without double-destroying frames.
+        this.sheets[name]={w:1,h:1,ox:0,oy:0,cw:1,ch:1,cols:1,count:0,frames:[]};
+    }
     private async images(names:string[],from=this.bundle):Promise<void>{
         const data=this.atlas;
         // Drain all outstanding loads before retrying. Reuse completed sheets.
@@ -155,6 +188,7 @@ export class StageArt {
         await Promise.all(names.filter(key=>!this.sheets[key]).map(async name=>{
             const texture=await this.load(name+'/texture', Texture2D,from,from!==resources).catch(e=>{failure=e;});
             if(!texture||this.closed)return;
+            if(reelTextures.includes(name)){this.reel(name,texture);return;}
             const info=data.strips[name];
             const strip: Sheet = info ? {...info,frames:[]} : {
                 w:390,h:844,ox:0,oy:0,

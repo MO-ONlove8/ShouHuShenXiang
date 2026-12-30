@@ -1,0 +1,39 @@
+// Audio / Logic. The film mix is triggered by live events with four bounded FX voices.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {VoiceBudget} from '../../src/creator/assets/VoiceBudget.ts';
+import bank from '../../src/creator/assets/resources/audio_bank.json' with {type:'json'};
+
+test('five elements keep their own impact variants and critical timbre',()=>{
+    for(const god of ['wind','water','fire','ice','thunder']){
+        const budget=new VoiceBudget(bank);
+        assert.ok(budget.take('reel_'+god+'0',0,0)>=0);
+        assert.equal(budget.take('reel_'+god+'1',.94,0),-1);
+        assert.ok(budget.take('reel_'+god+'1',.95,0)>=0);
+        assert.ok(budget.take('reel_crit_'+god,1,.02)>=0);
+    }
+});
+test('one hit leaves a 385ms gap without suppressing other elements for a full second',()=>{
+    const budget=new VoiceBudget(bank);
+    assert.ok(budget.take('reel_lift_fire',0,0)>=0);
+    assert.ok(budget.take('reel_fire0',.4,0)>=0);
+    assert.equal(budget.take('reel_ice0',.78,0),-1);
+    assert.ok(budget.take('reel_water0',.785,.04)>=0);
+    assert.equal(budget.take('reel_crit_fire',1,bank.stale+.01),-1);
+});
+test('all three strikes survive storm windup and the final bolt gets the strongest dip',()=>{
+    const budget=new VoiceBudget(bank);
+    assert.ok(budget.take('reel_storm',0,0)>=0);
+    for(const [i,t] of [.4,.9,1.4].entries()){
+        assert.ok(budget.take('reel_bolt'+i,t,.04)>=0);
+        assert.equal(budget.take('reel_ice0',t+.1,0),-1);
+        assert.equal(budget.take('reel_bolt'+i,t+.02,0),-1);
+    }
+    assert.ok(bank.clips.reel_bolt2.duck_db>bank.clips.reel_bolt0.duck_db);
+});
+test('the final bolt wins a simultaneous enemy phase change, including after dragon contact',()=>{
+    const budget=new VoiceBudget(bank);
+    assert.ok(budget.take('reel_crush',1.2,0)>=0);
+    assert.ok(budget.score('reel_bolt2',1.4,.02)>budget.score('close',1.405,.015));
+    assert.ok(budget.take('reel_bolt2',1.4,.02)>=0);
+});

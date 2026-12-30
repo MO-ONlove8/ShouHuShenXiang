@@ -1,5 +1,9 @@
 // Pure admission policy for combat audio. Lower ranks yield first. All times in seconds.
-export interface Sample {duration:number;priority:number;gap:number;group:string;gain:number;repeat?:number;core_only?:boolean}
+export interface Sample {
+    duration:number;priority:number;gap:number;group:string;gain:number;repeat?:number;core_only?:boolean;
+    // Alternate timbres share one repeat window. duck_db applies to admitted attacks only.
+    family?:string;duck_db?:number;
+}
 export interface Bank {version:number;music:number;stale:number;voices:number;clips:Record<string,Sample>;holds?:Record<string,Record<string,number>>}
 export class VoiceBudget {
     readonly bank:Bank;
@@ -28,7 +32,7 @@ export class VoiceBudget {
         if(!c||age>this.bank.stale||c.group==='visual')return -1;
         // Ice shares one launch sample between basic, innate and phoenix casts.
         if(c.core_only&&role!=='core')return -1;
-        if(this.next[c.group]>t+1e-7||this.repeatAt[name]>t+1e-7)return -1;
+        if(this.next[c.group]>t+1e-7||this.repeatAt[c.family??name]>t+1e-7)return -1;
         return c.priority;
     }
     /** Example: take('storm', 5.85, 0.01) returns a channel or -1 to stay quiet. */
@@ -47,7 +51,7 @@ export class VoiceBudget {
         this.names[slot]=name;
         this.until[slot]=t+c.duration;
         this.next[c.group]=t+c.gap;
-        if(c.repeat)this.repeatAt[name]=t+c.repeat;
+        if(c.repeat)this.repeatAt[c.family??name]=t+c.repeat;
         // Only an admitted sound can reserve space. Ignored events never postpone the next hit.
         const holds=this.bank.holds?.[c.group];
         if(holds)for(const group in holds){

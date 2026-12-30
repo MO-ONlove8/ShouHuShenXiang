@@ -2,13 +2,22 @@ import { Color, Graphics, Label, Node } from 'cc';
 import { layer, Piece, StageArt } from './StageArt';
 import { box, label, panel, plate } from './StageHud';
 import { text } from './Copy';
-import { battleHeaderOffset, seatX as px, seatY as py, boardBottom, rankPitch, summonOffset } from './BattleHeader';
+import { battleHeaderOffset, seatX as px, seatY as py, boardBottom, rankPitch, summonOffset, handX, handY } from './BattleHeader';
 import { panelText } from './PanelText';
 import type { ChoiceVideo } from './ChoiceVideo';
 
 export const gods=['wind','thunder','water','fire','ice'];
 export const names=['风神','雷神','水神','火神','冰神'];
 const gold='#ffdc86', ink='#101933', brown='#592810';
+// Pocket reel actors.js, expressed in battle seconds. The view can anticipate
+// a cooldown, but only a real ability-start event can play the release.
+const windup=.34,coreWindup=.56,followThrough=.23;
+function smooth(t:number):number{
+    t=Math.max(0,Math.min(1,t));
+    return t*t*(3-2*t);
+}
+const miniKeys:Record<string,string>={},glowKeys:Record<string,string>={};
+for(const god of gods){miniKeys[god]='mini_'+god;glowKeys[god]='reel_hand_'+god;}
 // D345. Selection and display share the body centre. Ignore cosmetic flinch/bob.
 export function enemyX(u:any):number{return 28+3.14*u.position.x;}
 export function enemyY(u:any,h:number):number{
@@ -70,7 +79,7 @@ export class PlayHud {
     private sideControls:Node;
     private relics:Piece[]=[];
     private counters:Label[]=[];
-    private slots:{base:Piece;unit:Piece;tier:Label;star:Piece}[]=[];
+    private slots:{base:Piece;unit:Piece;tier:Label;star:Piece;hand:Piece}[]=[];
     private shownTiers=new Uint8Array(14);
     private portrait:Piece[]=[];
     private summon:Piece;
@@ -90,7 +99,10 @@ export class PlayHud {
     private roster:any[]=[];
     private maxTier=0;
     private signature='';
-    private born=new Map<string,number>();
+    private born=new Map<string,{at:number;core:boolean}>();
+    private handClock=0;
+    private canCharge=false;
+    private quietHands=false;
     constructor(private root:Node,private art:StageArt,private catalogue:readonly {id:string;unit_type:string}[],
         private video:ChoiceVideo){
         const word=(x:number,y:number,size:number,title='')=>label(root,'HUD',x,y,size,title);
@@ -124,9 +136,10 @@ export class PlayHud {
         for(let row=0;row<2;row++){
             const seats=Array.from({length:7},()=>image('Seat'));
             const units=seats.map(()=>image('God'));
+            const hands=seats.map(()=>image('HandCharge'));
             const stars=seats.map(()=>image('Tier'));
             seats.forEach((base,col)=>this.slots.push({
-                base,unit:units[col],star:stars[col],tier:word(px(row*7+col)+6,0,12)
+                base,unit:units[col],hand:hands[col],star:stars[col],tier:word(px(row*7+col)+6,0,12)
             }));
         }
         for(const x of [78,312]){
@@ -241,6 +254,8 @@ export class PlayHud {
     wallLoss(delta:number,t:number):void{this.loss.string='−'+Math.round(delta);this.lossTime=t;}
     reset():void{
         this.mergeUntil=0;this.mergeAvailable=false;this.checkedSummons=this.checkedCount=-1;
+        this.handClock=0;this.canCharge=false;
+        for(const slot of this.slots)slot.hand.hide();
         this.lossTime=-1;this.expiry=0;this.signature='';this.born.clear();this.drag(0,0);this.aim();this.focus();this.owned([]);
     }
     /** Example: aim('A03',x,y,id) during drag, aim('A03') for tap selection, aim() on cancel. */
@@ -322,7 +337,49 @@ export class PlayHud {
         if(unit)this.ghost.put('mini_'+unit.god,1,x,y-6,1.12,1.12,0,.86);
         else this.ghost.hide();
     }
-    cast(id:string,time:number):void{this.born.set(id,time);}
+    /** Example: cast(e.sourceId,e.at,e.role==='core'). Coalesce simultaneous dual shots. */
+    cast(id:string,time:number,core=false):void{
+        const last=this.born.get(id);
+        if(!last)this.born.set(id,{at:time,core});
+        else if(time>=last.at){
+            last.core=core||(last.at===time&&last.core);
+            last.at=time;
+        }
+    }
+    /** Interpolate only between live snapshots. Example: animateHands(frame.now+residual). */
+    animateHands(now:number):void{
+        const quiet=this.quietHands,h=this.h;
+        const residual=Math.max(0,now-this.handClock);
+        for(const u of this.roster){
+            const i=u.slot,s=this.slots[i],key=u.god;
+            const last=this.born.get(u.id);
+            let d=last?now-last.at:Infinity,big=!!last?.core;
+            if(d>=followThrough&&this.canCharge){
+                const body=u.bodyReadiness?.remaining,innate=u.innateReadiness?.remaining,core=u.coreReadiness?.remaining;
+                const next=Math.min(body>0?body:Infinity,innate>0?innate:Infinity);
+                big=core>0&&core<=coreWindup&&core<=next;
+                // Never predict a release before the next authoritative tick.
+                const wait=(big?core:next)-residual;
+                d=wait<=(big?coreWindup:windup)?-Math.max(.001,wait):Infinity;
+            }
+            const pose=d>=-.125&&d<.235;
+            const wave=now*2.55+i*1.802;
+            const lift=quiet?0:smooth((d+.37)/.21)*(1-smooth((d+.16)/.135));
+            const out=quiet?0:smooth((d+.136)/.114)*(1-smooth((d-.04)/.24));
+            const spring=quiet?0:(big?3.5:1.95)*out-1.03*lift-.45*Math.sin(wave);
+            const spin=quiet?0:.024*Math.sin(wave*.91)+(key==='water'?-1:1)*(.056*lift-.054*out);
+            s.unit.put(miniKeys[key],pose?1:0,px(i),py(i,h)-2-spring,.91,.91,-spin*180/Math.PI);
+            const glow=glowKeys[key],lead=big?coreWindup:windup;
+            if(d< -lead||d>=followThrough||this.dragId||this.preview||!this.art.sheets[glow]){
+                s.hand.hide();continue;
+            }
+            const sample=d<0?d*windup/lead:d;
+            const frame=Math.round((sample+windup)*13/(windup+followThrough));
+            // Compensate for standard alpha on the small sprites (the film uses additive light).
+            const scale=quiet?.75:big?1.65:1.34;
+            s.hand.put(glow,frame,handX(i,key),handY(i,h,key),scale,scale,0,quiet?.38:1);
+        }
+    }
     private hasPair(units:any[],tier:number):boolean{
         for(let i=1;i<units.length;i++){
             for(let j=0;j<i;j++)if(matches(units[i],units[j],tier))return true;
@@ -419,7 +476,7 @@ export class PlayHud {
                     s.base.put('seat',0,x,y+9,.79,.52);s.star.put('star',0,x+7,y+13,.17,.17);
                     s.tier.string=String(u.tier);
                 }else{
-                    s.star.hide();s.unit.hide();s.tier.string='';
+                    s.star.hide();s.unit.hide();s.hand.hide();s.tier.string='';
                     if(i>=r.capacity)s.base.put('padlock',0,x,y);else s.base.hide();
                 }
             }
@@ -434,10 +491,10 @@ export class PlayHud {
         active.forEach((item:any,i:number)=>{
             this.counters[i].string=!item.implemented?'仅收藏':item.activeRemaining>0?'生效 '+Math.ceil(item.activeRemaining)+'s':item.remaining>0?Math.ceil(item.remaining)+'s':'';
         });
-        for(const u of r.units){
-            const age=now-(this.born.get(u.id)??-1),casting=age>=0&&age<.38;
-            const lift=quiet?0:casting?Math.sin(Math.PI*age/.38)*3:Math.sin(now*3+u.slot)*.65;
-            this.slots[u.slot].unit.put('mini_'+u.god,casting?1:0,px(u.slot),py(u.slot,h)-2-lift,.91,.91);
+        this.handClock=now;this.quietHands=quiet;this.canCharge=false;
+        for(const foe of this.enemies){
+            if(foe.attackable&&foe.hp>0&&!foe.downed){this.canCharge=true;break;}
         }
+        this.animateHands(now);
     }
 }

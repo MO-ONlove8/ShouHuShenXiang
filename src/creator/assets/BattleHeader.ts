@@ -12,6 +12,15 @@ export const boardBottom=86;
 export const seatX=(slot:number)=>37.5+52.5*(slot%7);
 export const seatY=(slot:number,h:number)=>h-boardBottom-rankPitch*(1.5-Math.floor(slot/7));
 export const castY=(slot:number,h:number)=>seatY(slot,h)-15;
+// Palm / staff tips measured on the five front-facing release poses. Leave
+// the tier badge and hit box in place even while the character springs up.
+const handOffsets:Record<string,readonly [number,number]>={
+    wind:[16,2],water:[-8,4],fire:[16,-3],thunder:[17,-5],ice:[17,-5]
+};
+/** Both the charge and the projectile use handX(unit.slot,unit.god). */
+export const handX=(slot:number,god:string):number=>seatX(slot)+(handOffsets[god]?.[0]??0);
+/** Example: handY(unit.slot,designHeight,unit.god). */
+export const handY=(slot:number,h:number,god:string):number=>seatY(slot,h)+(handOffsets[god]?.[1]??-15);
 export const summonOffset=244;
 interface Host {
     getWindowInfo?: () => WindowMetrics;

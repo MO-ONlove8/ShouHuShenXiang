@@ -1,9 +1,11 @@
 // Dense-layout QA only. A disposable frame tests all 14 cells, including corners of
 // row 2. It is drawn in memory without changing roster/economy/ads or save data.
-process.env.M2_DELIVERY='m5pocket';
+const reel=process.env.M2_DELIVERY==='m5reel';
+process.env.M2_DELIVERY=reel?'m5reel':'m5pocket';
 const path=require('node:path'),assert=require('node:assert/strict');
 const {run}=require('../m2/play.cjs');
-const out=path.resolve(__dirname,'../../production/ui/pocket-court-2026-12-30/check');
+const out=path.resolve(__dirname,reel?'../../production/technical/reel-check':'../../production/ui/pocket-court-2026-12-30/check');
+require('node:fs').mkdirSync(out,{recursive:true});
 run(async open=>{
   for(const [w,h] of [[390,844],[360,640]]){
     const {p,f,errors}=await open(w,h,2);
@@ -22,19 +24,24 @@ run(async open=>{
     await f.evaluate(()=>{inspectM2.b.update=()=>{};});
     await tap(190,H-154);await f.waitForFunction(()=>inspectM2.b.frame.phase==='battle');
     for(let j=0;j<3;j++)await tap(338,H-244);
-    const shots=await f.evaluate(()=>{
+    const shots=await f.evaluate(reel=>{
       const {b}=inspectM2;
       b.engine.advance(2.34);b.refresh();
       const projectiles=b.frame.projectiles.filter(a=>a.metadata?.role==='body'&&a.kind!=='thunder');
       const snapshots=projectiles.map((a,i)=>{
-        const l=b.combat.launches.get(a.id),p=b.combat.rising.list[i].node;
-        const expectedX=37.5+52.5*(l.slot%7),expectedY=b.height-170+46*Math.floor(l.slot/7);
+        const l=reel?b.combat.flight.flying.get(a.id):b.combat.launches.get(a.id);
+        const pieces=reel?b.combat.flight.shots.list:b.combat.rising.list;
+        const p=pieces[i].node;
+        const [dx,dy]=reel?{wind:[16,2],water:[-8,4],fire:[16,-3],ice:[17,-5]}[a.kind]:[0,-15];
+        const expectedX=37.5+52.5*(l.slot%7)+dx,expectedY=b.height-155+46*Math.floor(l.slot/7)+dy;
         return [a.kind,p.active,Math.hypot(p.position.x-expectedX,-p.position.y-expectedY)];
       });
       b.engine.advance(.18);b.refresh();
-      if(b.combat.rising.list.some(p=>p.node.active))throw Error('launch sprites did not retire');
+      if(reel){
+        if(!b.combat.flight.shots.list.some(p=>p.node.active&&p.node.position.y>170-b.height))throw Error('no visible flight');
+      }else if(b.combat.rising.list.some(p=>p.node.active))throw Error('launch sprites did not retire');
       return snapshots;
-    });
+    },reel);
     assert.ok(shots.length>0&&shots.every(([,active,distance])=>active&&distance<1),JSON.stringify(shots));
     console.log('Launch origin error in design pixels',shots);
     await f.evaluate(()=>{delete inspectM2.b.update;});

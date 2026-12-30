@@ -317,39 +317,290 @@
       "gap": 0.92,
       "group": "wall",
       "gain": 0.56
+    },
+    "reel_lift_wind": {
+      "duration": 0.27,
+      "priority": 2,
+      "gap": 0.385,
+      "group": "lift",
+      "gain": 0.56,
+      "repeat": 0.95
+    },
+    "reel_wind0": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_wind",
+      "duck_db": 0.72
+    },
+    "reel_wind1": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_wind",
+      "duck_db": 0.72
+    },
+    "reel_crit_wind": {
+      "duration": 0.53,
+      "priority": 5,
+      "gap": 0.52,
+      "group": "critical",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "duck_db": 1.6
+    },
+    "reel_water0": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_water",
+      "duck_db": 0.72
+    },
+    "reel_water1": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_water",
+      "duck_db": 0.72
+    },
+    "reel_crit_water": {
+      "duration": 0.53,
+      "priority": 5,
+      "gap": 0.52,
+      "group": "critical",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "duck_db": 1.6
+    },
+    "reel_lift_fire": {
+      "duration": 0.27,
+      "priority": 2,
+      "gap": 0.385,
+      "group": "lift",
+      "gain": 0.56,
+      "repeat": 0.95
+    },
+    "reel_fire0": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_fire",
+      "duck_db": 0.72
+    },
+    "reel_fire1": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_fire",
+      "duck_db": 0.72
+    },
+    "reel_crit_fire": {
+      "duration": 0.53,
+      "priority": 5,
+      "gap": 0.52,
+      "group": "critical",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "duck_db": 1.6
+    },
+    "reel_lift_thunder": {
+      "duration": 0.27,
+      "priority": 2,
+      "gap": 0.385,
+      "group": "lift",
+      "gain": 0.56,
+      "repeat": 0.95
+    },
+    "reel_thunder0": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_thunder",
+      "duck_db": 0.72
+    },
+    "reel_thunder1": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_thunder",
+      "duck_db": 0.72
+    },
+    "reel_crit_thunder": {
+      "duration": 0.53,
+      "priority": 5,
+      "gap": 0.52,
+      "group": "critical",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "duck_db": 1.6
+    },
+    "reel_lift_ice": {
+      "duration": 0.27,
+      "priority": 2,
+      "gap": 0.385,
+      "group": "lift",
+      "gain": 0.56,
+      "repeat": 0.95
+    },
+    "reel_ice0": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_ice",
+      "duck_db": 0.72
+    },
+    "reel_ice1": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_ice",
+      "duck_db": 0.72
+    },
+    "reel_crit_ice": {
+      "duration": 0.53,
+      "priority": 5,
+      "gap": 0.52,
+      "group": "critical",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "duck_db": 1.6
+    },
+    "reel_storm": {
+      "duration": 0.42,
+      "priority": 6,
+      "gap": 0.72,
+      "group": "core",
+      "gain": 0.56,
+      "duck_db": 2.7
+    },
+    "reel_bolt0": {
+      "duration": 0.43,
+      "priority": 9,
+      "gap": 0.26,
+      "group": "strike",
+      "gain": 0.56,
+      "duck_db": 3.3
+    },
+    "reel_bolt1": {
+      "duration": 0.48,
+      "priority": 10,
+      "gap": 0.26,
+      "group": "strike",
+      "gain": 0.56,
+      "duck_db": 3.3
+    },
+    "reel_bolt2": {
+      "duration": 1.13,
+      "priority": 11,
+      "gap": 0.26,
+      "group": "strike",
+      "gain": 0.56,
+      "duck_db": 5.1
+    },
+    "reel_roar": {
+      "duration": 1.55,
+      "priority": 6,
+      "gap": 0.72,
+      "group": "core",
+      "gain": 0.56,
+      "duck_db": 3.5
+    },
+    "reel_crush": {
+      "duration": 1.13,
+      "priority": 9,
+      "gap": 0.26,
+      "group": "dragon_hit",
+      "gain": 0.56,
+      "duck_db": 3.4
     }
   },
   "holds": {
     "critical": {
       "hit": 0.56,
-      "skill": 0.3
+      "skill": 0.3,
+      "impact": 0.385,
+      "lift": 0.25
     },
     "core": {
       "hit": 0.68,
       "skill": 0.58,
-      "critical": 0.36
+      "critical": 0.36,
+      "impact": 0.68,
+      "lift": 0.58
     },
     "skill": {
-      "hit": 0.5
+      "hit": 0.5,
+      "impact": 0.38,
+      "lift": 0.25
     },
     "phase": {
       "hit": 0.5,
       "critical": 0.3,
       "skill": 0.45,
-      "core": 0.16
+      "core": 0.16,
+      "impact": 0.5,
+      "lift": 0.45
     },
     "wall": {
       "hit": 0.55,
       "counter": 0.85,
       "critical": 0.28,
       "skill": 0.45,
-      "core": 0.16
+      "core": 0.16,
+      "impact": 0.55,
+      "lift": 0.45
     },
     "counter": {
-      "hit": 0.38
+      "hit": 0.38,
+      "impact": 0.38
     },
     "hit": {
       "skill": 0.22
+    },
+    "strike": {
+      "impact": 0.4,
+      "lift": 0.37,
+      "critical": 0.28,
+      "skill": 0.35
+    },
+    "impact": {
+      "skill": 0.22
+    },
+    "dragon_hit": {
+      "impact": 0.4,
+      "lift": 0.37,
+      "critical": 0.28,
+      "skill": 0.35
     }
   }
 }

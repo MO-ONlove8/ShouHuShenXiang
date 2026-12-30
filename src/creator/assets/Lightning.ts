@@ -1,6 +1,6 @@
 import {Node} from 'cc';
 import {Piece, StageArt} from './StageArt';
-import {seatX, castY} from './BattleHeader';
+import {handX, handY} from './BattleHeader';
 
 // D355. Separate the advancing leader and the short-lived contact discharge.
 // The combat core alone chooses the next target and resolves damage.
@@ -24,7 +24,7 @@ export class Lightning {
         this.used=0;this.end();
     }
     start(id:string,slot:number,h:number,time:number):void{
-        this.paths.set(id,{x:seatX(slot),y:castY(slot,h),hop:0,at:time,seed:slot*3});
+        this.paths.set(id,{x:handX(slot,'thunder'),y:handY(slot,h,'thunder'),hop:0,at:time,seed:slot*3});
     }
     contact(id:string,x:number,y:number,at:number):void{
         const from=this.paths.get(id);
@@ -38,10 +38,7 @@ export class Lightning {
         for(let i=this.tails.length-1;i>=0;i--){
             const t=this.tails[i],age=now-t.at;
             if(age>=.24){this.tails.splice(i,1);continue;}
-            // At 24 fps the handoff lasts about one frame, the contact glow lasts longer.
-            if(age<.074)this.line(t.from,t.x,t.y,t.at,(1-age/.074)*(quiet?.46:1),quiet);
-            const size=quiet?.59:.9;
-            this.take().put('chargeHit',age*33,t.x,t.y,size,size,0,quiet?.54:1);
+            if(age<.19)this.line(t.from,t.x,t.y,now,(1-age/.19)*(quiet?.32:.95),quiet);
         }
     }
     head(id:string,x:number,y:number,now:number,quiet:boolean):void{
@@ -51,7 +48,7 @@ export class Lightning {
         // Probe quickly, then cling to the moving lock. Only contact() can
         // generate an impact. Short hops can resolve within one simulation tick.
         const age=now-a.at;
-        const duration=Math.max(.045,Math.min(.125,Math.hypot(x-a.x,y-a.y)/1800));
+        const duration=a.hop?.106:.149;
         const u=Math.max(0,Math.min(1,age/duration));
         const tx=a.x+(x-a.x)*u, ty=a.y+(y-a.y)*u;
         this.line(a,tx,ty,now,quiet?.48:1,quiet);
@@ -65,8 +62,8 @@ export class Lightning {
     private line(a:Anchor,x:number,y:number,time:number,alpha:number,quiet:boolean):void{
         const dx=x-a.x,dy=y-a.y,length=Math.hypot(dx,dy);
         if(length<1)return;
-        const frame=quiet?0:Math.floor((time-a.at)*24+a.seed)%10;
-        this.take().put('filament',frame,a.x,a.y,Math.min(1,.59+length/390),length/320,
+        const frame=quiet?0:Math.floor((time-a.at)*27+a.seed)%12;
+        this.take().put('reel_arc',frame,a.x,a.y,(a.hop?.68:1)*Math.min(1.4,.67+length/480),length/200,
             -Math.atan2(dx,-dy)*degrees,alpha);
     }
 }

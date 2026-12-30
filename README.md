@@ -2,6 +2,12 @@
 
 竖屏五神守城游戏。召唤神灵，合成同神同阶的角色，在战斗中选择强化，守住城墙和神像。
 
+## 五神战技
+
+五神从手掌或杖尖发射，双弹分路，冰弹贯穿后继续飞行。战斗使用项目样片的绘制代码和分轨素材，按真实目标、技能和命中播放。三连天雷逐击发声，火龙分出场和首击两个阶段。
+
+[攻击与命中设计](design/quick-specs/reel-combat-2026-12-30.md) · [音效设计](design/audio/audio-reel-combat.md) · [改版前的暮色石庭](https://github.com/MO-ONlove8/ShouHuShenXiang/tree/073ec9533156b06c5220ee28b5875d29aad95074)
+
 ## 暮色石庭
 
 这一版以正面小神将和两排七列的战阵为中心，统一了启动、大厅、培养、选卡、图鉴、结算和商店的界面。战斗采用原创配乐与独立音效。开局有五个阵位，召唤时有机会扩位。战斗和存档规则保持不变。
@@ -30,7 +36,7 @@
 
 ```powershell
 node --test --test-concurrency=2 tests/t2/*.test.mjs tests/m2/*.test.mjs tests/m3/*.test.mjs tests/m4/*.test.mjs tests/m5/*.test.mjs
-$env:M2_DELIVERY = 'm5pocket'
+$env:M2_DELIVERY = 'm5reel'
 node tools/m2/build.mjs web-mobile
 node tools/m2/offline.cjs
 node tools/m2/offline.cjs --check
@@ -40,7 +46,7 @@ node tools/m2/offline.cjs --check
 
 ## 重新生成素材
 
-游戏工程内已包含生成好的运行时资源。制作素材时可从首个提交恢复改版前的图集底图，并用当前版本的原画重新生成。以下命令只在工作副本内恢复五个底图文件，不切换分支。素材工具使用 sharp 0.35.5、Python、NumPy 和 FFmpeg。
+游戏工程内已包含生成好的运行时资源。制作素材时可从首个提交恢复改版前的图集底图，并用当前版本的原画重新生成。以下命令只在工作副本内恢复五个底图文件，不切换分支。素材工具使用 Playwright、Edge、sharp 0.35.5、Python、NumPy 和 FFmpeg。
 
 ```powershell
 $before = 'production/ui/pocket-court-2026-12-30/before'
@@ -49,6 +55,9 @@ git archive --format=tar --output="$before/base.tar" ed05c85d6ba327b6939a65ddce7
 tar -xf "$before/base.tar" -C $before --strip-components=2
 node tools/m5/pocket-art.cjs --check
 python tools/m5/pocket-sound.py --check
+python tools/m5/reel-audio.py --check
+node tools/m5/reel-strokes.cjs --check
+node tools/m5/reel-special.cjs --check
 ```
 
-运行时包使用本地账户，不包含平台登录凭据。离线试玩文件由构建命令生成到 production/technical/m5pocket-2026-12-30。通过素材检查后，如需实际写回图集与音频，可在对应脚本中使用 --write 选项。
+运行时包使用本地账户，不包含平台登录凭据。离线试玩文件由构建命令生成到 production/technical/m5reel-2026-12-30。通过素材检查后，如需实际写回图集与音频，可在对应脚本中使用 --write 选项。

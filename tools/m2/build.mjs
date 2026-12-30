@@ -19,7 +19,7 @@ const localAccount = path.join(root,'tools/m4/local-account.ts');
 const editor = process.env.CREATOR_388 || 'E:/softstore/editors/Creator/3.8.8/CocosCreator.exe';
 const editorSha256 = '801334988540fa826a3016f21f8b7b039c855238e8f48bfa59b8bae393c11cb5';
 const scene = 'db://assets/Battle.scene';
-const platforms = delivery.version==='m5pocket' ? ['web-mobile'] :
+const platforms = ['m5pocket','m5reel'].includes(delivery.version) ? ['web-mobile'] :
   delivery.wechatOnly ? ['web-mobile','wechatgame'] : ['web-mobile','wechatgame','bytedance-mini-game'];
 const inputs = ['.creator','settings','assets','package.json','tsconfig.json'];
 const json = file => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -127,7 +127,7 @@ function splitForHost(staged) {
     valleys=[];
   }
   const arena = Object.keys(info.strips).filter(key=>!home.includes(key)&&!foes.includes(key)&&!later.includes(key)).map(key=>key+'.png');
-  for(const name of [...arena,'sfx','audio_bank.json','soundtrack.mp3','valley.jpg',...valleys])move(name,dest);
+  for(const name of [...arena,'reel_strokes.png','reel_special.png','sfx','audio_bank.json','soundtrack.mp3','valley.jpg',...valleys])move(name,dest);
   assert.deepEqual(fs.readdirSync(src).filter(n=>!n.endsWith('.meta')).sort(),
     ['home.jpg',...[1,2,3,4].map(i=>'home'+i+'.jpg'),'play_ui.png','play_ui.json',...home.map(key=>key+'.png'),
       ...(fs.existsSync(path.join(src,'title.jpg'))?['title.jpg']:[])].sort());

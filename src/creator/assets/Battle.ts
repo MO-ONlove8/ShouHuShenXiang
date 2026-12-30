@@ -386,6 +386,8 @@ export class Battle {
         const steps=Math.floor((this.elapsed+1e-9)/tick);
         if(!steps){
             this.combat.animateFire(this.frame.now+this.elapsed,this.prefs.quiet);
+            this.combat.animateShots(this.frame.now+this.elapsed,this.prefs.quiet);
+            this.hud.animateHands(this.frame.now+this.elapsed);
             return;
         }
         this.elapsed-=steps*tick;

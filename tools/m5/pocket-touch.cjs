@@ -1,8 +1,9 @@
 // Exercise the installed offline file through actual Creator touches. Temporary profile only.
-process.env.M2_DELIVERY='m5pocket';
+const reel=process.env.M2_DELIVERY==='m5reel';
+process.env.M2_DELIVERY=reel?'m5reel':'m5pocket';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {run}=require('../m2/play.cjs');
-const out=path.resolve(__dirname,'../../production/ui/pocket-court-2026-12-30/check');
+const out=path.resolve(__dirname,reel?'../../production/technical/reel-check':'../../production/ui/pocket-court-2026-12-30/check');
 fs.mkdirSync(out,{recursive:true});
 const results=[];
 run(async open=>{
