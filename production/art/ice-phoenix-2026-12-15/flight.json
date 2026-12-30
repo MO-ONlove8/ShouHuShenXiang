@@ -1,0 +1,26 @@
+{
+  "reference": "production/art/ice-god-character/v2/GOD-015-晶杖冰神-角色设计图鉴-v2.png",
+  "reference_sha256": "5726c471b61627c8b43e0f2ff815436b1456c43290ac5b6bd623d7280f1baef3",
+  "canvas": [
+    124,
+    126
+  ],
+  "anchor": [
+    62,
+    44
+  ],
+  "density": 2,
+  "count": 16,
+  "fps": 25,
+  "head": "one fixed profile, gold beak, navy eye",
+  "eye": [
+    4,
+    -24
+  ],
+  "tail_length": 72,
+  "wing_span": [
+    74,
+    112
+  ],
+  "clear_edge": 2
+}

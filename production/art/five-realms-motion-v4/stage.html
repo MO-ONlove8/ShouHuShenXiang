@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潮膜来袭 · 逐帧审阅</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--jade:#92e4d4;--gold:#ffdf9c;--muted:#abc8cb}
+body{margin:0;background:radial-gradient(ellipse at 25% 25%,#204f53,transparent 60%),linear-gradient(125deg,#102b35,#081721 85%);color:#e7f2ee;font:15px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{min-height:100svh;display:flex;align-items:center;justify-content:center;gap:clamp(32px,6vw,92px);padding:24px}
+canvas{display:block;width:min(calc((100svh - 48px)*390/844),46vw);height:auto;aspect-ratio:390/844;border-radius:18px;background:#071822;box-shadow:0 0 0 1px #e7cc9444,0 20px 56px #020d15a6}
+section{width:min(380px,100%);min-width:0}
+small{display:flex;align-items:center;gap:12px;color:var(--jade);letter-spacing:.14em;font-size:13px}
+small:before{content:"";width:8px;height:8px;transform:rotate(45deg);border:1px solid var(--gold);background:#b3985f55}
+h1{font:700 34px/1.35 STZhongsong,"Songti SC",serif;color:#fff0ce;letter-spacing:.08em;margin:8px 0 24px}
+.time{display:flex;align-items:baseline;justify-content:space-between;color:var(--jade);font:500 14px/1.4 Consolas,monospace;font-variant-numeric:tabular-nums}
+#clock{font-size:26px}#counter{color:var(--muted)}
+input{display:block;width:100%;height:44px;margin:0 0 8px;cursor:pointer;accent-color:var(--jade)}
+.group{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.options{grid-template-columns:1fr 1fr;margin-top:8px}
+button,a{font:inherit;color:inherit;cursor:pointer}
+button{min-height:46px;background:#14323c;border:1px solid #87b4b446;padding:6px 8px;border-radius:10px}
+button:hover{color:white;border-color:var(--jade);background:#204650}
+button[aria-pressed=true]{background:#a4e8d8;color:#0c353a;font-weight:bold}
+#play{color:#272920;background:var(--gold);font-weight:bold}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+p{font-size:13px;color:var(--muted);margin:18px 0 10px;line-height:1.8}
+a{display:inline-flex;align-items:center;color:var(--gold);min-height:44px;text-underline-offset:4px;font-size:14px}
+#status:empty{display:none}
+@media(max-width:740px){main{flex-direction:column;gap:16px;padding:12px}canvas{width:min(100%,30svh,390px)}h1{font-size:22px;margin:2px 0 8px}small{display:none}#clock{font-size:20px}input{margin-bottom:2px}p{margin:12px 0 4px}}
+</style>
+</head>
+<body>
+<main>
+<canvas width="780" height="1688" aria-label="潮膜来袭，第七关第五波，无声战斗演出"></canvas>
+<section>
+<small>第 7 关　·　第 5 波　/　潮膜来袭</small>
+<h1>逐帧审阅</h1>
+<div class="time"><output id="clock" aria-live="off">00:00.00</output><span id="counter"></span></div>
+<input aria-label="时间轴" type="range" min="0" max="22" step="any" value="0">
+<div class="group">
+<button id="prev" aria-keyshortcuts="ArrowLeft">上一帧</button>
+<button id="play" aria-keyshortcuts="Space">暂停</button>
+<button id="next" aria-keyshortcuts="ArrowRight">下一帧</button>
+</div>
+<div class="group options">
+<button id="rate" aria-pressed="false">半速</button>
+<button id="mode" aria-pressed="false">纯动作</button>
+</div>
+<p id="status" role="status">正在加载动作素材…</p>
+<p>拖动时间轴或按左右方向键逐帧查看，空格播放或暂停。<br>此页无声，切换纯动作可在原帧对照特效。</p>
+<a href="index.html">← 返回战斗演出</a>
+</section>
+</main>
+<script src="atlas.js"></script>
+<script src="motion.js"></script>
+<script src="draw.js"></script>
+<script>
+let playing=true,rate=1,only=false,time=0,last=0;
+const slider=document.querySelector('input');
+(()=>{
+ const params=new URLSearchParams(location.search), exporting=params.has('export');
+ const ui=id=>document.getElementById(id), fps=60, count=Math.round(duration*fps);
+ const frameAt=t=>Math.min(count-1,Math.max(0,Math.floor(t*fps+1e-6)));
+ const frameTime=n=>Math.max(0,Math.min(count-1,n))/fps;
+ let loaded=false,raf=0;
+ playing=!exporting&&!params.has('frame')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ only=params.get('only')==='1';rate=params.get('rate')==='0.5'?.5:1;
+ time=frameTime(Math.trunc(Number(params.get('frame'))||0));
+ slider.max=frameTime(count-1);
+ function refresh(){
+  ui('play').textContent=playing?'暂停':'播放';
+  ui('rate').setAttribute('aria-pressed',rate===.5);
+  ui('mode').setAttribute('aria-pressed',only);
+ }
+ function paint(){
+  const n=frameAt(time), t=n/fps;
+  slider.value=t;slider.setAttribute('aria-valuetext','第 '+(n+1)+' 帧，共 '+count+' 帧');
+  ui('clock').textContent='00:'+t.toFixed(2).padStart(5,'0');
+  ui('counter').textContent=(n+1)+' / '+count+' 帧';
+  if(loaded)draw(t,only);
+ }
+ function update(now){
+  if(!playing)return;
+  if(last)time=(time+Math.min(.1,(now-last)/1000)*rate)%duration;
+  last=now;paint();raf=requestAnimationFrame(update);
+ }
+ function setPlaying(next){
+  cancelAnimationFrame(raf);last=0;playing=next;refresh();
+  if(loaded&&playing)raf=requestAnimationFrame(update);
+ }
+ function seek(n){
+  setPlaying(false);time=frameTime(n);paint();
+ }
+ ui('play').onclick=()=>setPlaying(!playing);
+ ui('rate').onclick=()=>{rate=rate===1?.5:1;refresh()};
+ ui('mode').onclick=()=>{only=!only;refresh();paint()};
+ ui('prev').onclick=()=>seek(frameAt(time)-1);
+ ui('next').onclick=()=>seek(frameAt(time)+1);
+ slider.oninput=()=>seek(Math.round(+slider.value*fps));
+ document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.code==='Space'&&!e.target.closest('button,a')){e.preventDefault();if(!e.repeat)setPlaying(!playing)}
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();seek(frameAt(time)+(e.key==='ArrowLeft'?-1:1))}
+ });
+ refresh();
+ ready.then(()=>{
+  loaded=true;ui('status').textContent='';
+  if(exporting){draw(0);return}
+  paint();setPlaying(playing);
+ }).catch(()=>{ui('status').textContent='素材读取失败，请检查同目录下的 art 文件夹。'});
+})();
+</script>
+</body></html>

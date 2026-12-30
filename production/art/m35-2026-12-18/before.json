@@ -1,0 +1,136 @@
+{
+  "marcher": {
+    "sheet": "frontHome",
+    "start": 0,
+    "count": 8,
+    "stride": 18
+  },
+  "runner": {
+    "sheet": "frontHome",
+    "start": 8,
+    "count": 8,
+    "stride": 23
+  },
+  "thrower": {
+    "sheet": "frontField",
+    "start": 0,
+    "count": 8,
+    "stride": 18
+  },
+  "charger": {
+    "sheet": "frontField",
+    "start": 8,
+    "count": 8,
+    "stride": 19
+  },
+  "striker": {
+    "sheet": "frontField",
+    "start": 16,
+    "count": 8,
+    "stride": 19
+  },
+  "weaver": {
+    "sheet": "frontField",
+    "start": 24,
+    "count": 8,
+    "stride": 21
+  },
+  "tide_film": {
+    "sheet": "frontHome",
+    "start": 16,
+    "count": 8,
+    "stride": 17
+  },
+  "frost_shell": {
+    "sheet": "frontField",
+    "start": 32,
+    "count": 8,
+    "stride": 17
+  },
+  "flame_coat": {
+    "sheet": "frontField",
+    "start": 40,
+    "count": 8,
+    "stride": 17
+  },
+  "thunder_mark": {
+    "sheet": "frontField",
+    "start": 48,
+    "count": 8,
+    "stride": 17
+  },
+  "wind_sail": {
+    "sheet": "frontField",
+    "start": 56,
+    "count": 8,
+    "stride": 17
+  },
+  "shifter": {
+    "sheet": "frontField",
+    "start": 64,
+    "count": 8,
+    "stride": 19,
+    "alt": 72
+  },
+  "shield": {
+    "sheet": "frontField",
+    "start": 80,
+    "count": 8,
+    "stride": 17
+  },
+  "stubborn": {
+    "sheet": "frontField",
+    "start": 88,
+    "count": 8,
+    "stride": 17
+  },
+  "steady": {
+    "sheet": "frontField",
+    "start": 96,
+    "count": 8,
+    "stride": 17
+  },
+  "recoil": {
+    "sheet": "frontField",
+    "start": 104,
+    "count": 8,
+    "stride": 17
+  },
+  "healer": {
+    "sheet": "frontField",
+    "start": 112,
+    "count": 8,
+    "stride": 17
+  },
+  "reviver": {
+    "sheet": "frontField",
+    "start": 120,
+    "count": 8,
+    "stride": 17
+  },
+  "raider": {
+    "sheet": "frontLeaders",
+    "start": 0,
+    "count": 8,
+    "stride": 25
+  },
+  "tide_thunder": {
+    "sheet": "frontLeaders",
+    "start": 8,
+    "count": 8,
+    "stride": 23
+  },
+  "siege": {
+    "sheet": "frontLeaders",
+    "start": 16,
+    "count": 8,
+    "stride": 23
+  },
+  "magma_frost": {
+    "sheet": "frontLeaders",
+    "start": 24,
+    "count": 8,
+    "stride": 25,
+    "alt": 32
+  }
+}

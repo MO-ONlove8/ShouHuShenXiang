@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "voices": 4,
+  "stale": 0.12,
+  "music": 0.69,
+  "clips": {
+    "cast_wind": {
+      "duration": 0.27,
+      "priority": 2,
+      "gap": 0.23,
+      "group": "cast",
+      "gain": 0.25
+    },
+    "hit_wind": {
+      "duration": 0.16,
+      "priority": 3,
+      "gap": 0.17,
+      "group": "hit",
+      "gain": 0.32
+    },
+    "cast_thunder": {
+      "duration": 0.27,
+      "priority": 2,
+      "gap": 0.23,
+      "group": "cast",
+      "gain": 0.25
+    },
+    "hit_thunder": {
+      "duration": 0.15,
+      "priority": 3,
+      "gap": 0.17,
+      "group": "hit",
+      "gain": 0.32
+    },
+    "cast_water": {
+      "duration": 0.27,
+      "priority": 2,
+      "gap": 0.23,
+      "group": "cast",
+      "gain": 0.25
+    },
+    "hit_water": {
+      "duration": 0.18,
+      "priority": 3,
+      "gap": 0.17,
+      "group": "hit",
+      "gain": 0.32
+    },
+    "cast_fire": {
+      "duration": 0.27,
+      "priority": 2,
+      "gap": 0.23,
+      "group": "cast",
+      "gain": 0.25
+    },
+    "hit_fire": {
+      "duration": 0.28,
+      "priority": 3,
+      "gap": 0.17,
+      "group": "hit",
+      "gain": 0.32
+    },
+    "cast_ice": {
+      "duration": 0.27,
+      "priority": 2,
+      "gap": 0.23,
+      "group": "cast",
+      "gain": 0.25
+    },
+    "hit_ice": {
+      "duration": 0.23,
+      "priority": 3,
+      "gap": 0.17,
+      "group": "hit",
+      "gain": 0.32
+    },
+    "critical": {
+      "duration": 0.2,
+      "priority": 5,
+      "gap": 0.08,
+      "group": "critical",
+      "gain": 0.55
+    },
+    "storm": {
+      "duration": 0.5,
+      "priority": 6,
+      "gap": 0.18,
+      "group": "storm",
+      "gain": 0.48
+    },
+    "vortex": {
+      "duration": 0.83,
+      "priority": 6,
+      "gap": 0.2,
+      "group": "vortex",
+      "gain": 0.51
+    },
+    "dragon": {
+      "duration": 0.85,
+      "priority": 6,
+      "gap": 0.2,
+      "group": "dragon",
+      "gain": 0.48
+    },
+    "beam": {
+      "duration": 0.25,
+      "priority": 3,
+      "gap": 0.12,
+      "group": "beam",
+      "gain": 0.43
+    },
+    "bless": {
+      "duration": 0.36,
+      "priority": 3,
+      "gap": 0.15,
+      "group": "bless",
+      "gain": 0.55
+    },
+    "toss": {
+      "duration": 0.19,
+      "priority": 3,
+      "gap": 0.1,
+      "group": "toss",
+      "gain": 0.4
+    },
+    "trunk": {
+      "duration": 0.39,
+      "priority": 5,
+      "gap": 0.1,
+      "group": "wall",
+      "gain": 0.69
+    },
+    "rock": {
+      "duration": 0.23,
+      "priority": 5,
+      "gap": 0.1,
+      "group": "wall",
+      "gain": 0.66
+    },
+    "open": {
+      "duration": 0.3,
+      "priority": 6,
+      "gap": 0.1,
+      "group": "open",
+      "gain": 0.57
+    },
+    "close": {
+      "duration": 0.27,
+      "priority": 6,
+      "gap": 0.1,
+      "group": "close",
+      "gain": 0.57
+    },
+    "birth": {
+      "duration": 0.33,
+      "priority": 6,
+      "gap": 0.1,
+      "group": "birth",
+      "gain": 0.59
+    },
+    "exit": {
+      "duration": 0.23,
+      "priority": 1,
+      "gap": 0.1,
+      "group": "exit",
+      "gain": 0.43
+    },
+    "slap": {
+      "duration": 0.16,
+      "priority": 3,
+      "gap": 0.1,
+      "group": "slap",
+      "gain": 0.33
+    },
+    "counter": {
+      "duration": 0.14,
+      "priority": 1,
+      "gap": 0.14,
+      "group": "counter",
+      "gain": 0.29
+    },
+    "down": {
+      "duration": 0.12,
+      "priority": 1,
+      "gap": 0.14,
+      "group": "down",
+      "gain": 0.34
+    }
+  }
+}

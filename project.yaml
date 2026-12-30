@@ -1,0 +1,44 @@
+# Cocos Creator 3.8.8 · see docs/engine-reference/cocos/VERSION.md
+schema_version: 1
+framework:
+  version: 1.3.0
+  last_upgraded: 2026-12-01
+project:
+  name: 守护神像
+  stage: Technical Setup
+modes:
+  rigor: minimal
+  automation: guided
+updates:
+  check: false
+engine:
+  name: Cocos
+  version: "3.8.8"
+  language: TypeScript
+  rendering: "2D"
+  physics: "Custom 2D"
+  code_root: src
+  test_root: tests
+specialists:
+  code: engine-programmer
+  shader: technical-artist
+  ui: ui-programmer
+  additional: ["gameplay-programmer", "performance-analyst"]
+naming:
+  classes: PascalCase
+  variables: camelCase
+  constants: UPPER_SNAKE_CASE
+  signals: camelCase
+  files: PascalCase
+  scenes: PascalCase
+platform:
+  targets: ["wechatgame", "bytedance-mini-game"]
+  input_methods: ["Touch"]
+  primary_input: Touch
+  touch_support: Full
+  gamepad_support: None
+# M4 local exports. No distribution or real app credentials.
+commands:
+  build: "node tools/m2/build.mjs"
+  test: "node --test tests/t2/*.test.mjs tests/m2/*.test.mjs tests/m3/*.test.mjs tests/m4/*.test.mjs"
+  smoke: "node tools/m2/build.mjs --check"

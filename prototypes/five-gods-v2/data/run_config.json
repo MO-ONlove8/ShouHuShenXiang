@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "baseline": "h1_g1_untrained_no_daily_items",
+  "sources": [
+    "design/gdd/critical-cards-and-daily-shop.md:1",
+    "design/requirements.md",
+    "design/combat-validation-plan.md",
+    "design/combat-execution-rules.md",
+    "design/quick-specs/v2-h1-run-state-2026-12-07.md"
+  ],
+  "summon": {
+    "god_order": [
+      "wind",
+      "thunder",
+      "water",
+      "fire",
+      "ice"
+    ],
+    "preferred_weight": 30,
+    "other_weight": 17.5,
+    "pity_miss_limit": 7,
+    "capacity_growth_probability": 0.2,
+    "post_expansion_merge_weight_multiplier": 3
+  },
+  "curtain_damage_factor": 0.5,
+  "choice_weight_status": "studio_h1_prototype_equal_legal_cards",
+  "choice_weights": {
+    "wind_enlarge": 1,
+    "wind_multi": 1,
+    "wind_attack": 1,
+    "thunder_5": 1,
+    "thunder_7": 1,
+    "thunder_dual": 1,
+    "fire_speed": 1,
+    "fire_dual": 1,
+    "fire_attack": 1,
+    "ice_pierce": 1,
+    "ice_attack": 1,
+    "ice_dual": 1,
+    "wind_core_1": 1,
+    "wind_core_2": 1,
+    "thunder_core_1": 1,
+    "thunder_core_2": 1,
+    "water_core_1": 1,
+    "water_core_2": 1,
+    "fire_core_1": 1,
+    "fire_core_2": 1,
+    "ice_core_1": 1,
+    "ice_core_2": 1,
+    "team_critical": 1
+  }
+}

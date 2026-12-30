@@ -1,0 +1,929 @@
+{
+  "source": "Project-owned V2 turnarounds and supplemental frontal trio",
+  "poses": 8,
+  "rigs": {
+    "marcher": {
+      "axis": 0.56,
+      "feet": [
+        0.32,
+        0.548,
+        0.59,
+        0.85
+      ],
+      "arms": [
+        0.355,
+        0.78,
+        0.6,
+        0.938
+      ],
+      "chest": 0.64,
+      "split": 0.8,
+      "gait": "biped",
+      "size": [
+        183,
+        185
+      ],
+      "density": 4.5,
+      "origin": [
+        102.48,
+        185
+      ],
+      "raw": [
+        263,
+        265
+      ],
+      "crop": [
+        520,
+        102,
+        802,
+        386
+      ],
+      "file": "production/art/basic-enemy-character/配色图鉴-2026-12-14-v2/basic-enemy-行军者.png",
+      "sha256": "b515579ad3409fb32cb8153986b231f9a863d99324286c5283495bd90a5abc47"
+    },
+    "runner": {
+      "axis": 0.5,
+      "feet": [
+        0.29,
+        0.479,
+        0.52,
+        0.71
+      ],
+      "chest": 0.68,
+      "split": 0.8,
+      "gait": "quad",
+      "size": [
+        126,
+        176
+      ],
+      "density": 4.5,
+      "origin": [
+        63,
+        176
+      ],
+      "raw": [
+        180,
+        250
+      ],
+      "crop": [
+        616,
+        28,
+        818,
+        298
+      ],
+      "file": "production/art/basic-enemy-character/配色图鉴-2026-12-14-v2/basic-enemy-疾跑者.png",
+      "sha256": "99d4f68426c6b8c9a0c14e555b5261dd49cb4ee63c47b18305cdc33f56b8f58f"
+    },
+    "thrower": {
+      "axis": 0.52,
+      "feet": [
+        0.25,
+        0.502,
+        0.55,
+        0.87
+      ],
+      "arms": [
+        0.29,
+        0.766,
+        0.625,
+        0.86
+      ],
+      "chest": 0.68,
+      "split": 0.84,
+      "gait": "biped",
+      "size": [
+        187,
+        212
+      ],
+      "density": 4.5,
+      "origin": [
+        97.24000000000001,
+        212
+      ],
+      "raw": [
+        214,
+        242
+      ],
+      "crop": [
+        610,
+        66,
+        844,
+        330
+      ],
+      "file": "production/art/basic-enemy-character/配色图鉴-2026-12-14-v2/basic-enemy-投掷者.png",
+      "sha256": "476e7d9a936aeb5f131e7f3b9ec777be9b2639f8ec7ce748e74777784e2fbe6e"
+    },
+    "charger": {
+      "axis": 0.5,
+      "feet": [
+        0,
+        0.359,
+        0.65,
+        1
+      ],
+      "chest": 0.61,
+      "split": 0.76,
+      "gait": "quad",
+      "size": [
+        179,
+        153
+      ],
+      "density": 4.5,
+      "origin": [
+        89.5,
+        153
+      ],
+      "raw": [
+        263,
+        225
+      ],
+      "crop": [
+        580,
+        58,
+        860,
+        300
+      ],
+      "file": "production/art/basic-enemy-character/配色图鉴-2026-12-14-v2/basic-enemy-冲撞者.png",
+      "sha256": "b54823f6cf396e03bf7e9eada877c6f1662612e95b7a9f69004c2cdc9048fe54"
+    },
+    "striker": {
+      "axis": 0.535,
+      "feet": [
+        0.217,
+        0.491,
+        0.55,
+        0.858
+      ],
+      "arms": [
+        0.322,
+        0.76,
+        0.335,
+        0.897
+      ],
+      "chest": 0.45,
+      "split": 0.74,
+      "gait": "biped",
+      "size": [
+        208,
+        189
+      ],
+      "density": 4.5,
+      "origin": [
+        111.28,
+        189
+      ],
+      "raw": [
+        695,
+        633
+      ],
+      "crop": [
+        8,
+        8,
+        797,
+        707
+      ],
+      "file": "production/art/m32-front-2026-12-16/three-front.png",
+      "sha256": "5dd8777d1a1d57ee0143b118f11e45a041bd35dbe2c4be0174271c6f0189966d"
+    },
+    "weaver": {
+      "axis": 0.5,
+      "feet": [
+        0.285,
+        0.45,
+        0.55,
+        0.72
+      ],
+      "chest": 0.74,
+      "split": 0.86,
+      "gait": "biped",
+      "size": [
+        195,
+        162
+      ],
+      "density": 4.5,
+      "origin": [
+        97.5,
+        162
+      ],
+      "raw": [
+        224,
+        186
+      ],
+      "crop": [
+        561,
+        79,
+        805,
+        288
+      ],
+      "file": "production/art/basic-enemy-character/配色图鉴-2026-12-14-v2/basic-enemy-游移者.png",
+      "sha256": "5150cc718d77e5d966a3f0ee31d402b0d920787fd9dedbdc6ebdf4bd205309a7"
+    },
+    "tide_film": {
+      "axis": 0.5,
+      "feet": [
+        0.32,
+        0.46,
+        0.54,
+        0.69
+      ],
+      "arms": [
+        0.185,
+        0.82,
+        0.57,
+        0.86
+      ],
+      "chest": 0.64,
+      "split": 0.81,
+      "gait": "float",
+      "size": [
+        180,
+        189
+      ],
+      "density": 4.5,
+      "origin": [
+        90,
+        189
+      ],
+      "raw": [
+        218,
+        229
+      ],
+      "crop": [
+        486,
+        74,
+        720,
+        326
+      ],
+      "file": "production/art/elemental-enemy-character/生成图鉴-2026-12-14-v2/elemental-enemy-潮膜者.png",
+      "sha256": "7991f7599a002d745fc60b6d6de25c839fab2f95a70f97d8e7e45c55c45dcb3f"
+    },
+    "frost_shell": {
+      "axis": 0.5,
+      "feet": [
+        0,
+        0.323,
+        0.67,
+        1
+      ],
+      "chest": 0.55,
+      "split": 0.75,
+      "gait": "quad",
+      "size": [
+        184,
+        158
+      ],
+      "density": 4.5,
+      "origin": [
+        92,
+        158
+      ],
+      "raw": [
+        315,
+        270
+      ],
+      "crop": [
+        34,
+        33,
+        376,
+        328
+      ],
+      "file": "production/art/elemental-enemy-character/生成图鉴-2026-12-14-v2/elemental-enemy-霜壳者.png",
+      "sha256": "716eba833f4eb29170cf2212667bc8409620956c9781035b5564d1f67f06ed00"
+    },
+    "flame_coat": {
+      "axis": 0.5,
+      "feet": [
+        0.205,
+        0.478,
+        0.54,
+        0.82
+      ],
+      "arms": [
+        0.249,
+        0.75,
+        0.694,
+        0.885
+      ],
+      "chest": 0.7,
+      "split": 0.84,
+      "gait": "biped",
+      "size": [
+        151,
+        180
+      ],
+      "density": 4.5,
+      "origin": [
+        75.5,
+        180
+      ],
+      "raw": [
+        222,
+        264
+      ],
+      "crop": [
+        596,
+        13,
+        851,
+        298
+      ],
+      "file": "production/art/elemental-enemy-character/生成图鉴-2026-12-14-v2/elemental-enemy-焰衣者.png",
+      "sha256": "3faf7fc7343adfb620d2ed66a58b4c4f39c8b2629778c4fd3d8cefa7d9625cc4"
+    },
+    "thunder_mark": {
+      "axis": 0.5,
+      "feet": [
+        0.164,
+        0.42,
+        0.58,
+        0.825
+      ],
+      "chest": 0.67,
+      "split": 0.8,
+      "gait": "quad",
+      "size": [
+        134,
+        158
+      ],
+      "density": 4.5,
+      "origin": [
+        67,
+        158
+      ],
+      "raw": [
+        265,
+        312
+      ],
+      "crop": [
+        52,
+        24,
+        351,
+        348
+      ],
+      "file": "production/art/elemental-enemy-character/生成图鉴-2026-12-14-v2/elemental-enemy-雷纹者.png",
+      "sha256": "de709c4bd80f2355512fcb93f9d89129157042b338afa27472443648f01a0c4a"
+    },
+    "wind_sail": {
+      "axis": 0.5,
+      "feet": [
+        0.33,
+        0.475,
+        0.54,
+        0.685
+      ],
+      "arms": [
+        0.263,
+        0.737,
+        0.02,
+        0.648
+      ],
+      "chest": 0.61,
+      "split": 0.81,
+      "gait": "wing",
+      "size": [
+        212,
+        180
+      ],
+      "density": 4.5,
+      "origin": [
+        106,
+        180
+      ],
+      "raw": [
+        268,
+        228
+      ],
+      "crop": [
+        592,
+        34,
+        882,
+        289
+      ],
+      "file": "production/art/elemental-enemy-character/生成图鉴-2026-12-14-v2/elemental-enemy-风帆者.png",
+      "sha256": "4ad9705834c13ccbedb0ba6d17bb1956836bda367b2fa1bbf0ce38c449d3d5ff"
+    },
+    "shifter": {
+      "axis": 0.5,
+      "feet": [
+        0.16,
+        0.47,
+        0.53,
+        0.842
+      ],
+      "arms": [
+        0.211,
+        0.79,
+        0.58,
+        0.886
+      ],
+      "chest": 0.6,
+      "split": 0.8,
+      "gait": "biped",
+      "size": [
+        131,
+        198
+      ],
+      "density": 4.5,
+      "origin": [
+        65.5,
+        198
+      ],
+      "raw": [
+        154,
+        233
+      ],
+      "crop": [
+        448,
+        90,
+        624,
+        344
+      ],
+      "file": "production/art/elemental-enemy-character/生成图鉴-2026-12-14-v2/elemental-enemy-变相者.png",
+      "sha256": "dd082020a7bd2fe4797f8d13576a5b451bcfef7ac7bc65deec9586c48a86dfdc"
+    },
+    "shifter_alt": {
+      "axis": 0.5,
+      "feet": [
+        0.16,
+        0.47,
+        0.53,
+        0.842
+      ],
+      "arms": [
+        0.211,
+        0.79,
+        0.58,
+        0.886
+      ],
+      "chest": 0.6,
+      "split": 0.8,
+      "gait": "biped",
+      "size": [
+        131,
+        198
+      ],
+      "density": 4.5,
+      "origin": [
+        65.5,
+        198
+      ],
+      "raw": [
+        154,
+        233
+      ],
+      "crop": [
+        448,
+        90,
+        624,
+        344
+      ],
+      "file": "production/art/elemental-enemy-character/生成图鉴-2026-12-14-v2/elemental-enemy-变相者.png",
+      "sha256": "dd082020a7bd2fe4797f8d13576a5b451bcfef7ac7bc65deec9586c48a86dfdc"
+    },
+    "shield": {
+      "axis": 0.5,
+      "feet": [
+        0.246,
+        0.445,
+        0.555,
+        0.756
+      ],
+      "arms": [
+        0.196,
+        0.804,
+        0.15,
+        0.905
+      ],
+      "chest": 0.49,
+      "split": 0.81,
+      "gait": "biped",
+      "size": [
+        221,
+        212
+      ],
+      "density": 4.5,
+      "origin": [
+        110.5,
+        212
+      ],
+      "raw": [
+        244,
+        233
+      ],
+      "crop": [
+        548,
+        50,
+        817,
+        313
+      ],
+      "file": "production/art/elite-enemy-character/生成图鉴-2026-12-14-v2/elite-enemy-护幕.png",
+      "sha256": "d8120ab3be2f8add0663ed20dfb708010431fdf38078ea04afc048ca8b9d890c"
+    },
+    "stubborn": {
+      "axis": 0.5,
+      "feet": [
+        0,
+        0.383,
+        0.62,
+        1
+      ],
+      "chest": 0.6,
+      "split": 0.72,
+      "gait": "quad",
+      "size": [
+        135,
+        198
+      ],
+      "density": 4.5,
+      "origin": [
+        67.5,
+        198
+      ],
+      "raw": [
+        184,
+        269
+      ],
+      "crop": [
+        676,
+        16,
+        898,
+        309
+      ],
+      "file": "production/art/elite-enemy-character/生成图鉴-2026-12-14-v2/elite-enemy-顽足.png",
+      "sha256": "4272cf50c3dbde473284c24fa73ff1197ebedf1cdb2189f40ed49b301281482e"
+    },
+    "steady": {
+      "axis": 0.5,
+      "feet": [
+        0.08,
+        0.45,
+        0.555,
+        0.913
+      ],
+      "arms": [
+        0.217,
+        0.783,
+        0.45,
+        0.86
+      ],
+      "chest": 0.31,
+      "split": 0.73,
+      "gait": "biped",
+      "size": [
+        211,
+        212
+      ],
+      "density": 4.5,
+      "origin": [
+        105.5,
+        212
+      ],
+      "raw": [
+        238,
+        239
+      ],
+      "crop": [
+        548,
+        35,
+        811,
+        301
+      ],
+      "file": "production/art/elite-enemy-character/生成图鉴-2026-12-14-v2/elite-enemy-稳足.png",
+      "sha256": "98a3c5f80984e5a39d8bd844e40e1dba8595cd2355e6934e01b58613372adaaf"
+    },
+    "recoil": {
+      "axis": 0.405,
+      "feet": [
+        0.048,
+        0.321,
+        0.492,
+        0.75
+      ],
+      "arms": [
+        0.204,
+        0.61,
+        0.36,
+        0.745
+      ],
+      "chest": 0.35,
+      "split": 0.67,
+      "gait": "biped",
+      "size": [
+        164,
+        194
+      ],
+      "density": 4.5,
+      "origin": [
+        66.42,
+        194
+      ],
+      "raw": [
+        546,
+        643
+      ],
+      "crop": [
+        813,
+        3,
+        1480,
+        707
+      ],
+      "file": "production/art/m32-front-2026-12-16/three-front.png",
+      "sha256": "5dd8777d1a1d57ee0143b118f11e45a041bd35dbe2c4be0174271c6f0189966d"
+    },
+    "healer": {
+      "axis": 0.5,
+      "feet": [
+        0.14,
+        0.436,
+        0.56,
+        0.87
+      ],
+      "arms": [
+        0.263,
+        0.74,
+        0.45,
+        0.9
+      ],
+      "chest": 0.45,
+      "split": 0.856,
+      "gait": "biped",
+      "size": [
+        156,
+        207
+      ],
+      "density": 4.5,
+      "origin": [
+        78,
+        207
+      ],
+      "raw": [
+        497,
+        661
+      ],
+      "crop": [
+        1488,
+        0,
+        2120,
+        712
+      ],
+      "file": "production/art/m32-front-2026-12-16/three-front.png",
+      "sha256": "5dd8777d1a1d57ee0143b118f11e45a041bd35dbe2c4be0174271c6f0189966d"
+    },
+    "reviver": {
+      "axis": 0.5,
+      "feet": [
+        0.14,
+        0.447,
+        0.55,
+        0.856
+      ],
+      "arms": [
+        0.242,
+        0.758,
+        0.46,
+        0.875
+      ],
+      "chest": 0.4,
+      "split": 0.76,
+      "gait": "biped",
+      "size": [
+        204,
+        207
+      ],
+      "density": 4.5,
+      "origin": [
+        102,
+        207
+      ],
+      "raw": [
+        288,
+        292
+      ],
+      "crop": [
+        592,
+        27,
+        917,
+        349
+      ],
+      "file": "production/art/elite-enemy-character/生成图鉴-2026-12-14-v2/elite-enemy-复起.png",
+      "sha256": "e504c7339368eec4af52e23d0c197c2e2dd9125e2dc18ebab4b11cb14e454710"
+    },
+    "raider": {
+      "axis": 0.5,
+      "feet": [
+        0,
+        0.46,
+        0.54,
+        1
+      ],
+      "chest": 0.64,
+      "split": 0.76,
+      "gait": "quad",
+      "size": [
+        232,
+        343
+      ],
+      "density": 3.8951612903225805,
+      "origin": [
+        116,
+        343
+      ],
+      "raw": [
+        208,
+        307
+      ],
+      "crop": [
+        640,
+        45,
+        880,
+        379
+      ],
+      "file": "production/art/boss-character/生成图鉴-2026-12-14-v2/boss-掠袭.png",
+      "sha256": "53a527133505ce6649e277449c3b2146f40092ad0557a6e32e31bf1d651ba848"
+    },
+    "tide_thunder": {
+      "axis": 0.5,
+      "feet": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "arms": [
+        0.194,
+        0.806,
+        0.612,
+        1
+      ],
+      "chest": 0.56,
+      "split": 0.72,
+      "gait": "float",
+      "size": [
+        367,
+        316
+      ],
+      "density": 3.8951612903225805,
+      "origin": [
+        183.5,
+        316
+      ],
+      "raw": [
+        297,
+        255
+      ],
+      "crop": [
+        682,
+        49,
+        1000,
+        331
+      ],
+      "file": "production/art/boss-character/生成图鉴-2026-12-14-v2/boss-潮雷.png",
+      "sha256": "103a18d30b34ea8456fee4ab366e9688bae442949b3af69ef78063f064c126b5"
+    },
+    "siege": {
+      "axis": 0.445,
+      "feet": [
+        0.06,
+        0.359,
+        0.53,
+        0.85
+      ],
+      "arms": [
+        0.235,
+        0.741,
+        0.51,
+        0.815
+      ],
+      "chest": 0.44,
+      "split": 0.75,
+      "gait": "biped",
+      "size": [
+        393,
+        354
+      ],
+      "density": 3.8951612903225805,
+      "origin": [
+        174.885,
+        354
+      ],
+      "raw": [
+        295,
+        266
+      ],
+      "crop": [
+        614,
+        27,
+        922,
+        322
+      ],
+      "file": "production/art/boss-character/生成图鉴-2026-12-14-v2/boss-攻城.png",
+      "sha256": "c9a4001a763cbb9f4f0b5b4186412620f87f0ca37a04075ed33d3b23f2acf705"
+    },
+    "magma_frost": {
+      "axis": 0.5,
+      "feet": [
+        0,
+        0.438,
+        0.562,
+        1
+      ],
+      "chest": 0.6,
+      "split": 0.72,
+      "gait": "quad",
+      "size": [
+        342,
+        312
+      ],
+      "density": 3.8951612903225805,
+      "origin": [
+        171,
+        312
+      ],
+      "raw": [
+        269,
+        245
+      ],
+      "crop": [
+        630,
+        45,
+        918,
+        323
+      ],
+      "file": "production/art/boss-character/生成图鉴-2026-12-14-v2/boss-熔霜.png",
+      "sha256": "c436448999d5a4573677164491dcefaf56c016bca00a71098301f1cb31fda15b"
+    },
+    "magma_frost_alt": {
+      "axis": 0.5,
+      "feet": [
+        0,
+        0.438,
+        0.562,
+        1
+      ],
+      "chest": 0.6,
+      "split": 0.72,
+      "gait": "quad",
+      "size": [
+        342,
+        312
+      ],
+      "density": 3.8951612903225805,
+      "origin": [
+        171,
+        312
+      ],
+      "raw": [
+        269,
+        245
+      ],
+      "crop": [
+        630,
+        45,
+        918,
+        323
+      ],
+      "file": "production/art/boss-character/生成图鉴-2026-12-14-v2/boss-熔霜.png",
+      "sha256": "c436448999d5a4573677164491dcefaf56c016bca00a71098301f1cb31fda15b"
+    }
+  },
+  "atlases": {
+    "frontHome": {
+      "w": 88,
+      "h": 64,
+      "ox": 44,
+      "oy": 59,
+      "cw": 136,
+      "ch": 100,
+      "cols": 8,
+      "count": 24,
+      "width": 1088,
+      "height": 300,
+      "sha256": "5a14779d4b6a7288c9fa7b9e112f48631d6847aa2a8c3141f731174075c991b1"
+    },
+    "frontField": {
+      "w": 88,
+      "h": 64,
+      "ox": 44,
+      "oy": 59,
+      "cw": 136,
+      "ch": 100,
+      "cols": 8,
+      "count": 128,
+      "width": 1088,
+      "height": 1600,
+      "sha256": "073a079bfc4f747cc31b850d55918e1c94bfcdf20e2dfe5a38fcd2396d24d814"
+    },
+    "frontLeaders": {
+      "w": 174,
+      "h": 124,
+      "ox": 87,
+      "oy": 114,
+      "cw": 230,
+      "ch": 165,
+      "cols": 8,
+      "count": 40,
+      "width": 1840,
+      "height": 825,
+      "sha256": "ba9101218be0a84b2119163efc92c9d127796c0eabfe9d6a46eb9cd2c9cfcce5"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "reference": "production/art/five-gods-style-reference/晶杖冰神角色设计资源包.png",
+  "reference_sha256": "608ae2dcd2ddfb573435e0ec4e74d0eb94c044b9e16a7cb547f308d73d2eba01",
+  "panel": 11,
+  "root": [
+    243,
+    828
+  ],
+  "canvas": [
+    124,
+    126
+  ],
+  "anchor": [
+    62,
+    44
+  ],
+  "density": 2,
+  "count": 16,
+  "fps": 25,
+  "scale": 0.84,
+  "clear_edge": 2
+}

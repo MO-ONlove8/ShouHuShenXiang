@@ -1,0 +1,77 @@
+/* PROTOTYPE - NOT FOR PRODUCTION */
+/* Result is the single scroll owner, including replacement and the full shelf. */
+.dialog-result:has(.market){padding:18px 14px 14px}
+.market{--shop-gold:#F2E1BA;--shop-wood:#996E47;--shop-stroke:#B7C5AA;font-size:calc(14px * var(--text-scale));line-height:1.45;color:var(--ink);margin:12px 0;text-align:left}
+.market :is(h2,h3,h4,p){margin:0}
+.market button{font:inherit;min-width:44px;min-height:44px;cursor:pointer;scroll-margin-block:52px 8px}
+.market button:disabled{cursor:default}
+.market button:focus-visible{outline:2px solid #713B16;outline-offset:2px;box-shadow:0 0 0 2px var(--paper);z-index:2}
+.market button>*{pointer-events:none}
+.market button:enabled:active{filter:brightness(.94)}
+.daily-icon{display:block;width:28px;height:28px;flex:none}
+.shop-merchant{display:flex;align-items:center;justify-content:center;gap:14px;background:linear-gradient(0deg,#E7E4C9,transparent 85%);border-radius:10px 10px 0 0}
+.shop-merchant>div{height:80px;width:80px;flex:none;align-self:end}
+.shop-merchant svg{display:block;width:100%;height:100%}
+.shop-merchant h2{font-size:1.42em;letter-spacing:.08em}
+.market-status{position:sticky;top:-18px;z-index:4;display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:2px 8px;padding:8px 4px;color:var(--on-primary);background:var(--primary);border-radius:5px;font-variant-numeric:tabular-nums;box-shadow:0 2px 0 #A47F4E}
+.market-status span,.market-status strong{white-space:nowrap}
+.market h3{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;font-size:1.14em;margin:14px 0 8px}
+.market h3 span{font-size:.88em;font-weight:500;color:var(--muted)}
+.market h4{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:1em}
+.market h4 small,.market h4 span{font-size:1em;font-weight:500;color:var(--muted)}
+.counter-grid,.shelf-grid,.replace-grid{display:grid;gap:6px}
+.counter-grid{grid-template-columns:repeat(3,minmax(0,1fr));position:relative;padding:0 1px 6px}
+.counter-grid:before{content:"";position:absolute;bottom:0;left:-3px;right:-3px;height:10px;border:1px solid var(--shop-wood);border-radius:4px;background:#D6AA72;box-shadow:inset 0 3px #EFC991,0 3px #78533329}
+.shop-product{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;position:relative;padding:7px 2px;line-height:1.3;border:1px solid var(--shop-stroke);border-radius:6px;background:#F2F3E4;color:var(--ink)}
+.shop-product strong{line-height:1.3;font-size:1em;font-weight:650;text-wrap:balance;overflow-wrap:anywhere}
+.counter-grid .shop-product{min-height:109px;padding:8px 3px;background:linear-gradient(#FFF9E9,#F7EBD0);border-color:#B99A63;box-shadow:inset 0 0 0 2px #FFFCF0,0 2px 0 #9C764B}
+.counter-grid .daily-icon{width:38px;height:38px}
+.counter-grid .shop-product>span:not(.item-check,.item-badge){color:#765024}
+.market .shop-product[aria-pressed=true],.market .replace-grid button[aria-pressed=true]{background:#E2ECD8;border-color:var(--primary);box-shadow:inset 0 0 0 2px var(--primary)}
+.item-check{position:absolute;top:-3px;right:-3px;border-radius:50%;background:var(--primary);color:var(--on-primary);font-size:1em;line-height:1.36;min-width:1.36em;font-weight:bold}
+.item-badge{background:#E7E7D5;color:#505743;border-radius:4px;padding:1px 3px;line-height:1.28}
+.market-shelves{margin-top:16px;border-top:1px solid var(--shop-stroke)}
+.market-shelves h3 span{display:inline-block;color:var(--primary);padding:2px 8px;background:#E3EBD9;border-radius:4px}
+.shop-shelf{margin:13px 0}
+.shop-shelf h4{margin-bottom:6px}
+.shop-shelf>h4:after{content:"";flex:1;border-top:1px solid #D8DECB}
+.shelf-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.shelf-grid .shop-product{min-height:72px}
+.market-button{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--outline);border-radius:5px;padding:8px;color:var(--ink);background:var(--paper)}
+.market .market-ad{width:100%;background:var(--shop-gold);border-color:#997140;color:#553B21;font-weight:650}
+.market-ad:before{content:"";border-left:.62em solid currentColor;border-top:.42em solid transparent;border-bottom:.42em solid transparent}
+.market .market-primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary);font-weight:700}
+.market .market-danger{background:var(--danger);border-color:var(--danger);color:#FFF9EC;font-weight:700}
+.market .market-button:disabled{background:var(--disabled);color:var(--disabled-text);border-color:var(--shop-stroke)}
+.market .market-skip{width:100%;border:0;background:transparent;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+.market .market-checking,.market>.shop-note{padding:10px;background:#F0E8D3;color:#674923;border-radius:5px;margin-top:8px}
+.shop-detail{margin:10px 0;padding:11px;background:#FDFAF1;border:1px solid var(--outline);border-radius:7px;scroll-margin-block:54px 10px;box-shadow:0 2px 5px #26372F12}
+.shop-detail h4{font-size:1.06em}
+.shop-detail p{margin:6px 0;text-wrap:pretty}
+.shop-detail .shop-note{color:var(--muted)}
+.detail-buttons{display:flex;gap:8px;margin-top:10px}
+.detail-buttons button{flex:1}
+.detail-buttons button+button{flex:2}
+.replace-label{font-weight:650}
+.replace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.replace-grid button{display:flex;align-items:center;justify-content:center;gap:4px;padding:5px;border:1px solid var(--shop-stroke);border-radius:5px;color:var(--ink);background:var(--paper)}
+.replace-grid .daily-icon{width:21px;height:21px}
+.market .replace-pair{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;color:var(--primary);margin-top:10px}
+.market-done{background:#E5EBD9;padding:16px;border-radius:8px;text-align:center}
+.market-done .daily-icon{width:42px;height:42px;margin:0 auto 8px}
+.market-done h2{font-size:1.22em}
+.market-done p{margin-top:7px;color:var(--muted)}
+.market-done+.primary-button{margin-top:10px}
+.game[data-text=large] .shop-merchant>div{width:65px;height:65px}
+.game[data-text=large] .shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.game[data-text=large] .shop-detail,.game[data-text=large] .market button{scroll-margin-top:78px}
+@media(max-width:369px){
+  .dialog-result:has(.market){padding-inline:12px}
+  .shop-merchant>div{width:68px;height:68px}
+  .shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:335px){
+  .game[data-text=large] .replace-grid{grid-template-columns:1fr}
+  .market-status{justify-content:center}
+  .market .shop-detail,.market button{scroll-margin-top:76px}
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "lease_ms": 300000,
+  "heartbeat_ms": 15000,
+  "request_ms": 12000,
+  "max_events": 4096,
+  "max_bytes": 524288,
+  "clock_tolerance_ms": 2000
+}

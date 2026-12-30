@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "initial_energy": 30,
+  "initial_balance": 0,
+  "natural_limit": 30,
+  "energy_limit": 50,
+  "recovery_ms": 360000,
+  "entry_cost": 5,
+  "ad_energy": 10,
+  "timezone_hours": 8,
+  "maintenance_until_hour": 6,
+  "base_attack": 10,
+  "training": {
+    "cost": 100,
+    "attack_step": 1,
+    "gap_numerator": 4,
+    "gap_denominator": 3,
+    "critical_base_bp": 300,
+    "critical_step_bp": 5,
+    "critical_limit_bp": 800
+  },
+  "versions": {
+    "v1": {
+      "early_through": 10,
+      "first_reward": 50,
+      "later_reward": 340,
+      "recent_stages": 10,
+      "recent_percent": 10,
+      "replay_reward": 5,
+      "enemy_count": 252,
+      "defeat_divisor": 4,
+      "inherit_breaks": [100, 200],
+      "inherit_percent": [80, 60, 40]
+    }
+  },
+  "calendar": [
+    {"from": "1970-01", "version": "v1"}
+  ]
+}

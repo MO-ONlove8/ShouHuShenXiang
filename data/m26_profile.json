@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "initial_energy": 30,
+  "initial_balance": 50,
+  "natural_limit": 30,
+  "energy_limit": 50,
+  "recovery_ms": 360000,
+  "entry_cost": 5,
+  "ad_energy": 10,
+  "first_reward": 50,
+  "replay_reward": 5,
+  "enemy_count": 252,
+  "defeat_divisor": 4
+}

@@ -1,0 +1,355 @@
+{
+  "version": 1,
+  "voices": 4,
+  "stale": 0.12,
+  "music": 0.69,
+  "clips": {
+    "cast_wind": {
+      "duration": 0.27,
+      "priority": 2,
+      "gap": 0.96,
+      "group": "visual",
+      "gain": 0.25
+    },
+    "hit_wind": {
+      "duration": 0.16,
+      "priority": 3,
+      "gap": 0.7,
+      "group": "hit",
+      "gain": 0.32,
+      "repeat": 1.25
+    },
+    "cast_thunder": {
+      "duration": 0.27,
+      "priority": 2,
+      "gap": 0.96,
+      "group": "visual",
+      "gain": 0.25
+    },
+    "hit_thunder": {
+      "duration": 0.15,
+      "priority": 3,
+      "gap": 0.7,
+      "group": "hit",
+      "gain": 0.32,
+      "repeat": 1.25
+    },
+    "cast_water": {
+      "duration": 0.27,
+      "priority": 2,
+      "gap": 0.96,
+      "group": "visual",
+      "gain": 0.25
+    },
+    "hit_water": {
+      "duration": 0.18,
+      "priority": 3,
+      "gap": 0.7,
+      "group": "hit",
+      "gain": 0.32,
+      "repeat": 1.25
+    },
+    "cast_fire": {
+      "duration": 0.27,
+      "priority": 2,
+      "gap": 0.96,
+      "group": "visual",
+      "gain": 0.25
+    },
+    "hit_fire": {
+      "duration": 0.28,
+      "priority": 3,
+      "gap": 0.7,
+      "group": "hit",
+      "gain": 0.32,
+      "repeat": 1.25
+    },
+    "cast_ice": {
+      "duration": 0.27,
+      "priority": 6,
+      "gap": 0.72,
+      "group": "core",
+      "gain": 0.25,
+      "core_only": true
+    },
+    "hit_ice": {
+      "duration": 0.23,
+      "priority": 3,
+      "gap": 0.7,
+      "group": "hit",
+      "gain": 0.32,
+      "repeat": 1.25
+    },
+    "critical": {
+      "duration": 0.2,
+      "priority": 5,
+      "gap": 1.05,
+      "group": "critical",
+      "gain": 0.55
+    },
+    "storm": {
+      "duration": 0.5,
+      "priority": 6,
+      "gap": 0.72,
+      "group": "core",
+      "gain": 0.48
+    },
+    "vortex": {
+      "duration": 0.83,
+      "priority": 6,
+      "gap": 0.72,
+      "group": "core",
+      "gain": 0.51
+    },
+    "dragon": {
+      "duration": 0.85,
+      "priority": 6,
+      "gap": 0.72,
+      "group": "core",
+      "gain": 0.48
+    },
+    "beam": {
+      "duration": 0.25,
+      "priority": 3,
+      "gap": 0.96,
+      "group": "skill",
+      "gain": 0.43
+    },
+    "bless": {
+      "duration": 0.36,
+      "priority": 3,
+      "gap": 0.96,
+      "group": "skill",
+      "gain": 0.55
+    },
+    "toss": {
+      "duration": 0.19,
+      "priority": 3,
+      "gap": 0.1,
+      "group": "visual",
+      "gain": 0.4
+    },
+    "trunk": {
+      "duration": 0.39,
+      "priority": 7,
+      "gap": 0.92,
+      "group": "wall",
+      "gain": 0.69
+    },
+    "rock": {
+      "duration": 0.23,
+      "priority": 7,
+      "gap": 0.92,
+      "group": "wall",
+      "gain": 0.66
+    },
+    "open": {
+      "duration": 0.3,
+      "priority": 8,
+      "gap": 0.44,
+      "group": "phase",
+      "gain": 0.57
+    },
+    "close": {
+      "duration": 0.27,
+      "priority": 8,
+      "gap": 0.44,
+      "group": "phase",
+      "gain": 0.57
+    },
+    "birth": {
+      "duration": 0.33,
+      "priority": 6,
+      "gap": 0.72,
+      "group": "core",
+      "gain": 0.59
+    },
+    "exit": {
+      "duration": 0.23,
+      "priority": 1,
+      "gap": 0.96,
+      "group": "skill",
+      "gain": 0.43
+    },
+    "slap": {
+      "duration": 0.16,
+      "priority": 3,
+      "gap": 0.1,
+      "group": "visual",
+      "gain": 0.33
+    },
+    "counter": {
+      "duration": 0.14,
+      "priority": 1,
+      "gap": 1.25,
+      "group": "counter",
+      "gain": 0.29
+    },
+    "down": {
+      "duration": 0.12,
+      "priority": 1,
+      "gap": 0.14,
+      "group": "visual",
+      "gain": 0.34
+    },
+    "foe_charger": {
+      "duration": 0.18,
+      "priority": 1,
+      "gap": 1.25,
+      "group": "counter",
+      "gain": 0.29
+    },
+    "foe_striker": {
+      "duration": 0.252,
+      "priority": 1,
+      "gap": 1.25,
+      "group": "counter",
+      "gain": 0.29
+    },
+    "foe_weaver": {
+      "duration": 0.18,
+      "priority": 1,
+      "gap": 1.25,
+      "group": "counter",
+      "gain": 0.29
+    },
+    "foe_frost_shell": {
+      "duration": 0.216,
+      "priority": 1,
+      "gap": 1.25,
+      "group": "counter",
+      "gain": 0.29
+    },
+    "foe_flame_coat": {
+      "duration": 0.216,
+      "priority": 1,
+      "gap": 1.25,
+      "group": "counter",
+      "gain": 0.29
+    },
+    "foe_thunder_mark": {
+      "duration": 0.18,
+      "priority": 1,
+      "gap": 1.25,
+      "group": "counter",
+      "gain": 0.29
+    },
+    "foe_wind_sail": {
+      "duration": 0.216,
+      "priority": 1,
+      "gap": 1.25,
+      "group": "counter",
+      "gain": 0.29
+    },
+    "foe_shifter": {
+      "duration": 0.216,
+      "priority": 1,
+      "gap": 1.25,
+      "group": "counter",
+      "gain": 0.29
+    },
+    "foe_shield": {
+      "duration": 0.252,
+      "priority": 1,
+      "gap": 1.25,
+      "group": "counter",
+      "gain": 0.29
+    },
+    "foe_stubborn": {
+      "duration": 0.216,
+      "priority": 1,
+      "gap": 1.25,
+      "group": "counter",
+      "gain": 0.29
+    },
+    "foe_steady": {
+      "duration": 0.252,
+      "priority": 1,
+      "gap": 1.25,
+      "group": "counter",
+      "gain": 0.29
+    },
+    "foe_recoil": {
+      "duration": 0.216,
+      "priority": 1,
+      "gap": 1.25,
+      "group": "counter",
+      "gain": 0.29
+    },
+    "foe_healer": {
+      "duration": 0.324,
+      "priority": 3,
+      "gap": 0.96,
+      "group": "skill",
+      "gain": 0.4
+    },
+    "foe_reviver": {
+      "duration": 0.252,
+      "priority": 1,
+      "gap": 1.25,
+      "group": "counter",
+      "gain": 0.29
+    },
+    "foe_raider": {
+      "duration": 0.252,
+      "priority": 7,
+      "gap": 0.92,
+      "group": "wall",
+      "gain": 0.56
+    },
+    "foe_tide_thunder": {
+      "duration": 0.288,
+      "priority": 3,
+      "gap": 0.96,
+      "group": "skill",
+      "gain": 0.4
+    },
+    "foe_siege": {
+      "duration": 0.324,
+      "priority": 7,
+      "gap": 0.92,
+      "group": "wall",
+      "gain": 0.56
+    },
+    "foe_magma_frost": {
+      "duration": 0.288,
+      "priority": 7,
+      "gap": 0.92,
+      "group": "wall",
+      "gain": 0.56
+    }
+  },
+  "holds": {
+    "critical": {
+      "hit": 0.56,
+      "skill": 0.3
+    },
+    "core": {
+      "hit": 0.68,
+      "skill": 0.58,
+      "critical": 0.36
+    },
+    "skill": {
+      "hit": 0.5
+    },
+    "phase": {
+      "hit": 0.5,
+      "critical": 0.3,
+      "skill": 0.45,
+      "core": 0.16
+    },
+    "wall": {
+      "hit": 0.55,
+      "counter": 0.85,
+      "critical": 0.28,
+      "skill": 0.45,
+      "core": 0.16
+    },
+    "counter": {
+      "hit": 0.38
+    },
+    "hit": {
+      "skill": 0.22
+    }
+  }
+}

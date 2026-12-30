@@ -1,0 +1,5470 @@
+{
+  "sources": {
+    "marcher": {
+      "file": "production/art/basic-enemy-character/配色图鉴-2026-12-14-v2/basic-enemy-行军者.png",
+      "sha256": "b515579ad3409fb32cb8153986b231f9a863d99324286c5283495bd90a5abc47"
+    },
+    "runner": {
+      "file": "production/art/basic-enemy-character/配色图鉴-2026-12-14-v2/basic-enemy-疾跑者.png",
+      "sha256": "99d4f68426c6b8c9a0c14e555b5261dd49cb4ee63c47b18305cdc33f56b8f58f"
+    },
+    "thrower": {
+      "file": "production/art/basic-enemy-character/配色图鉴-2026-12-14-v2/basic-enemy-投掷者.png",
+      "sha256": "476e7d9a936aeb5f131e7f3b9ec777be9b2639f8ec7ce748e74777784e2fbe6e"
+    },
+    "charger": {
+      "file": "production/art/basic-enemy-character/配色图鉴-2026-12-14-v2/basic-enemy-冲撞者.png",
+      "sha256": "b54823f6cf396e03bf7e9eada877c6f1662612e95b7a9f69004c2cdc9048fe54"
+    },
+    "striker": {
+      "file": "production/art/basic-enemy-character/配色图鉴-2026-12-14-v2/basic-enemy-蓄击者.png",
+      "sha256": "37219e292085e1493f4707bfc4366bb82bc633dcb77e4c3485c767816de30573"
+    },
+    "weaver": {
+      "file": "production/art/basic-enemy-character/配色图鉴-2026-12-14-v2/basic-enemy-游移者.png",
+      "sha256": "5150cc718d77e5d966a3f0ee31d402b0d920787fd9dedbdc6ebdf4bd205309a7"
+    },
+    "tide_film": {
+      "file": "production/art/elemental-enemy-character/生成图鉴-2026-12-14-v2/elemental-enemy-潮膜者.png",
+      "sha256": "7991f7599a002d745fc60b6d6de25c839fab2f95a70f97d8e7e45c55c45dcb3f"
+    },
+    "frost_shell": {
+      "file": "production/art/elemental-enemy-character/生成图鉴-2026-12-14-v2/elemental-enemy-霜壳者.png",
+      "sha256": "716eba833f4eb29170cf2212667bc8409620956c9781035b5564d1f67f06ed00"
+    },
+    "flame_coat": {
+      "file": "production/art/elemental-enemy-character/生成图鉴-2026-12-14-v2/elemental-enemy-焰衣者.png",
+      "sha256": "3faf7fc7343adfb620d2ed66a58b4c4f39c8b2629778c4fd3d8cefa7d9625cc4"
+    },
+    "thunder_mark": {
+      "file": "production/art/elemental-enemy-character/生成图鉴-2026-12-14-v2/elemental-enemy-雷纹者.png",
+      "sha256": "de709c4bd80f2355512fcb93f9d89129157042b338afa27472443648f01a0c4a"
+    },
+    "wind_sail": {
+      "file": "production/art/elemental-enemy-character/生成图鉴-2026-12-14-v2/elemental-enemy-风帆者.png",
+      "sha256": "4ad9705834c13ccbedb0ba6d17bb1956836bda367b2fa1bbf0ce38c449d3d5ff"
+    },
+    "shifter": {
+      "file": "production/art/elemental-enemy-character/生成图鉴-2026-12-14-v2/elemental-enemy-变相者.png",
+      "sha256": "dd082020a7bd2fe4797f8d13576a5b451bcfef7ac7bc65deec9586c48a86dfdc"
+    },
+    "shield": {
+      "file": "production/art/elite-enemy-character/生成图鉴-2026-12-14-v2/elite-enemy-护幕.png",
+      "sha256": "d8120ab3be2f8add0663ed20dfb708010431fdf38078ea04afc048ca8b9d890c"
+    },
+    "stubborn": {
+      "file": "production/art/elite-enemy-character/生成图鉴-2026-12-14-v2/elite-enemy-顽足.png",
+      "sha256": "4272cf50c3dbde473284c24fa73ff1197ebedf1cdb2189f40ed49b301281482e"
+    },
+    "steady": {
+      "file": "production/art/elite-enemy-character/生成图鉴-2026-12-14-v2/elite-enemy-稳足.png",
+      "sha256": "98a3c5f80984e5a39d8bd844e40e1dba8595cd2355e6934e01b58613372adaaf"
+    },
+    "recoil": {
+      "file": "production/art/elite-enemy-character/生成图鉴-2026-12-14-v2/elite-enemy-反冲.png",
+      "sha256": "513deac5ca8a5375a02069a542caf5c5bec8cb482111bcdf570d2cc1e01284fd"
+    },
+    "healer": {
+      "file": "production/art/elite-enemy-character/生成图鉴-2026-12-14-v2/elite-enemy-疗援.png",
+      "sha256": "0dc3da79e6c7d1db5242725a5c1268ebe6f244e35aa32e36c14186d6eb3d0a77"
+    },
+    "reviver": {
+      "file": "production/art/elite-enemy-character/生成图鉴-2026-12-14-v2/elite-enemy-复起.png",
+      "sha256": "e504c7339368eec4af52e23d0c197c2e2dd9125e2dc18ebab4b11cb14e454710"
+    },
+    "bulwark": {
+      "file": "production/art/boss-character/生成图鉴-2026-12-14-v2/boss-壁垒.png",
+      "sha256": "b4ac1bd390594f495bd51cecaf6f9c76c078e0bb3a129dfa9cf4152b9eb9b7b9"
+    },
+    "tempest": {
+      "file": "production/art/boss-character/生成图鉴-2026-12-14-v2/boss-风暴.png",
+      "sha256": "0b5c6bda5726e27b758e4cc78ab5a6cc3e1220223ed43022b2f53b9bf1feba15"
+    },
+    "raider": {
+      "file": "production/art/boss-character/生成图鉴-2026-12-14-v2/boss-掠袭.png",
+      "sha256": "53a527133505ce6649e277449c3b2146f40092ad0557a6e32e31bf1d651ba848"
+    },
+    "tide_thunder": {
+      "file": "production/art/boss-character/生成图鉴-2026-12-14-v2/boss-潮雷.png",
+      "sha256": "103a18d30b34ea8456fee4ab366e9688bae442949b3af69ef78063f064c126b5"
+    },
+    "siege": {
+      "file": "production/art/boss-character/生成图鉴-2026-12-14-v2/boss-攻城.png",
+      "sha256": "c9a4001a763cbb9f4f0b5b4186412620f87f0ca37a04075ed33d3b23f2acf705"
+    },
+    "magma_frost": {
+      "file": "production/art/boss-character/生成图鉴-2026-12-14-v2/boss-熔霜.png",
+      "sha256": "c436448999d5a4573677164491dcefaf56c016bca00a71098301f1cb31fda15b"
+    }
+  },
+  "atlases": {
+    "castGuide": {
+      "w": 72,
+      "h": 72,
+      "ox": 36,
+      "oy": 36,
+      "cw": 148,
+      "ch": 148,
+      "cols": 6,
+      "count": 24,
+      "sha256": "fb6bf902c9ce3a49018768dfc4c5598100d1b96596bc4daf04d39808830296a4",
+      "frames": [
+        {
+          "id": "marcher",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            10,
+            24,
+            522,
+            558
+          ],
+          "ink": [
+            22,
+            60,
+            494,
+            478
+          ],
+          "fit": [
+            8,
+            10,
+            132,
+            128
+          ]
+        },
+        {
+          "id": "runner",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            12,
+            4,
+            560,
+            508
+          ],
+          "ink": [
+            50,
+            20,
+            500,
+            460
+          ],
+          "fit": [
+            8,
+            14,
+            132,
+            121
+          ]
+        },
+        {
+          "id": "thrower",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            36,
+            8,
+            560,
+            604
+          ],
+          "ink": [
+            69,
+            39,
+            463,
+            537
+          ],
+          "fit": [
+            17,
+            8,
+            114,
+            132
+          ]
+        },
+        {
+          "id": "charger",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            20,
+            44,
+            580,
+            560
+          ],
+          "ink": [
+            42,
+            65,
+            532,
+            480
+          ],
+          "fit": [
+            8,
+            15,
+            132,
+            119
+          ]
+        },
+        {
+          "id": "striker",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            4,
+            20,
+            656,
+            588
+          ],
+          "ink": [
+            10,
+            49,
+            641,
+            508
+          ],
+          "fit": [
+            8,
+            22,
+            132,
+            105
+          ]
+        },
+        {
+          "id": "weaver",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            14,
+            18,
+            554,
+            480
+          ],
+          "ink": [
+            26,
+            31,
+            526,
+            428
+          ],
+          "fit": [
+            8,
+            21,
+            132,
+            107
+          ]
+        },
+        {
+          "id": "tide_film",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            22,
+            26,
+            488,
+            544
+          ],
+          "ink": [
+            28,
+            49,
+            452,
+            477
+          ],
+          "fit": [
+            12,
+            8,
+            125,
+            132
+          ]
+        },
+        {
+          "id": "frost_shell",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            34,
+            40,
+            374,
+            326
+          ],
+          "ink": [
+            47,
+            46,
+            315,
+            270
+          ],
+          "fit": [
+            8,
+            18,
+            132,
+            113
+          ]
+        },
+        {
+          "id": "flame_coat",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            52,
+            16,
+            560,
+            530
+          ],
+          "ink": [
+            65,
+            27,
+            487,
+            495
+          ],
+          "fit": [
+            9,
+            8,
+            130,
+            132
+          ]
+        },
+        {
+          "id": "thunder_mark",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            40,
+            26,
+            350,
+            350
+          ],
+          "ink": [
+            71,
+            30,
+            265,
+            312
+          ],
+          "fit": [
+            18,
+            8,
+            112,
+            132
+          ]
+        },
+        {
+          "id": "wind_sail",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            32,
+            36,
+            580,
+            522
+          ],
+          "ink": [
+            35,
+            50,
+            537,
+            458
+          ],
+          "fit": [
+            8,
+            18,
+            132,
+            113
+          ]
+        },
+        {
+          "id": "shifter",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            24,
+            32,
+            414,
+            532
+          ],
+          "ink": [
+            29,
+            37,
+            375,
+            485
+          ],
+          "fit": [
+            23,
+            8,
+            102,
+            132
+          ]
+        },
+        {
+          "id": "shield",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            18,
+            6,
+            538,
+            525,
+            201
+          ],
+          "ink": [
+            24,
+            11,
+            507,
+            512
+          ],
+          "fit": [
+            9,
+            8,
+            131,
+            132
+          ]
+        },
+        {
+          "id": "stubborn",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            16,
+            14,
+            665,
+            564,
+            264
+          ],
+          "ink": [
+            23,
+            19,
+            635,
+            540
+          ],
+          "fit": [
+            8,
+            18,
+            132,
+            112
+          ]
+        },
+        {
+          "id": "steady",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            26,
+            11,
+            506,
+            580,
+            254
+          ],
+          "ink": [
+            34,
+            17,
+            453,
+            557
+          ],
+          "fit": [
+            21,
+            8,
+            107,
+            132
+          ]
+        },
+        {
+          "id": "recoil",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            31,
+            32,
+            582,
+            541,
+            253
+          ],
+          "ink": [
+            37,
+            38,
+            538,
+            497
+          ],
+          "fit": [
+            8,
+            13,
+            132,
+            122
+          ]
+        },
+        {
+          "id": "healer",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            30,
+            16,
+            578,
+            611,
+            230
+          ],
+          "ink": [
+            37,
+            22,
+            535,
+            583
+          ],
+          "fit": [
+            14,
+            8,
+            121,
+            132
+          ]
+        },
+        {
+          "id": "reviver",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            20,
+            13,
+            531,
+            577,
+            259
+          ],
+          "ink": [
+            26,
+            19,
+            498,
+            550
+          ],
+          "fit": [
+            14,
+            8,
+            120,
+            132
+          ]
+        },
+        {
+          "id": "bulwark",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            4,
+            2,
+            684,
+            700,
+            null,
+            [
+              [
+                588,
+                2,
+                684,
+                198
+              ]
+            ]
+          ],
+          "ink": [
+            27,
+            24,
+            649,
+            653
+          ],
+          "fit": [
+            9,
+            8,
+            131,
+            132
+          ]
+        },
+        {
+          "id": "tempest",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            2,
+            2,
+            710,
+            636,
+            null,
+            [
+              [
+                676,
+                106,
+                710,
+                280
+              ],
+              [
+                636,
+                354,
+                710,
+                596
+              ]
+            ]
+          ],
+          "ink": [
+            10,
+            15,
+            697,
+            605
+          ],
+          "fit": [
+            8,
+            17,
+            132,
+            115
+          ]
+        },
+        {
+          "id": "raider",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            9,
+            32,
+            637,
+            630,
+            335
+          ],
+          "ink": [
+            17,
+            42,
+            607,
+            577
+          ],
+          "fit": [
+            8,
+            12,
+            132,
+            125
+          ]
+        },
+        {
+          "id": "tide_thunder",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            10,
+            35,
+            741,
+            674,
+            365,
+            [
+              [
+                681,
+                35,
+                741,
+                355
+              ]
+            ]
+          ],
+          "ink": [
+            21,
+            45,
+            708,
+            617
+          ],
+          "fit": [
+            8,
+            17,
+            132,
+            115
+          ]
+        },
+        {
+          "id": "siege",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            5,
+            4,
+            621,
+            630,
+            285,
+            [
+              [
+                600,
+                430,
+                621,
+                585
+              ]
+            ]
+          ],
+          "ink": [
+            13,
+            12,
+            607,
+            608
+          ],
+          "fit": [
+            8,
+            8,
+            132,
+            132
+          ]
+        },
+        {
+          "id": "magma_frost",
+          "state": "hero",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            6,
+            18,
+            665,
+            605,
+            347,
+            [
+              [
+                636,
+                18,
+                665,
+                322
+              ]
+            ]
+          ],
+          "ink": [
+            15,
+            28,
+            642,
+            566
+          ],
+          "fit": [
+            8,
+            16,
+            132,
+            116
+          ]
+        }
+      ]
+    },
+    "castField": {
+      "w": 88,
+      "h": 64,
+      "ox": 44,
+      "oy": 59,
+      "cw": 158,
+      "ch": 116,
+      "cols": 12,
+      "count": 140,
+      "sha256": "2f4280948b137f21065e3876ec8066e0c7be77dd28fc10c14d1a0ec696e5e2b3",
+      "frames": [
+        {
+          "id": "charger",
+          "state": "walk",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            32,
+            720,
+            254,
+            902,
+            140
+          ],
+          "ink": [
+            37,
+            724,
+            208,
+            166
+          ],
+          "fit": [
+            42,
+            45,
+            75,
+            60
+          ]
+        },
+        {
+          "id": "charger",
+          "state": "walk",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            296,
+            720,
+            530,
+            902,
+            418
+          ],
+          "ink": [
+            304,
+            735,
+            217,
+            157
+          ],
+          "fit": [
+            36,
+            45,
+            82,
+            60
+          ]
+        },
+        {
+          "id": "charger",
+          "state": "walk",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            914,
+            718,
+            1140,
+            906,
+            1024
+          ],
+          "ink": [
+            923,
+            726,
+            209,
+            170
+          ],
+          "fit": [
+            44,
+            45,
+            73,
+            60
+          ]
+        },
+        {
+          "id": "charger",
+          "state": "attack",
+          "index": 2,
+          "alt": false,
+          "flip": true,
+          "rect": [
+            1238,
+            750,
+            1434,
+            938,
+            1338
+          ],
+          "ink": [
+            1243,
+            766,
+            191,
+            168
+          ],
+          "fit": [
+            45,
+            45,
+            68,
+            60
+          ]
+        },
+        {
+          "id": "charger",
+          "state": "special",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            558,
+            718,
+            788,
+            894,
+            672
+          ],
+          "ink": [
+            565,
+            734,
+            218,
+            155
+          ],
+          "fit": [
+            38,
+            45,
+            84,
+            60
+          ]
+        },
+        {
+          "id": "striker",
+          "state": "walk",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            6,
+            736,
+            258,
+            940,
+            164
+          ],
+          "ink": [
+            12,
+            747,
+            244,
+            179
+          ],
+          "fit": [
+            17,
+            31,
+            100,
+            74
+          ]
+        },
+        {
+          "id": "striker",
+          "state": "walk",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            268,
+            734,
+            494,
+            936,
+            410
+          ],
+          "ink": [
+            276,
+            746,
+            215,
+            180
+          ],
+          "fit": [
+            24,
+            31,
+            88,
+            74
+          ]
+        },
+        {
+          "id": "striker",
+          "state": "walk",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1050,
+            746,
+            1266,
+            938,
+            1178
+          ],
+          "ink": [
+            1059,
+            764,
+            198,
+            162
+          ],
+          "fit": [
+            25,
+            31,
+            90,
+            74
+          ]
+        },
+        {
+          "id": "striker",
+          "state": "attack",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            510,
+            658,
+            738,
+            940,
+            656
+          ],
+          "ink": [
+            518,
+            672,
+            215,
+            254
+          ],
+          "fit": [
+            28,
+            10,
+            80,
+            95
+          ]
+        },
+        {
+          "id": "striker",
+          "state": "attack",
+          "index": 2,
+          "alt": false,
+          "flip": true,
+          "rect": [
+            762,
+            756,
+            960,
+            950,
+            860
+          ],
+          "ink": [
+            768,
+            770,
+            192,
+            174
+          ],
+          "fit": [
+            37,
+            31,
+            81,
+            74
+          ]
+        },
+        {
+          "id": "weaver",
+          "state": "walk",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            24,
+            514,
+            246,
+            690,
+            156
+          ],
+          "ink": [
+            34,
+            514,
+            205,
+            161
+          ],
+          "fit": [
+            31,
+            42,
+            80,
+            63
+          ]
+        },
+        {
+          "id": "weaver",
+          "state": "walk",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            256,
+            514,
+            454,
+            690,
+            360
+          ],
+          "ink": [
+            263,
+            514,
+            187,
+            161
+          ],
+          "fit": [
+            41,
+            42,
+            73,
+            63
+          ]
+        },
+        {
+          "id": "weaver",
+          "state": "walk",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            474,
+            514,
+            666,
+            690,
+            560
+          ],
+          "ink": [
+            481,
+            514,
+            181,
+            158
+          ],
+          "fit": [
+            48,
+            42,
+            72,
+            63
+          ]
+        },
+        {
+          "id": "weaver",
+          "state": "walk",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            684,
+            514,
+            882,
+            690,
+            782
+          ],
+          "ink": [
+            688,
+            514,
+            189,
+            159
+          ],
+          "fit": [
+            42,
+            42,
+            75,
+            63
+          ]
+        },
+        {
+          "id": "weaver",
+          "state": "walk",
+          "index": 4,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            900,
+            514,
+            1092,
+            690,
+            1000
+          ],
+          "ink": [
+            904,
+            521,
+            183,
+            150
+          ],
+          "fit": [
+            39,
+            42,
+            77,
+            63
+          ]
+        },
+        {
+          "id": "weaver",
+          "state": "attack",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1216,
+            500,
+            1470,
+            686,
+            1348
+          ],
+          "ink": [
+            1226,
+            506,
+            236,
+            178
+          ],
+          "fit": [
+            36,
+            42,
+            84,
+            63
+          ]
+        },
+        {
+          "id": "frost_shell",
+          "state": "walk",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            738,
+            380,
+            866,
+            484
+          ],
+          "ink": [
+            747,
+            390,
+            110,
+            85
+          ],
+          "fit": [
+            40,
+            44,
+            79,
+            61
+          ]
+        },
+        {
+          "id": "frost_shell",
+          "state": "walk",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            870,
+            380,
+            986,
+            484
+          ],
+          "ink": [
+            876,
+            391,
+            105,
+            84
+          ],
+          "fit": [
+            41,
+            44,
+            77,
+            61
+          ]
+        },
+        {
+          "id": "frost_shell",
+          "state": "walk",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            994,
+            380,
+            1106,
+            484
+          ],
+          "ink": [
+            1000,
+            391,
+            101,
+            84
+          ],
+          "fit": [
+            42,
+            44,
+            74,
+            61
+          ]
+        },
+        {
+          "id": "frost_shell",
+          "state": "walk",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1116,
+            380,
+            1234,
+            484
+          ],
+          "ink": [
+            1123,
+            391,
+            109,
+            84
+          ],
+          "fit": [
+            40,
+            44,
+            79,
+            61
+          ]
+        },
+        {
+          "id": "frost_shell",
+          "state": "walk",
+          "index": 4,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1244,
+            380,
+            1362,
+            484
+          ],
+          "ink": [
+            1250,
+            391,
+            108,
+            84
+          ],
+          "fit": [
+            40,
+            44,
+            79,
+            61
+          ]
+        },
+        {
+          "id": "frost_shell",
+          "state": "walk",
+          "index": 5,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1370,
+            380,
+            1502,
+            484
+          ],
+          "ink": [
+            1376,
+            390,
+            113,
+            85
+          ],
+          "fit": [
+            39,
+            44,
+            81,
+            61
+          ]
+        },
+        {
+          "id": "frost_shell",
+          "state": "attack",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            882,
+            536,
+            1088,
+            718
+          ],
+          "ink": [
+            890,
+            551,
+            189,
+            163
+          ],
+          "fit": [
+            44,
+            44,
+            71,
+            61
+          ]
+        },
+        {
+          "id": "frost_shell",
+          "state": "attack",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            338,
+            554,
+            552,
+            718
+          ],
+          "ink": [
+            344,
+            563,
+            199,
+            150
+          ],
+          "fit": [
+            39,
+            44,
+            81,
+            61
+          ]
+        },
+        {
+          "id": "frost_shell",
+          "state": "attack",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            586,
+            546,
+            836,
+            718
+          ],
+          "ink": [
+            594,
+            553,
+            235,
+            160
+          ],
+          "fit": [
+            34,
+            44,
+            90,
+            61
+          ]
+        },
+        {
+          "id": "frost_shell",
+          "state": "attack",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            88,
+            536,
+            286,
+            718
+          ],
+          "ink": [
+            88,
+            548,
+            186,
+            164
+          ],
+          "fit": [
+            45,
+            44,
+            69,
+            61
+          ]
+        },
+        {
+          "id": "frost_shell",
+          "state": "special",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            122,
+            770,
+            366,
+            968
+          ],
+          "ink": [
+            128,
+            780,
+            231,
+            178
+          ],
+          "fit": [
+            40,
+            44,
+            79,
+            61
+          ]
+        },
+        {
+          "id": "frost_shell",
+          "state": "special",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            466,
+            774,
+            702,
+            968
+          ],
+          "ink": [
+            472,
+            784,
+            225,
+            175
+          ],
+          "fit": [
+            40,
+            44,
+            79,
+            61
+          ]
+        },
+        {
+          "id": "frost_shell",
+          "state": "special",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            856,
+            772,
+            1108,
+            968
+          ],
+          "ink": [
+            866,
+            783,
+            233,
+            177
+          ],
+          "fit": [
+            39,
+            44,
+            81,
+            61
+          ]
+        },
+        {
+          "id": "flame_coat",
+          "state": "walk",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            90,
+            560,
+            298,
+            736,
+            172
+          ],
+          "ink": [
+            93,
+            565,
+            199,
+            160
+          ],
+          "fit": [
+            44,
+            35,
+            87,
+            70
+          ]
+        },
+        {
+          "id": "flame_coat",
+          "state": "walk",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            364,
+            560,
+            566,
+            736,
+            444
+          ],
+          "ink": [
+            369,
+            564,
+            191,
+            161
+          ],
+          "fit": [
+            46,
+            35,
+            83,
+            70
+          ]
+        },
+        {
+          "id": "flame_coat",
+          "state": "walk",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            608,
+            560,
+            806,
+            736,
+            688
+          ],
+          "ink": [
+            618,
+            565,
+            182,
+            160
+          ],
+          "fit": [
+            48,
+            35,
+            80,
+            70
+          ]
+        },
+        {
+          "id": "flame_coat",
+          "state": "walk",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            842,
+            560,
+            1030,
+            736,
+            918
+          ],
+          "ink": [
+            848,
+            566,
+            175,
+            160
+          ],
+          "fit": [
+            48,
+            35,
+            77,
+            70
+          ]
+        },
+        {
+          "id": "flame_coat",
+          "state": "walk",
+          "index": 4,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1056,
+            560,
+            1220,
+            736,
+            1128
+          ],
+          "ink": [
+            1063,
+            566,
+            148,
+            159
+          ],
+          "fit": [
+            50,
+            35,
+            65,
+            70
+          ]
+        },
+        {
+          "id": "flame_coat",
+          "state": "attack",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            106,
+            762,
+            340,
+            970,
+            186
+          ],
+          "ink": [
+            114,
+            770,
+            216,
+            188
+          ],
+          "fit": [
+            52,
+            35,
+            80,
+            70
+          ]
+        },
+        {
+          "id": "flame_coat",
+          "state": "attack",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            496,
+            762,
+            736,
+            970,
+            586
+          ],
+          "ink": [
+            503,
+            771,
+            223,
+            187
+          ],
+          "fit": [
+            48,
+            35,
+            83,
+            70
+          ]
+        },
+        {
+          "id": "flame_coat",
+          "state": "attack",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            880,
+            762,
+            1108,
+            970,
+            968
+          ],
+          "ink": [
+            880,
+            770,
+            221,
+            188
+          ],
+          "fit": [
+            46,
+            35,
+            82,
+            70
+          ]
+        },
+        {
+          "id": "flame_coat",
+          "state": "attack",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1264,
+            762,
+            1490,
+            970,
+            1352
+          ],
+          "ink": [
+            1269,
+            769,
+            212,
+            189
+          ],
+          "fit": [
+            48,
+            35,
+            79,
+            70
+          ]
+        },
+        {
+          "id": "thunder_mark",
+          "state": "walk",
+          "index": 0,
+          "alt": false,
+          "flip": true,
+          "rect": [
+            608,
+            390,
+            724,
+            488
+          ],
+          "ink": [
+            618,
+            402,
+            99,
+            78
+          ],
+          "fit": [
+            40,
+            44,
+            78,
+            61
+          ]
+        },
+        {
+          "id": "thunder_mark",
+          "state": "walk",
+          "index": 1,
+          "alt": false,
+          "flip": true,
+          "rect": [
+            736,
+            390,
+            858,
+            488
+          ],
+          "ink": [
+            744,
+            401,
+            106,
+            79
+          ],
+          "fit": [
+            38,
+            44,
+            82,
+            61
+          ]
+        },
+        {
+          "id": "thunder_mark",
+          "state": "walk",
+          "index": 2,
+          "alt": false,
+          "flip": true,
+          "rect": [
+            864,
+            390,
+            984,
+            488
+          ],
+          "ink": [
+            867,
+            399,
+            109,
+            81
+          ],
+          "fit": [
+            38,
+            44,
+            82,
+            61
+          ]
+        },
+        {
+          "id": "thunder_mark",
+          "state": "walk",
+          "index": 3,
+          "alt": false,
+          "flip": true,
+          "rect": [
+            998,
+            390,
+            1118,
+            488
+          ],
+          "ink": [
+            1005,
+            399,
+            107,
+            81
+          ],
+          "fit": [
+            39,
+            44,
+            81,
+            61
+          ]
+        },
+        {
+          "id": "thunder_mark",
+          "state": "walk",
+          "index": 4,
+          "alt": false,
+          "flip": true,
+          "rect": [
+            1124,
+            390,
+            1244,
+            488
+          ],
+          "ink": [
+            1128,
+            399,
+            109,
+            81
+          ],
+          "fit": [
+            38,
+            44,
+            82,
+            61
+          ]
+        },
+        {
+          "id": "thunder_mark",
+          "state": "walk",
+          "index": 5,
+          "alt": false,
+          "flip": true,
+          "rect": [
+            1250,
+            390,
+            1366,
+            488
+          ],
+          "ink": [
+            1253,
+            399,
+            110,
+            81
+          ],
+          "fit": [
+            38,
+            44,
+            83,
+            61
+          ]
+        },
+        {
+          "id": "thunder_mark",
+          "state": "walk",
+          "index": 6,
+          "alt": false,
+          "flip": true,
+          "rect": [
+            1374,
+            390,
+            1498,
+            488
+          ],
+          "ink": [
+            1380,
+            400,
+            111,
+            80
+          ],
+          "fit": [
+            37,
+            44,
+            85,
+            61
+          ]
+        },
+        {
+          "id": "thunder_mark",
+          "state": "attack",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            584,
+            614,
+            758,
+            744,
+            682
+          ],
+          "ink": [
+            592,
+            623,
+            153,
+            116
+          ],
+          "fit": [
+            31,
+            44,
+            81,
+            61
+          ]
+        },
+        {
+          "id": "thunder_mark",
+          "state": "attack",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            796,
+            614,
+            968,
+            744,
+            896
+          ],
+          "ink": [
+            805,
+            621,
+            156,
+            121
+          ],
+          "fit": [
+            33,
+            44,
+            79,
+            61
+          ]
+        },
+        {
+          "id": "thunder_mark",
+          "state": "attack",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1054,
+            614,
+            1204,
+            744,
+            1124
+          ],
+          "ink": [
+            1054,
+            624,
+            139,
+            114
+          ],
+          "fit": [
+            41,
+            44,
+            75,
+            61
+          ]
+        },
+        {
+          "id": "thunder_mark",
+          "state": "attack",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1280,
+            614,
+            1440,
+            744,
+            1356
+          ],
+          "ink": [
+            1280,
+            623,
+            151,
+            118
+          ],
+          "fit": [
+            40,
+            44,
+            78,
+            61
+          ]
+        },
+        {
+          "id": "thunder_mark",
+          "state": "special",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            94,
+            794,
+            350,
+            976
+          ],
+          "ink": [
+            119,
+            804,
+            216,
+            172
+          ],
+          "fit": [
+            41,
+            44,
+            77,
+            61
+          ]
+        },
+        {
+          "id": "wind_sail",
+          "state": "walk",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            34,
+            560,
+            244,
+            724,
+            120
+          ],
+          "ink": [
+            47,
+            571,
+            190,
+            142
+          ],
+          "fit": [
+            46,
+            40,
+            87,
+            65
+          ]
+        },
+        {
+          "id": "wind_sail",
+          "state": "walk",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            276,
+            560,
+            478,
+            724,
+            358
+          ],
+          "ink": [
+            283,
+            571,
+            186,
+            142
+          ],
+          "fit": [
+            45,
+            40,
+            85,
+            65
+          ]
+        },
+        {
+          "id": "wind_sail",
+          "state": "walk",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            530,
+            560,
+            732,
+            724,
+            610
+          ],
+          "ink": [
+            538,
+            571,
+            186,
+            142
+          ],
+          "fit": [
+            46,
+            40,
+            85,
+            65
+          ]
+        },
+        {
+          "id": "wind_sail",
+          "state": "walk",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            760,
+            560,
+            962,
+            724,
+            840
+          ],
+          "ink": [
+            771,
+            571,
+            184,
+            142
+          ],
+          "fit": [
+            47,
+            40,
+            84,
+            65
+          ]
+        },
+        {
+          "id": "wind_sail",
+          "state": "walk",
+          "index": 4,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            996,
+            560,
+            1196,
+            724,
+            1076
+          ],
+          "ink": [
+            1001,
+            571,
+            183,
+            142
+          ],
+          "fit": [
+            45,
+            40,
+            83,
+            65
+          ]
+        },
+        {
+          "id": "wind_sail",
+          "state": "attack",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            98,
+            774,
+            380,
+            966,
+            214
+          ],
+          "ink": [
+            106,
+            786,
+            267,
+            179
+          ],
+          "fit": [
+            40,
+            40,
+            97,
+            65
+          ]
+        },
+        {
+          "id": "wind_sail",
+          "state": "attack",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            478,
+            774,
+            760,
+            966,
+            594
+          ],
+          "ink": [
+            487,
+            785,
+            267,
+            179
+          ],
+          "fit": [
+            40,
+            40,
+            97,
+            65
+          ]
+        },
+        {
+          "id": "wind_sail",
+          "state": "attack",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            856,
+            774,
+            1130,
+            966,
+            964
+          ],
+          "ink": [
+            856,
+            785,
+            267,
+            179
+          ],
+          "fit": [
+            40,
+            40,
+            97,
+            65
+          ]
+        },
+        {
+          "id": "wind_sail",
+          "state": "attack",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1220,
+            774,
+            1502,
+            966,
+            1344
+          ],
+          "ink": [
+            1228,
+            785,
+            267,
+            179
+          ],
+          "fit": [
+            37,
+            40,
+            97,
+            65
+          ]
+        },
+        {
+          "id": "shifter",
+          "state": "walk",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            508,
+            398,
+            644,
+            558
+          ],
+          "ink": [
+            520,
+            408,
+            117,
+            140
+          ],
+          "fit": [
+            47,
+            28,
+            64,
+            77
+          ]
+        },
+        {
+          "id": "shifter",
+          "state": "walk",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            690,
+            398,
+            820,
+            558
+          ],
+          "ink": [
+            701,
+            409,
+            108,
+            140
+          ],
+          "fit": [
+            50,
+            28,
+            59,
+            77
+          ]
+        },
+        {
+          "id": "shifter",
+          "state": "walk",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            854,
+            398,
+            980,
+            558
+          ],
+          "ink": [
+            867,
+            409,
+            104,
+            138
+          ],
+          "fit": [
+            50,
+            28,
+            58,
+            77
+          ]
+        },
+        {
+          "id": "shifter",
+          "state": "walk",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1010,
+            398,
+            1132,
+            558
+          ],
+          "ink": [
+            1020,
+            409,
+            102,
+            138
+          ],
+          "fit": [
+            51,
+            28,
+            57,
+            77
+          ]
+        },
+        {
+          "id": "shifter",
+          "state": "walk",
+          "index": 4,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1152,
+            410,
+            1260,
+            558
+          ],
+          "ink": [
+            1162,
+            425,
+            89,
+            123
+          ],
+          "fit": [
+            51,
+            28,
+            56,
+            77
+          ]
+        },
+        {
+          "id": "shifter",
+          "state": "attack",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            112,
+            620,
+            358,
+            934
+          ],
+          "ink": [
+            123,
+            632,
+            221,
+            299
+          ],
+          "fit": [
+            51,
+            28,
+            57,
+            77
+          ]
+        },
+        {
+          "id": "shifter",
+          "state": "attack",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            470,
+            620,
+            710,
+            934
+          ],
+          "ink": [
+            473,
+            634,
+            224,
+            297
+          ],
+          "fit": [
+            50,
+            28,
+            58,
+            77
+          ]
+        },
+        {
+          "id": "shifter",
+          "state": "attack",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            844,
+            620,
+            1084,
+            934,
+            972
+          ],
+          "ink": [
+            844,
+            635,
+            229,
+            297
+          ],
+          "fit": [
+            46,
+            28,
+            59,
+            77
+          ]
+        },
+        {
+          "id": "shifter",
+          "state": "attack",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1236,
+            620,
+            1460,
+            934
+          ],
+          "ink": [
+            1240,
+            634,
+            214,
+            298
+          ],
+          "fit": [
+            52,
+            28,
+            55,
+            77
+          ]
+        },
+        {
+          "id": "shifter",
+          "state": "walk",
+          "index": 0,
+          "alt": true,
+          "flip": false,
+          "rect": [
+            508,
+            398,
+            644,
+            558
+          ],
+          "ink": [
+            520,
+            408,
+            117,
+            140
+          ],
+          "fit": [
+            47,
+            28,
+            64,
+            77
+          ]
+        },
+        {
+          "id": "shifter",
+          "state": "walk",
+          "index": 1,
+          "alt": true,
+          "flip": false,
+          "rect": [
+            690,
+            398,
+            820,
+            558
+          ],
+          "ink": [
+            701,
+            409,
+            108,
+            140
+          ],
+          "fit": [
+            50,
+            28,
+            59,
+            77
+          ]
+        },
+        {
+          "id": "shifter",
+          "state": "walk",
+          "index": 2,
+          "alt": true,
+          "flip": false,
+          "rect": [
+            854,
+            398,
+            980,
+            558
+          ],
+          "ink": [
+            867,
+            409,
+            104,
+            138
+          ],
+          "fit": [
+            50,
+            28,
+            58,
+            77
+          ]
+        },
+        {
+          "id": "shifter",
+          "state": "walk",
+          "index": 3,
+          "alt": true,
+          "flip": false,
+          "rect": [
+            1010,
+            398,
+            1132,
+            558
+          ],
+          "ink": [
+            1020,
+            409,
+            102,
+            138
+          ],
+          "fit": [
+            51,
+            28,
+            57,
+            77
+          ]
+        },
+        {
+          "id": "shifter",
+          "state": "walk",
+          "index": 4,
+          "alt": true,
+          "flip": false,
+          "rect": [
+            1152,
+            410,
+            1260,
+            558
+          ],
+          "ink": [
+            1162,
+            425,
+            89,
+            123
+          ],
+          "fit": [
+            51,
+            28,
+            56,
+            77
+          ]
+        },
+        {
+          "id": "shifter",
+          "state": "attack",
+          "index": 0,
+          "alt": true,
+          "flip": false,
+          "rect": [
+            112,
+            620,
+            358,
+            934
+          ],
+          "ink": [
+            123,
+            632,
+            221,
+            299
+          ],
+          "fit": [
+            51,
+            28,
+            57,
+            77
+          ]
+        },
+        {
+          "id": "shifter",
+          "state": "attack",
+          "index": 1,
+          "alt": true,
+          "flip": false,
+          "rect": [
+            470,
+            620,
+            710,
+            934
+          ],
+          "ink": [
+            473,
+            634,
+            224,
+            297
+          ],
+          "fit": [
+            50,
+            28,
+            58,
+            77
+          ]
+        },
+        {
+          "id": "shifter",
+          "state": "attack",
+          "index": 2,
+          "alt": true,
+          "flip": false,
+          "rect": [
+            844,
+            620,
+            1084,
+            934,
+            972
+          ],
+          "ink": [
+            844,
+            635,
+            229,
+            297
+          ],
+          "fit": [
+            46,
+            28,
+            59,
+            77
+          ]
+        },
+        {
+          "id": "shifter",
+          "state": "attack",
+          "index": 3,
+          "alt": true,
+          "flip": false,
+          "rect": [
+            1236,
+            620,
+            1460,
+            934
+          ],
+          "ink": [
+            1240,
+            634,
+            214,
+            298
+          ],
+          "fit": [
+            52,
+            28,
+            55,
+            77
+          ]
+        },
+        {
+          "id": "shield",
+          "state": "walk",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            114,
+            540,
+            374,
+            723,
+            178
+          ],
+          "ink": [
+            121,
+            547,
+            246,
+            172
+          ],
+          "fit": [
+            57,
+            38,
+            96,
+            67
+          ]
+        },
+        {
+          "id": "shield",
+          "state": "walk",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            477,
+            528,
+            680,
+            723,
+            538
+          ],
+          "ink": [
+            482,
+            533,
+            198,
+            184
+          ],
+          "fit": [
+            54,
+            24,
+            87,
+            81
+          ]
+        },
+        {
+          "id": "shield",
+          "state": "walk",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            681,
+            526,
+            863,
+            723,
+            741
+          ],
+          "ink": [
+            683,
+            531,
+            180,
+            187
+          ],
+          "fit": [
+            54,
+            24,
+            77,
+            81
+          ]
+        },
+        {
+          "id": "shield",
+          "state": "walk",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            867,
+            526,
+            1047,
+            723,
+            928
+          ],
+          "ink": [
+            873,
+            531,
+            167,
+            187
+          ],
+          "fit": [
+            55,
+            24,
+            72,
+            81
+          ]
+        },
+        {
+          "id": "shield",
+          "state": "walk",
+          "index": 4,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1063,
+            526,
+            1260,
+            723,
+            1124
+          ],
+          "ink": [
+            1069,
+            531,
+            187,
+            187
+          ],
+          "fit": [
+            55,
+            24,
+            81,
+            81
+          ]
+        },
+        {
+          "id": "shield",
+          "state": "attack",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            140,
+            754,
+            369,
+            990,
+            212
+          ],
+          "ink": [
+            149,
+            761,
+            213,
+            224
+          ],
+          "fit": [
+            56,
+            24,
+            77,
+            81
+          ]
+        },
+        {
+          "id": "shield",
+          "state": "attack",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            496,
+            754,
+            742,
+            990,
+            578
+          ],
+          "ink": [
+            498,
+            761,
+            237,
+            224
+          ],
+          "fit": [
+            50,
+            24,
+            85,
+            81
+          ]
+        },
+        {
+          "id": "shield",
+          "state": "attack",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            866,
+            754,
+            1115,
+            990,
+            954
+          ],
+          "ink": [
+            866,
+            761,
+            244,
+            224
+          ],
+          "fit": [
+            47,
+            24,
+            88,
+            81
+          ]
+        },
+        {
+          "id": "shield",
+          "state": "attack",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1250,
+            754,
+            1502,
+            990,
+            1325
+          ],
+          "ink": [
+            1255,
+            761,
+            240,
+            224
+          ],
+          "fit": [
+            54,
+            24,
+            86,
+            81
+          ]
+        },
+        {
+          "id": "shield",
+          "state": "special",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1180,
+            336,
+            1510,
+            599,
+            1355
+          ],
+          "ink": [
+            1186,
+            341,
+            316,
+            253
+          ],
+          "fit": [
+            25,
+            24,
+            101,
+            81
+          ]
+        },
+        {
+          "id": "stubborn",
+          "state": "walk",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            147,
+            584,
+            447,
+            769,
+            270
+          ],
+          "ink": [
+            153,
+            589,
+            288,
+            174
+          ],
+          "fit": [
+            33,
+            37,
+            113,
+            68
+          ]
+        },
+        {
+          "id": "stubborn",
+          "state": "walk",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            483,
+            582,
+            772,
+            769,
+            602
+          ],
+          "ink": [
+            489,
+            588,
+            278,
+            175
+          ],
+          "fit": [
+            35,
+            37,
+            108,
+            68
+          ]
+        },
+        {
+          "id": "stubborn",
+          "state": "walk",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            806,
+            582,
+            1098,
+            769,
+            925
+          ],
+          "ink": [
+            811,
+            587,
+            281,
+            176
+          ],
+          "fit": [
+            35,
+            37,
+            109,
+            68
+          ]
+        },
+        {
+          "id": "stubborn",
+          "state": "walk",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1138,
+            579,
+            1456,
+            769,
+            1265
+          ],
+          "ink": [
+            1143,
+            586,
+            306,
+            177
+          ],
+          "fit": [
+            32,
+            37,
+            118,
+            68
+          ]
+        },
+        {
+          "id": "stubborn",
+          "state": "attack",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            111,
+            805,
+            389,
+            993,
+            229
+          ],
+          "ink": [
+            117,
+            812,
+            266,
+            174
+          ],
+          "fit": [
+            35,
+            37,
+            104,
+            68
+          ]
+        },
+        {
+          "id": "stubborn",
+          "state": "attack",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            493,
+            816,
+            763,
+            993,
+            611
+          ],
+          "ink": [
+            493,
+            823,
+            260,
+            163
+          ],
+          "fit": [
+            30,
+            37,
+            109,
+            68
+          ]
+        },
+        {
+          "id": "stubborn",
+          "state": "attack",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            867,
+            814,
+            1139,
+            993,
+            986
+          ],
+          "ink": [
+            867,
+            822,
+            263,
+            165
+          ],
+          "fit": [
+            30,
+            37,
+            109,
+            68
+          ]
+        },
+        {
+          "id": "stubborn",
+          "state": "attack",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1241,
+            809,
+            1508,
+            993,
+            1359
+          ],
+          "ink": [
+            1243,
+            816,
+            258,
+            170
+          ],
+          "fit": [
+            32,
+            37,
+            104,
+            68
+          ]
+        },
+        {
+          "id": "stubborn",
+          "state": "special",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            680,
+            337,
+            947,
+            553,
+            802
+          ],
+          "ink": [
+            684,
+            343,
+            256,
+            204
+          ],
+          "fit": [
+            39,
+            37,
+            86,
+            68
+          ]
+        },
+        {
+          "id": "stubborn",
+          "state": "special",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            979,
+            337,
+            1252,
+            558,
+            1105
+          ],
+          "ink": [
+            979,
+            343,
+            264,
+            203
+          ],
+          "fit": [
+            37,
+            37,
+            89,
+            68
+          ]
+        },
+        {
+          "id": "stubborn",
+          "state": "special",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1288,
+            337,
+            1527,
+            558,
+            1397
+          ],
+          "ink": [
+            1294,
+            343,
+            222,
+            204
+          ],
+          "fit": [
+            45,
+            37,
+            74,
+            68
+          ]
+        },
+        {
+          "id": "steady",
+          "state": "walk",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            614,
+            554,
+            777,
+            718,
+            698
+          ],
+          "ink": [
+            620,
+            561,
+            150,
+            149
+          ],
+          "fit": [
+            36,
+            23,
+            83,
+            82
+          ]
+        },
+        {
+          "id": "steady",
+          "state": "walk",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            837,
+            554,
+            999,
+            718,
+            919
+          ],
+          "ink": [
+            844,
+            561,
+            147,
+            149
+          ],
+          "fit": [
+            38,
+            23,
+            81,
+            82
+          ]
+        },
+        {
+          "id": "steady",
+          "state": "walk",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1069,
+            554,
+            1242,
+            718,
+            1154
+          ],
+          "ink": [
+            1076,
+            561,
+            160,
+            149
+          ],
+          "fit": [
+            36,
+            23,
+            88,
+            82
+          ]
+        },
+        {
+          "id": "steady",
+          "state": "walk",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1304,
+            554,
+            1471,
+            718,
+            1388
+          ],
+          "ink": [
+            1311,
+            561,
+            152,
+            149
+          ],
+          "fit": [
+            36,
+            23,
+            84,
+            82
+          ]
+        },
+        {
+          "id": "steady",
+          "state": "attack",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            143,
+            777,
+            374,
+            991,
+            255
+          ],
+          "ink": [
+            150,
+            783,
+            218,
+            202
+          ],
+          "fit": [
+            36,
+            23,
+            89,
+            82
+          ]
+        },
+        {
+          "id": "steady",
+          "state": "attack",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            528,
+            777,
+            754,
+            991,
+            640
+          ],
+          "ink": [
+            534,
+            784,
+            212,
+            201
+          ],
+          "fit": [
+            36,
+            23,
+            87,
+            82
+          ]
+        },
+        {
+          "id": "steady",
+          "state": "attack",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            873,
+            777,
+            1137,
+            991,
+            1019
+          ],
+          "ink": [
+            873,
+            783,
+            257,
+            202
+          ],
+          "fit": [
+            19,
+            23,
+            105,
+            82
+          ]
+        },
+        {
+          "id": "steady",
+          "state": "attack",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1286,
+            777,
+            1502,
+            991,
+            1391
+          ],
+          "ink": [
+            1293,
+            784,
+            202,
+            201
+          ],
+          "fit": [
+            39,
+            23,
+            83,
+            82
+          ]
+        },
+        {
+          "id": "steady",
+          "state": "special",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            614,
+            323,
+            822,
+            513,
+            714
+          ],
+          "ink": [
+            638,
+            332,
+            147,
+            176
+          ],
+          "fit": [
+            43,
+            23,
+            69,
+            82
+          ]
+        },
+        {
+          "id": "steady",
+          "state": "special",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            952,
+            322,
+            1179,
+            514,
+            1080
+          ],
+          "ink": [
+            959,
+            327,
+            211,
+            180
+          ],
+          "fit": [
+            24,
+            23,
+            96,
+            82
+          ]
+        },
+        {
+          "id": "recoil",
+          "state": "walk",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            42,
+            585,
+            378,
+            739,
+            174
+          ],
+          "ink": [
+            48,
+            591,
+            323,
+            141
+          ],
+          "fit": [
+            32,
+            52,
+            121,
+            53
+          ]
+        },
+        {
+          "id": "recoil",
+          "state": "walk",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            416,
+            584,
+            745,
+            739,
+            544
+          ],
+          "ink": [
+            423,
+            590,
+            316,
+            141
+          ],
+          "fit": [
+            33,
+            52,
+            119,
+            53
+          ]
+        },
+        {
+          "id": "recoil",
+          "state": "walk",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            775,
+            580,
+            1100,
+            739,
+            905
+          ],
+          "ink": [
+            782,
+            586,
+            312,
+            146
+          ],
+          "fit": [
+            31,
+            48,
+            121,
+            57
+          ]
+        },
+        {
+          "id": "recoil",
+          "state": "walk",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1146,
+            571,
+            1505,
+            739,
+            1277
+          ],
+          "ink": [
+            1153,
+            577,
+            348,
+            155
+          ],
+          "fit": [
+            38,
+            54,
+            114,
+            51
+          ]
+        },
+        {
+          "id": "recoil",
+          "state": "attack",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            140,
+            821,
+            375,
+            994,
+            247
+          ],
+          "ink": [
+            145,
+            829,
+            223,
+            159
+          ],
+          "fit": [
+            40,
+            44,
+            86,
+            61
+          ]
+        },
+        {
+          "id": "recoil",
+          "state": "attack",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            505,
+            813,
+            745,
+            994,
+            619
+          ],
+          "ink": [
+            509,
+            819,
+            230,
+            169
+          ],
+          "fit": [
+            39,
+            44,
+            83,
+            61
+          ]
+        },
+        {
+          "id": "recoil",
+          "state": "attack",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            863,
+            813,
+            1114,
+            994,
+            974
+          ],
+          "ink": [
+            863,
+            818,
+            245,
+            170
+          ],
+          "fit": [
+            39,
+            44,
+            88,
+            61
+          ]
+        },
+        {
+          "id": "recoil",
+          "state": "attack",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1270,
+            813,
+            1497,
+            994,
+            1362
+          ],
+          "ink": [
+            1277,
+            818,
+            214,
+            170
+          ],
+          "fit": [
+            48,
+            44,
+            77,
+            61
+          ]
+        },
+        {
+          "id": "recoil",
+          "state": "special",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            603,
+            321,
+            841,
+            512,
+            706
+          ],
+          "ink": [
+            609,
+            327,
+            226,
+            169
+          ],
+          "fit": [
+            44,
+            44,
+            82,
+            61
+          ]
+        },
+        {
+          "id": "recoil",
+          "state": "special",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            932,
+            366,
+            1225,
+            518,
+            1043
+          ],
+          "ink": [
+            938,
+            373,
+            262,
+            138
+          ],
+          "fit": [
+            33,
+            44,
+            116,
+            61
+          ]
+        },
+        {
+          "id": "recoil",
+          "state": "special",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1280,
+            322,
+            1510,
+            518,
+            1358
+          ],
+          "ink": [
+            1286,
+            328,
+            217,
+            184
+          ],
+          "fit": [
+            55,
+            44,
+            72,
+            61
+          ]
+        },
+        {
+          "id": "healer",
+          "state": "walk",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            79,
+            636,
+            262,
+            804,
+            160
+          ],
+          "ink": [
+            85,
+            642,
+            171,
+            155
+          ],
+          "fit": [
+            43,
+            30,
+            83,
+            75
+          ]
+        },
+        {
+          "id": "healer",
+          "state": "walk",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            345,
+            636,
+            532,
+            804,
+            425
+          ],
+          "ink": [
+            352,
+            642,
+            173,
+            155
+          ],
+          "fit": [
+            44,
+            30,
+            84,
+            75
+          ]
+        },
+        {
+          "id": "healer",
+          "state": "walk",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            640,
+            636,
+            829,
+            804,
+            721
+          ],
+          "ink": [
+            646,
+            642,
+            176,
+            155
+          ],
+          "fit": [
+            43,
+            30,
+            85,
+            75
+          ]
+        },
+        {
+          "id": "healer",
+          "state": "walk",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            937,
+            636,
+            1125,
+            804,
+            1017
+          ],
+          "ink": [
+            943,
+            642,
+            176,
+            155
+          ],
+          "fit": [
+            43,
+            30,
+            85,
+            75
+          ]
+        },
+        {
+          "id": "healer",
+          "state": "walk",
+          "index": 4,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1225,
+            636,
+            1413,
+            804,
+            1305
+          ],
+          "ink": [
+            1231,
+            642,
+            176,
+            155
+          ],
+          "fit": [
+            43,
+            30,
+            85,
+            75
+          ]
+        },
+        {
+          "id": "healer",
+          "state": "attack",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            188,
+            821,
+            370,
+            1011,
+            268
+          ],
+          "ink": [
+            194,
+            828,
+            169,
+            178
+          ],
+          "fit": [
+            48,
+            30,
+            71,
+            75
+          ]
+        },
+        {
+          "id": "healer",
+          "state": "attack",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            533,
+            821,
+            742,
+            1011,
+            645
+          ],
+          "ink": [
+            538,
+            828,
+            197,
+            176
+          ],
+          "fit": [
+            33,
+            30,
+            84,
+            75
+          ]
+        },
+        {
+          "id": "healer",
+          "state": "attack",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            892,
+            821,
+            1103,
+            1011,
+            986
+          ],
+          "ink": [
+            893,
+            829,
+            203,
+            175
+          ],
+          "fit": [
+            39,
+            30,
+            87,
+            75
+          ]
+        },
+        {
+          "id": "healer",
+          "state": "attack",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1309,
+            821,
+            1490,
+            1011,
+            1393
+          ],
+          "ink": [
+            1315,
+            827,
+            168,
+            179
+          ],
+          "fit": [
+            46,
+            30,
+            71,
+            75
+          ]
+        },
+        {
+          "id": "healer",
+          "state": "special",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1023,
+            380,
+            1363,
+            625,
+            1190
+          ],
+          "ink": [
+            1023,
+            386,
+            332,
+            234
+          ],
+          "fit": [
+            25,
+            30,
+            107,
+            75
+          ]
+        },
+        {
+          "id": "reviver",
+          "state": "walk",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            167,
+            608,
+            334,
+            792,
+            247
+          ],
+          "ink": [
+            173,
+            614,
+            153,
+            169
+          ],
+          "fit": [
+            44,
+            24,
+            73,
+            81
+          ]
+        },
+        {
+          "id": "reviver",
+          "state": "walk",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            525,
+            608,
+            697,
+            792,
+            606
+          ],
+          "ink": [
+            531,
+            614,
+            159,
+            169
+          ],
+          "fit": [
+            43,
+            24,
+            76,
+            81
+          ]
+        },
+        {
+          "id": "reviver",
+          "state": "walk",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            860,
+            608,
+            1029,
+            792,
+            943
+          ],
+          "ink": [
+            866,
+            615,
+            156,
+            168
+          ],
+          "fit": [
+            42,
+            24,
+            75,
+            81
+          ]
+        },
+        {
+          "id": "reviver",
+          "state": "walk",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1227,
+            608,
+            1383,
+            792,
+            1300
+          ],
+          "ink": [
+            1233,
+            615,
+            143,
+            168
+          ],
+          "fit": [
+            47,
+            24,
+            69,
+            81
+          ]
+        },
+        {
+          "id": "reviver",
+          "state": "attack",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            165,
+            804,
+            367,
+            999,
+            272
+          ],
+          "ink": [
+            171,
+            810,
+            188,
+            183
+          ],
+          "fit": [
+            34,
+            24,
+            83,
+            81
+          ]
+        },
+        {
+          "id": "reviver",
+          "state": "attack",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            539,
+            804,
+            742,
+            999,
+            654
+          ],
+          "ink": [
+            545,
+            810,
+            189,
+            183
+          ],
+          "fit": [
+            31,
+            24,
+            83,
+            81
+          ]
+        },
+        {
+          "id": "reviver",
+          "state": "attack",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            878,
+            804,
+            1116,
+            999,
+            1023
+          ],
+          "ink": [
+            879,
+            810,
+            231,
+            183
+          ],
+          "fit": [
+            15,
+            24,
+            102,
+            81
+          ]
+        },
+        {
+          "id": "reviver",
+          "state": "attack",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1280,
+            804,
+            1491,
+            999,
+            1397
+          ],
+          "ink": [
+            1283,
+            810,
+            200,
+            183
+          ],
+          "fit": [
+            29,
+            24,
+            88,
+            81
+          ]
+        },
+        {
+          "id": "reviver",
+          "state": "special",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            619,
+            364,
+            817,
+            580,
+            715
+          ],
+          "ink": [
+            625,
+            370,
+            185,
+            204
+          ],
+          "fit": [
+            43,
+            24,
+            73,
+            81
+          ]
+        },
+        {
+          "id": "reviver",
+          "state": "special",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            889,
+            420,
+            1223,
+            579,
+            1056
+          ],
+          "ink": [
+            896,
+            426,
+            320,
+            148
+          ],
+          "fit": [
+            22,
+            52,
+            114,
+            53
+          ]
+        },
+        {
+          "id": "reviver",
+          "state": "special",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1284,
+            364,
+            1507,
+            580,
+            1395
+          ],
+          "ink": [
+            1290,
+            371,
+            211,
+            203
+          ],
+          "fit": [
+            37,
+            24,
+            84,
+            81
+          ]
+        }
+      ]
+    },
+    "castLeaders": {
+      "w": 174,
+      "h": 124,
+      "ox": 87,
+      "oy": 114,
+      "cw": 265,
+      "ch": 190,
+      "cols": 7,
+      "count": 36,
+      "sha256": "7343a0a500675f31387f0e967262cb22fd72805a3d3df36fa7d83169df25ad70",
+      "frames": [
+        {
+          "id": "raider",
+          "state": "walk",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            886,
+            48,
+            1281,
+            377,
+            1098,
+            [
+              [
+                886,
+                166,
+                912,
+                219
+              ]
+            ]
+          ],
+          "ink": [
+            896,
+            57,
+            373,
+            311
+          ],
+          "fit": [
+            53,
+            51,
+            146,
+            122
+          ]
+        },
+        {
+          "id": "raider",
+          "state": "walk",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            70,
+            706,
+            400,
+            962,
+            224,
+            [
+              [
+                70,
+                706,
+                89,
+                820
+              ],
+              [
+                70,
+                820,
+                77,
+                884
+              ],
+              [
+                70,
+                884,
+                89,
+                962
+              ]
+            ]
+          ],
+          "ink": [
+            77,
+            716,
+            306,
+            241
+          ],
+          "fit": [
+            59,
+            51,
+            154,
+            122
+          ]
+        },
+        {
+          "id": "raider",
+          "state": "walk",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1277,
+            400,
+            1526,
+            655,
+            1399
+          ],
+          "ink": [
+            1282,
+            411,
+            230,
+            237
+          ],
+          "fit": [
+            72,
+            52,
+            118,
+            121
+          ]
+        },
+        {
+          "id": "raider",
+          "state": "walk",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1231,
+            713,
+            1529,
+            963,
+            1387,
+            [
+              [
+                1231,
+                713,
+                1249,
+                830
+              ],
+              [
+                1231,
+                830,
+                1238,
+                889
+              ],
+              [
+                1231,
+                889,
+                1249,
+                963
+              ]
+            ]
+          ],
+          "ink": [
+            1238,
+            723,
+            278,
+            234
+          ],
+          "fit": [
+            55,
+            52,
+            144,
+            121
+          ]
+        },
+        {
+          "id": "raider",
+          "state": "attack",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            489,
+            731,
+            781,
+            961,
+            634
+          ],
+          "ink": [
+            489,
+            742,
+            280,
+            212
+          ],
+          "fit": [
+            50,
+            51,
+            160,
+            122
+          ]
+        },
+        {
+          "id": "raider",
+          "state": "attack",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            867,
+            684,
+            1159,
+            959,
+            1013
+          ],
+          "ink": [
+            867,
+            693,
+            281,
+            257
+          ],
+          "fit": [
+            63,
+            51,
+            133,
+            122
+          ]
+        },
+        {
+          "id": "raider",
+          "state": "special",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            657,
+            435,
+            941,
+            655,
+            805
+          ],
+          "ink": [
+            667,
+            445,
+            264,
+            203
+          ],
+          "fit": [
+            50,
+            51,
+            158,
+            122
+          ]
+        },
+        {
+          "id": "raider",
+          "state": "special",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            947,
+            405,
+            1264,
+            646,
+            1091,
+            [
+              [
+                947,
+                494,
+                965,
+                531
+              ],
+              [
+                1199,
+                568,
+                1264,
+                646
+              ],
+              [
+                1091,
+                606,
+                1199,
+                646
+              ]
+            ]
+          ],
+          "ink": [
+            953,
+            415,
+            295,
+            222
+          ],
+          "fit": [
+            57,
+            52,
+            161,
+            121
+          ]
+        },
+        {
+          "id": "tide_thunder",
+          "state": "walk",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            18,
+            726,
+            353,
+            963,
+            178
+          ],
+          "ink": [
+            28,
+            734,
+            314,
+            219
+          ],
+          "fit": [
+            49,
+            51,
+            174,
+            122
+          ]
+        },
+        {
+          "id": "tide_thunder",
+          "state": "walk",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1170,
+            370,
+            1530,
+            671,
+            1340
+          ],
+          "ink": [
+            1180,
+            381,
+            342,
+            282
+          ],
+          "fit": [
+            64,
+            51,
+            147,
+            122
+          ]
+        },
+        {
+          "id": "tide_thunder",
+          "state": "walk",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1196,
+            726,
+            1530,
+            963,
+            1356
+          ],
+          "ink": [
+            1207,
+            734,
+            313,
+            219
+          ],
+          "fit": [
+            50,
+            51,
+            174,
+            122
+          ]
+        },
+        {
+          "id": "tide_thunder",
+          "state": "attack",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            408,
+            725,
+            745,
+            964,
+            571
+          ],
+          "ink": [
+            424,
+            735,
+            311,
+            218
+          ],
+          "fit": [
+            51,
+            51,
+            173,
+            122
+          ]
+        },
+        {
+          "id": "tide_thunder",
+          "state": "attack",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            820,
+            725,
+            1146,
+            964,
+            976,
+            [
+              [
+                820,
+                779,
+                861,
+                886
+              ]
+            ]
+          ],
+          "ink": [
+            832,
+            735,
+            302,
+            218
+          ],
+          "fit": [
+            52,
+            51,
+            168,
+            122
+          ]
+        },
+        {
+          "id": "tide_thunder",
+          "state": "special",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            745,
+            376,
+            1164,
+            670,
+            952
+          ],
+          "ink": [
+            757,
+            385,
+            397,
+            267
+          ],
+          "fit": [
+            44,
+            51,
+            181,
+            122
+          ]
+        },
+        {
+          "id": "siege",
+          "state": "walk",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            922,
+            30,
+            1196,
+            315,
+            1036
+          ],
+          "ink": [
+            929,
+            38,
+            262,
+            268
+          ],
+          "fit": [
+            78,
+            37,
+            133,
+            136
+          ]
+        },
+        {
+          "id": "siege",
+          "state": "walk",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            100,
+            704,
+            405,
+            991,
+            237
+          ],
+          "ink": [
+            108,
+            713,
+            286,
+            272
+          ],
+          "fit": [
+            68,
+            36,
+            144,
+            137
+          ]
+        },
+        {
+          "id": "siege",
+          "state": "walk",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            598,
+            345,
+            906,
+            634,
+            740
+          ],
+          "ink": [
+            605,
+            355,
+            294,
+            272
+          ],
+          "fit": [
+            65,
+            36,
+            148,
+            137
+          ]
+        },
+        {
+          "id": "siege",
+          "state": "walk",
+          "index": 3,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1239,
+            696,
+            1535,
+            991,
+            1377
+          ],
+          "ink": [
+            1243,
+            708,
+            286,
+            277
+          ],
+          "fit": [
+            66,
+            36,
+            141,
+            137
+          ]
+        },
+        {
+          "id": "siege",
+          "state": "attack",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            512,
+            651,
+            765,
+            992,
+            626
+          ],
+          "ink": [
+            523,
+            660,
+            231,
+            324
+          ],
+          "fit": [
+            83,
+            17,
+            111,
+            156
+          ]
+        },
+        {
+          "id": "siege",
+          "state": "attack",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            861,
+            722,
+            1144,
+            992,
+            1020
+          ],
+          "ink": [
+            861,
+            732,
+            271,
+            252
+          ],
+          "fit": [
+            46,
+            36,
+            147,
+            137
+          ]
+        },
+        {
+          "id": "siege",
+          "state": "special",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            925,
+            338,
+            1210,
+            636,
+            1056,
+            [
+              [
+                925,
+                492,
+                936,
+                519
+              ],
+              [
+                1176,
+                482,
+                1210,
+                529
+              ]
+            ]
+          ],
+          "ink": [
+            929,
+            348,
+            273,
+            279
+          ],
+          "fit": [
+            70,
+            36,
+            134,
+            137
+          ]
+        },
+        {
+          "id": "siege",
+          "state": "special",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1265,
+            330,
+            1527,
+            636,
+            1372,
+            [
+              [
+                1265,
+                452,
+                1287,
+                521
+              ],
+              [
+                1482,
+                453,
+                1527,
+                532
+              ]
+            ]
+          ],
+          "ink": [
+            1270,
+            338,
+            247,
+            289
+          ],
+          "fit": [
+            84,
+            36,
+            117,
+            137
+          ]
+        },
+        {
+          "id": "magma_frost",
+          "state": "walk",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            918,
+            61,
+            1259,
+            318,
+            1092
+          ],
+          "ink": [
+            926,
+            71,
+            327,
+            237
+          ],
+          "fit": [
+            48,
+            53,
+            166,
+            120
+          ]
+        },
+        {
+          "id": "magma_frost",
+          "state": "walk",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            667,
+            383,
+            952,
+            628,
+            814
+          ],
+          "ink": [
+            673,
+            393,
+            276,
+            226
+          ],
+          "fit": [
+            57,
+            53,
+            147,
+            120
+          ]
+        },
+        {
+          "id": "magma_frost",
+          "state": "walk",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1193,
+            700,
+            1535,
+            980,
+            1362
+          ],
+          "ink": [
+            1203,
+            712,
+            325,
+            259
+          ],
+          "fit": [
+            59,
+            53,
+            151,
+            120
+          ]
+        },
+        {
+          "id": "magma_frost",
+          "state": "attack",
+          "index": 0,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            10,
+            681,
+            405,
+            980,
+            222
+          ],
+          "ink": [
+            21,
+            690,
+            376,
+            281
+          ],
+          "fit": [
+            46,
+            53,
+            161,
+            120
+          ]
+        },
+        {
+          "id": "magma_frost",
+          "state": "attack",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            414,
+            682,
+            775,
+            980,
+            602
+          ],
+          "ink": [
+            425,
+            691,
+            340,
+            279
+          ],
+          "fit": [
+            56,
+            53,
+            146,
+            120
+          ]
+        },
+        {
+          "id": "magma_frost",
+          "state": "attack",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            800,
+            682,
+            1171,
+            982,
+            989,
+            [
+              [
+                800,
+                753,
+                805,
+                848
+              ],
+              [
+                800,
+                848,
+                844,
+                982
+              ]
+            ]
+          ],
+          "ink": [
+            806,
+            692,
+            354,
+            280
+          ],
+          "fit": [
+            54,
+            53,
+            152,
+            120
+          ]
+        },
+        {
+          "id": "magma_frost",
+          "state": "special",
+          "index": 1,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            953,
+            384,
+            1240,
+            628,
+            1101
+          ],
+          "ink": [
+            958,
+            396,
+            278,
+            223
+          ],
+          "fit": [
+            55,
+            53,
+            150,
+            120
+          ]
+        },
+        {
+          "id": "magma_frost",
+          "state": "special",
+          "index": 2,
+          "alt": false,
+          "flip": false,
+          "rect": [
+            1241,
+            372,
+            1528,
+            628,
+            1389
+          ],
+          "ink": [
+            1245,
+            381,
+            275,
+            238
+          ],
+          "fit": [
+            60,
+            53,
+            139,
+            120
+          ]
+        },
+        {
+          "id": "magma_frost",
+          "state": "walk",
+          "index": 0,
+          "alt": true,
+          "flip": false,
+          "rect": [
+            918,
+            61,
+            1259,
+            318,
+            1092
+          ],
+          "ink": [
+            926,
+            71,
+            327,
+            237
+          ],
+          "fit": [
+            48,
+            53,
+            166,
+            120
+          ]
+        },
+        {
+          "id": "magma_frost",
+          "state": "walk",
+          "index": 1,
+          "alt": true,
+          "flip": false,
+          "rect": [
+            667,
+            383,
+            952,
+            628,
+            814
+          ],
+          "ink": [
+            673,
+            393,
+            276,
+            226
+          ],
+          "fit": [
+            57,
+            53,
+            147,
+            120
+          ]
+        },
+        {
+          "id": "magma_frost",
+          "state": "walk",
+          "index": 2,
+          "alt": true,
+          "flip": false,
+          "rect": [
+            1193,
+            700,
+            1535,
+            980,
+            1362
+          ],
+          "ink": [
+            1203,
+            712,
+            325,
+            259
+          ],
+          "fit": [
+            59,
+            53,
+            151,
+            120
+          ]
+        },
+        {
+          "id": "magma_frost",
+          "state": "attack",
+          "index": 0,
+          "alt": true,
+          "flip": false,
+          "rect": [
+            10,
+            681,
+            405,
+            980,
+            222
+          ],
+          "ink": [
+            21,
+            690,
+            376,
+            281
+          ],
+          "fit": [
+            46,
+            53,
+            161,
+            120
+          ]
+        },
+        {
+          "id": "magma_frost",
+          "state": "attack",
+          "index": 1,
+          "alt": true,
+          "flip": false,
+          "rect": [
+            414,
+            682,
+            775,
+            980,
+            602
+          ],
+          "ink": [
+            425,
+            691,
+            340,
+            279
+          ],
+          "fit": [
+            56,
+            53,
+            146,
+            120
+          ]
+        },
+        {
+          "id": "magma_frost",
+          "state": "attack",
+          "index": 2,
+          "alt": true,
+          "flip": false,
+          "rect": [
+            800,
+            682,
+            1171,
+            982,
+            989,
+            [
+              [
+                800,
+                753,
+                805,
+                848
+              ],
+              [
+                800,
+                848,
+                844,
+                982
+              ]
+            ]
+          ],
+          "ink": [
+            806,
+            692,
+            354,
+            280
+          ],
+          "fit": [
+            54,
+            53,
+            152,
+            120
+          ]
+        }
+      ]
+    }
+  }
+}

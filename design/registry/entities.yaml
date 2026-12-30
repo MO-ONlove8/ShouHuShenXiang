@@ -1,0 +1,1859 @@
+# Game World Entity Registry
+#
+# PURPOSE: Single source of truth for all named game-world facts that appear
+# in more than one document. Skills check this before writing new content to
+# detect cross-doc inconsistencies at authoring time.
+#
+# RULES:
+#   - Only register facts that cross system boundaries. Internal-only facts
+#     (a formula used in one GDD only) do NOT need to be registered.
+#   - Never delete entries — set status: deprecated instead.
+#   - When a value changes: update the value, set revised: to today's date,
+#     and add a comment with the old value and which GDD changed it.
+#   - source: is the authoritative GDD — the one that "owns" this fact.
+#     Other GDDs that reference it list themselves in referenced_by.
+#   - When a new GDD references an existing entry, append its path to
+#     referenced_by. Do not create a duplicate entry.
+#
+# WRITTEN BY: /design-system (Phase 5 — after GDD sections are approved)
+#             /consistency-check (when resolving conflicts)
+#             economy-designer, systems-designer (new cross-system entries,
+#               after asking)
+# READ BY:    /design-system (Phase 2 — before authoring begins, and after
+#               Section C/D writes to conflict-check new entities/formulas)
+#             /consistency-check (primary input — grep-first, GDD-second)
+#             /review-all-gdds (Phase 1 — baseline for Phase 2 checks)
+#             /design-review (Phase 1 — cross-doc facts, in place of sibling GDDs)
+#             /content-audit (Step 2 — planned named-content count)
+#             /balance-check (Phase 3 — intended constant/formula values)
+#             /propagate-design-change (Step 3 — downstream GDD impact via referenced_by)
+#             /asset-spec (named entities to write specs for)
+#             economy-designer, systems-designer (before authoring items,
+#               loot tables and formulas)
+#
+# SEARCH PATTERNS (for skills using Grep):
+#   All entity names:        Grep pattern="^  - name:" path="design/registry/entities.yaml"
+#   Specific entity:         Grep pattern="  - name: goblin" path="design/registry/entities.yaml"
+#   All items:               Grep pattern="^  - name:" path="design/registry/entities.yaml" (items section)
+#   What combat.md owns:     Grep pattern="source: design/gdd/combat.md"
+#   What inventory.md uses:  Grep pattern="design/gdd/inventory.md" -B 8
+#                            (referenced_by is a block list, so match the
+#                            path; referenced_by.*inventory never matches)
+#   All gold values:          Grep pattern="value_gold:"
+#   Deprecated entries:      Grep pattern="status: deprecated"
+#
+# FORMAT: YAML. Consistent indentation is critical for grep reliability.
+#   Sections: entities | items | formulas | constants
+#   Each entry: name, status, source, referenced_by[], attributes{}, added, revised
+#
+# LAYOUT: the one shape .claude/scripts/registry.sh reads. Each section is a
+#   key at column 0 holding a block list, or [] while it is empty. Each entry
+#   starts "- name: <name>" with the dash at column 2 (or 0, the same for every
+#   entry of a section); its fields sit two columns past the dash, and a deeper
+#   line belongs to the field above it. Quote a value that holds ": ". A line
+#   in any other shape is reported as unsupported layout, with its number.
+
+version: 1
+last_updated: 2026-12-14
+
+# ─── ENTITIES ────────────────────────────────────────────────────────────────
+# Named game-world objects: enemies, NPCs, characters, factions, bosses.
+# Register an entity here when it appears in more than one GDD — e.g., an
+# enemy defined in combat.md that also drops items listed in inventory.md.
+#
+# Required fields: name, status, source, referenced_by, added
+# Attribute fields: any key stats that could appear in another GDD
+#   (health, damage, drops, faction, etc.)
+
+entities:
+  - name: 掠袭
+    status: active
+    source: design/boss-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    boss_kind: small
+    health: 1350
+    move_speed_u_s: 3.8
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 200
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    revised: ""
+
+  - name: 壁垒
+    status: active
+    source: design/boss-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    boss_kind: small
+    health: 1800
+    move_speed_u_s: 2.8
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 200
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    revised: ""
+
+  - name: 攻城
+    status: active
+    source: design/boss-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    boss_kind: small
+    health: 1500
+    move_speed_u_s: 2.2
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 200
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    revised: ""
+
+  - name: 潮雷
+    status: active
+    source: design/boss-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    boss_kind: large
+    health: 4200
+    move_speed_u_s: 2
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 400
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    revised: ""
+
+  - name: 熔霜
+    status: active
+    source: design/boss-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    boss_kind: large
+    health: 6500
+    move_speed_u_s: 1.8
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 400
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    revised: ""
+
+  - name: 风暴
+    status: active
+    source: design/boss-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    boss_kind: large
+    health: 5000
+    move_speed_u_s: 2.5
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 400
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    revised: ""
+
+  - name: 行军者
+    status: active
+    source: design/basic-enemy-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/enemy-water-pet-combat.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    health: 120
+    move_speed_u_s: 4
+    wall_hit_damage: 12
+    attack_interval_s: 2.25
+    attack_windup_s: 0.6
+    base_resistances: {wind: 0.1, thunder: 0.1, water: 0.1, fire: 0.1, ice: 0.1}
+    pet_attack_source: design/enemy-water-pet-combat.md
+    pet_attack_kind: melee
+    pet_hit_damage: 6
+    pet_chase_stop_distance_u: 1.5
+    pet_attack_range_u: 2
+    pet_shared_attack_cooldown: true
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 25
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    revised: ""
+
+  - name: 疾跑者
+    status: active
+    source: design/basic-enemy-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/enemy-water-pet-combat.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    health: 90
+    move_speed_u_s: 7
+    wall_hit_damage: 9
+    attack_interval_s: 1.8
+    attack_windup_s: 0.4
+    base_resistances: {wind: 0.1, thunder: 0.1, water: 0.1, fire: 0.1, ice: 0.1}
+    pet_attack_source: design/enemy-water-pet-combat.md
+    pet_attack_kind: melee
+    pet_hit_damage: 4
+    pet_chase_stop_distance_u: 1.5
+    pet_attack_range_u: 2
+    pet_shared_attack_cooldown: true
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 30
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    revised: ""
+
+  - name: 投掷者
+    status: active
+    source: design/basic-enemy-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/enemy-water-pet-combat.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    health: 160
+    move_speed_u_s: 3.2
+    wall_hit_damage: 18
+    attack_interval_s: 3.2
+    attack_windup_s: 1
+    base_resistances: {wind: 0.1, thunder: 0.1, water: 0.1, fire: 0.1, ice: 0.1}
+    wall_attack_range_u: 35
+    wall_projectile_speed_u_s: 80
+    pet_attack_source: design/enemy-water-pet-combat.md
+    pet_attack_kind: ranged
+    pet_hit_damage: 7
+    pet_chase_stop_distance_u: 6
+    pet_attack_range_u: 8
+    pet_projectile_speed_u_s: 80
+    pet_projectile_lifetime_s: 2
+    pet_shared_attack_cooldown: true
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 40
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    revised: ""
+
+  - name: 冲撞者
+    status: active
+    source: design/basic-enemy-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/enemy-water-pet-combat.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    health: 150
+    move_speed_u_s: 3.2
+    wall_hit_damage: 15
+    attack_interval_s: 3
+    attack_windup_s: 0.7
+    base_resistances: {wind: 0.1, thunder: 0.1, water: 0.1, fire: 0.1, ice: 0.1}
+    pet_attack_source: design/enemy-water-pet-combat.md
+    pet_attack_kind: melee
+    pet_hit_damage: 7
+    pet_chase_stop_distance_u: 1.5
+    pet_attack_range_u: 2
+    pet_shared_attack_cooldown: true
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 25
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    revised: ""
+
+  - name: 蓄击者
+    status: active
+    source: design/basic-enemy-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/enemy-water-pet-combat.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    health: 190
+    move_speed_u_s: 2.5
+    wall_hit_damage: 30
+    attack_interval_s: 6
+    attack_windup_s: 1.6
+    base_resistances: {wind: 0.1, thunder: 0.1, water: 0.1, fire: 0.1, ice: 0.1}
+    pet_attack_source: design/enemy-water-pet-combat.md
+    pet_attack_kind: melee
+    pet_hit_damage: 14
+    pet_chase_stop_distance_u: 1.5
+    pet_attack_range_u: 2
+    pet_shared_attack_cooldown: true
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 25
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    revised: ""
+
+  - name: 游移者
+    status: active
+    source: design/basic-enemy-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/enemy-water-pet-combat.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    health: 110
+    move_speed_u_s: 4.5
+    wall_hit_damage: 11
+    attack_interval_s: 2.2
+    attack_windup_s: 0.6
+    base_resistances: {wind: 0.1, thunder: 0.1, water: 0.1, fire: 0.1, ice: 0.1}
+    pet_attack_source: design/enemy-water-pet-combat.md
+    pet_attack_kind: melee
+    pet_hit_damage: 5
+    pet_chase_stop_distance_u: 1.5
+    pet_attack_range_u: 2
+    pet_shared_attack_cooldown: true
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 25
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    revised: ""
+
+  - name: 潮膜者
+    status: active
+    source: design/elemental-enemy-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/enemy-water-pet-combat.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    health: 160
+    move_speed_u_s: 3.2
+    wall_hit_damage: 14
+    attack_interval_s: 2.8
+    attack_windup_s: 0.7
+    base_resistances: {wind: 0.1, thunder: 0, water: 0.6, fire: 0.1, ice: 0.1}
+    pet_attack_source: design/enemy-water-pet-combat.md
+    pet_attack_kind: melee
+    pet_hit_damage: 6
+    pet_chase_stop_distance_u: 1.5
+    pet_attack_range_u: 2
+    pet_shared_attack_cooldown: true
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 25
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    # D288: corresponding elemental resistance 0.3 -> 0.6; other base fields unchanged.
+    revised: 2026-12-06
+  - name: 霜壳者
+    status: active
+    source: design/elemental-enemy-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/enemy-water-pet-combat.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    health: 180
+    move_speed_u_s: 2.6
+    wall_hit_damage: 22
+    attack_interval_s: 4.4
+    attack_windup_s: 1.1
+    base_resistances: {wind: 0.1, thunder: 0.1, water: 0.1, fire: 0, ice: 0.6}
+    pet_attack_source: design/enemy-water-pet-combat.md
+    pet_attack_kind: melee
+    pet_hit_damage: 10
+    pet_chase_stop_distance_u: 1.5
+    pet_attack_range_u: 2
+    pet_shared_attack_cooldown: true
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 25
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    # D288: corresponding elemental resistance 0.3 -> 0.6; other base fields unchanged.
+    revised: 2026-12-06
+  - name: 焰衣者
+    status: active
+    source: design/elemental-enemy-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/enemy-water-pet-combat.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    health: 100
+    move_speed_u_s: 5.2
+    wall_hit_damage: 9
+    attack_interval_s: 1.8
+    attack_windup_s: 0.4
+    base_resistances: {wind: 0.1, thunder: 0.1, water: 0, fire: 0.6, ice: 0.1}
+    pet_attack_source: design/enemy-water-pet-combat.md
+    pet_attack_kind: melee
+    pet_hit_damage: 4
+    pet_chase_stop_distance_u: 1.5
+    pet_attack_range_u: 2
+    pet_shared_attack_cooldown: true
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 25
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    # D288: corresponding elemental resistance 0.3 -> 0.6; other base fields unchanged.
+    revised: 2026-12-06
+  - name: 雷纹者
+    status: active
+    source: design/elemental-enemy-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/enemy-water-pet-combat.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    health: 125
+    move_speed_u_s: 3.8
+    wall_hit_damage: 7
+    attack_interval_s: 1.4
+    attack_windup_s: 0.35
+    base_resistances: {wind: 0.1, thunder: 0.6, water: 0.1, fire: 0.1, ice: 0}
+    pet_attack_source: design/enemy-water-pet-combat.md
+    pet_attack_kind: melee
+    pet_hit_damage: 3
+    pet_chase_stop_distance_u: 1.5
+    pet_attack_range_u: 2
+    pet_shared_attack_cooldown: true
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 25
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    # D288: corresponding elemental resistance 0.3 -> 0.6; other base fields unchanged.
+    revised: 2026-12-06
+  - name: 风帆者
+    status: active
+    source: design/elemental-enemy-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/enemy-water-pet-combat.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    health: 115
+    move_speed_u_s: 4.6
+    wall_hit_damage: 11
+    attack_interval_s: 2.2
+    attack_windup_s: 0.55
+    base_resistances: {wind: 0.6, thunder: 0.1, water: 0.1, fire: 0, ice: 0.1}
+    pet_attack_source: design/enemy-water-pet-combat.md
+    pet_attack_kind: melee
+    pet_hit_damage: 5
+    pet_chase_stop_distance_u: 1.5
+    pet_attack_range_u: 2
+    pet_shared_attack_cooldown: true
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 25
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    # D288: corresponding elemental resistance 0.3 -> 0.6; other base fields unchanged.
+    revised: 2026-12-06
+  - name: 变相者
+    status: active
+    source: design/elemental-enemy-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/enemy-water-pet-combat.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    health: 145
+    move_speed_u_s: 3.6
+    wall_hit_damage: 13
+    attack_interval_s: 2.6
+    attack_windup_s: 0.65
+    base_resistances: {wind: 0.1, thunder: 0, water: 0.6, fire: 0.1, ice: 0.1}
+    phase_warning_age_s: 5.5
+    phase_switch_age_s: 6
+    phase_switch_once: true
+    after_switch_resistances: {wind: 0.1, thunder: 0.1, water: 0, fire: 0.6, ice: 0.1}
+    pet_attack_source: design/enemy-water-pet-combat.md
+    pet_attack_kind: melee
+    pet_hit_damage: 6
+    pet_chase_stop_distance_u: 1.5
+    pet_attack_range_u: 2
+    pet_shared_attack_cooldown: true
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 25
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    # D288: corresponding elemental resistance 0.3 -> 0.6; other base fields unchanged.
+    revised: 2026-12-06
+
+  - name: 顽足
+    status: active
+    source: design/elite-enemy-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/skills-and-counters.md
+      - design/enemy-water-pet-combat.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    health: 320
+    move_speed_u_s: 3
+    wall_hit_damage: 18
+    attack_interval_s: 3
+    attack_windup_s: 0.8
+    base_resistances: {wind: 0.1, thunder: 0.1, water: 0.1, fire: 0.1, ice: 0.1}
+    freeze_multiplier: 0.5
+    pet_attack_source: design/enemy-water-pet-combat.md
+    pet_attack_kind: melee
+    pet_hit_damage: 10
+    pet_chase_stop_distance_u: 1.5
+    pet_attack_range_u: 2
+    pet_shared_attack_cooldown: true
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 80
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    revised: ""
+
+  - name: 稳足
+    status: active
+    source: design/elite-enemy-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/skills-and-counters.md
+      - design/enemy-water-pet-combat.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    health: 280
+    move_speed_u_s: 3
+    wall_hit_damage: 21
+    attack_interval_s: 3.5
+    attack_windup_s: 0.85
+    base_resistances: {wind: 0.1, thunder: 0.1, water: 0.1, fire: 0.1, ice: 0.1}
+    knockback_distance_multiplier: 0.5
+    pull_distance_multiplier: 1
+    pet_attack_source: design/enemy-water-pet-combat.md
+    pet_attack_kind: melee
+    pet_hit_damage: 12
+    pet_chase_stop_distance_u: 1.5
+    pet_attack_range_u: 2
+    pet_shared_attack_cooldown: true
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 80
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    revised: ""
+
+  - name: 护幕
+    status: active
+    source: design/elite-enemy-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/skills-and-counters.md
+      - design/enemy-water-pet-combat.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    health: 240
+    move_speed_u_s: 3
+    wall_hit_damage: 18
+    attack_interval_s: 3
+    attack_windup_s: 0.8
+    base_resistances: {wind: 0.1, thunder: 0.1, water: 0.1, fire: 0.1, ice: 0.1}
+    shroud_layers: 3
+    shroud_damage_multiplier: 0.5
+    shroud_accounting: unique_damage_event
+    shroud_regeneration: false
+    pet_attack_source: design/enemy-water-pet-combat.md
+    pet_attack_kind: melee
+    pet_hit_damage: 10
+    pet_chase_stop_distance_u: 1.5
+    pet_attack_range_u: 2
+    pet_shared_attack_cooldown: true
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 80
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    revised: ""
+
+  - name: 疗援
+    status: active
+    source: design/elite-enemy-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/skills-and-counters.md
+      - design/enemy-water-pet-combat.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    health: 260
+    move_speed_u_s: 2.8
+    wall_hit_damage: 12
+    attack_interval_s: 2.4
+    attack_windup_s: 0.6
+    base_resistances: {wind: 0.1, thunder: 0.1, water: 0.1, fire: 0.1, ice: 0.1}
+    heal_first_cooldown_s: 6
+    heal_cooldown_s: 8
+    heal_windup_s: 0.8
+    heal_max_attempts: 3
+    heal_target_limit: 2
+    heal_range_u: 10
+    heal_per_target_hp: 12
+    recipient_lifetime_heal_cap_hp: 24
+    pet_attack_source: design/enemy-water-pet-combat.md
+    pet_attack_kind: melee
+    pet_hit_damage: 5
+    pet_chase_stop_distance_u: 1.5
+    pet_attack_range_u: 2
+    pet_shared_attack_cooldown: true
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 80
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    revised: ""
+
+  - name: 反冲
+    status: active
+    source: design/elite-enemy-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/skills-and-counters.md
+      - design/enemy-water-pet-combat.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    health: 240
+    move_speed_u_s: 3.4
+    wall_hit_damage: 18
+    attack_interval_s: 3
+    attack_windup_s: 0.7
+    base_resistances: {wind: 0.1, thunder: 0.1, water: 0.1, fire: 0.1, ice: 0.1}
+    recoil_speed_multiplier: 1.25
+    recoil_duration_s: 1.2
+    recoil_retrigger_interval_s: 6
+    recoil_trigger: actual_nonzero_knockback
+    pet_attack_source: design/enemy-water-pet-combat.md
+    pet_attack_kind: melee
+    pet_hit_damage: 10
+    pet_chase_stop_distance_u: 1.5
+    pet_attack_range_u: 2
+    pet_shared_attack_cooldown: true
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 80
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    revised: ""
+
+  - name: 复起
+    status: active
+    source: design/elite-enemy-roster.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/first-release-content.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/skills-and-counters.md
+      - design/enemy-water-pet-combat.md
+      - design/stage-wave-composition.md
+    design_status: expert-baseline-not-playtested
+    health: 250
+    move_speed_u_s: 3
+    wall_hit_damage: 18
+    attack_interval_s: 3
+    attack_windup_s: 0.8
+    base_resistances: {wind: 0.1, thunder: 0.1, water: 0.1, fire: 0.1, ice: 0.1}
+    revive_count: 1
+    revive_delay_s: 1.5
+    revive_health_ratio: 0.35
+    revive_health: 87.5
+    keep_original_enemy_id: true
+    reward_on_final_death_only: true
+    recipient_lifetime_heal_cap_hp: 24
+    pet_attack_source: design/enemy-water-pet-combat.md
+    pet_attack_kind: melee
+    pet_hit_damage: 10
+    pet_chase_stop_distance_u: 1.5
+    pet_attack_range_u: 2
+    pet_shared_attack_cooldown: true
+    reward_source: design/stage-wave-composition.md
+    reward_gold: 80
+    reward_experience: 1
+    reward_event: original_id_final_death
+    added: 2026-12-06
+    revised: ""
+
+# ─── ITEMS ───────────────────────────────────────────────────────────────────
+# Named collectables, equipment, consumables, crafting materials, currency.
+# Register an item when its name or value appears in more than one GDD.
+#
+# Required fields: name, status, source, referenced_by, added
+# Attribute fields: value_gold, weight, stackable, category, and any stat
+#   modifiers that another system (e.g., economy, crafting) might reference.
+
+items:
+  - name: 升星灵符
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    buff_id: A01
+    category: daily_buff_active
+    cooldown_seconds: 120
+    effect: "指定角色本局升1阶，最高5阶"
+    notes: "D316 public upgrade contract remains: in-place tier 1..4, retain identity/preparation/layers and old instances; no summon/merge or extra pet. Existing registered effect values and limits remain. Remaining routine lifecycle and cross-day handling are resolved by the D319 delegated studio execution contract; this is a design decision, not runtime/balance verification."
+    added: 2026-12-07
+    revised: 2026-12-07
+
+  - name: 神威爆发
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    buff_id: A02
+    category: daily_buff_active
+    cooldown_seconds: 60
+    damage_bonus_percent: 30
+    duration_seconds: 8
+    effect: "全队伤害提高30%，持续8秒"
+    notes: "D319 uses per-new-attack 1.30 during the 8 battle second window, including existing pets next attacks; no whole-pet-lifetime burst snapshot. Old flights/areas retain original flags. Existing registered effect values and limits remain. Remaining routine lifecycle and cross-day handling are resolved by the D319 delegated studio execution contract; this is a design decision, not runtime/balance verification."
+    added: 2026-12-07
+    revised: 2026-12-07
+
+  - name: 集火令
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    buff_id: A03
+    category: daily_buff_active
+    cooldown_seconds: 55
+    duration_seconds: 8
+    effect: "指定一名怪物，期间角色优先攻击它"
+    notes: "D317 public focus contract remains, with distinct dual-thunder first targets, original second nearest-wall target and independent frost ring/water pets; target loss ends without refund. Existing registered effect values and limits remain. Remaining routine lifecycle and cross-day handling are resolved by the D319 delegated studio execution contract; this is a design decision, not runtime/balance verification."
+    added: 2026-12-07
+    revised: 2026-12-07
+
+  - name: 战神祝福
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    buff_id: A04
+    category: daily_buff_active
+    cooldown_seconds: 60
+    attack_gain_percent_per_use: 10
+    blessing_stacking_mode: additive
+    merge_blessing_layers: sum_inputs
+    effect_stackable: true
+    effect: "指定角色本局永久增攻，同角色可重复叠加，下局重建"
+    notes: "D306 additive blessing layers and sum-of-input merge remain. D319 defines distinct attack sources multiplicatively once, old instances/pets not rewritten. Existing registered effect values and limits remain. Remaining routine lifecycle and cross-day handling are resolved by the D319 delegated studio execution contract; this is a design decision, not runtime/balance verification."
+    added: 2026-12-07
+    revised: 2026-12-07
+
+  - name: 时流沙漏
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    buff_id: A05
+    category: daily_buff_active
+    cooldown_seconds: 65
+    remaining_skill_cooldown_reduction_percent: 50
+    affects_daily_active_cooldowns: false
+    effect: "指定角色技能当前剩余冷却减少50%，不减少每日主动冷却"
+    notes: "D318 accepts innate and learned active core current remaining cooldown x0.5 including water utility and pet summon, positive remaining target including first preparation, empty battlefield allowed, all-ready/cancel invalid. Preserve pet slot and phoenix rules. Existing registered effect values and limits remain. Remaining routine lifecycle and cross-day handling are resolved by the D319 delegated studio execution contract; this is a design decision, not runtime/balance verification."
+    added: 2026-12-07
+    revised: 2026-12-07
+
+  - name: 缓行法令
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    buff_id: A06
+    category: daily_buff_active
+    cooldown_seconds: 40
+    non_boss_move_slow_percent: 50
+    boss_move_slow_percent: 25
+    duration_seconds: 8
+    slow_combination: strongest
+    effect: "场上非Boss移速降低50%、Boss25%，持续8秒，与其他减速取强"
+    notes: "D319 current enemy set only; original discrete strong/weak rules remain. P10 is separately maintained current ground coverage; max only, no stored rejected weak debuff. Existing registered effect values and limits remain. Remaining routine lifecycle and cross-day handling are resolved by the D319 delegated studio execution contract; this is a design decision, not runtime/balance verification."
+    added: 2026-12-07
+    revised: 2026-12-07
+
+  - name: 虚弱咒印
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    buff_id: A07
+    category: daily_buff_active
+    cooldown_seconds: 45
+    attack_damage_reduction_percent: 30
+    duration_seconds: 8
+    applies_to_boss: true
+    effect: "场上怪物攻击伤害降低30%，包含Boss，持续8秒"
+    notes: "D319 snapshots 0.70 enemy attack damage at actual release, after original growth and hit cap; old missiles unchanged, no reduction to healing or revival. Existing registered effect values and limits remain. Remaining routine lifecycle and cross-day handling are resolved by the D319 delegated studio execution contract; this is a design decision, not runtime/balance verification."
+    added: 2026-12-07
+    revised: 2026-12-07
+
+  - name: 神罚卷轴
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    buff_id: A08
+    category: daily_buff_active
+    cooldown_seconds: 75
+    source_attack_multiplier: 6
+    source_selection: highest_current_attack_god
+    element_source: selected_god
+    applies_element: false
+    triggers_element_reactions: false
+    uses_normal_resistance_and_shroud: true
+    effect: "最高当前攻击角色的攻击力乘6，对全屏敌人各一次来源元素伤害，正常抗性护幕、不附着不反应"
+    notes: "D319 snapshots highest on-field god-body attack and element once, earliest generation wins ties. P03 excluded, A02 once, defenses normal, no attachment/reaction; requires source and eligible enemy. Existing registered effect values and limits remain. Remaining routine lifecycle and cross-day handling are resolved by the D319 delegated studio execution contract; this is a design decision, not runtime/balance verification."
+    added: 2026-12-07
+    revised: 2026-12-07
+
+  - name: 攻击石
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    buff_id: P01
+    category: daily_buff_passive
+    attack_bonus_percent: 10
+    effect: "角色攻击力提高10%"
+    notes: "D319 multiplies current god attack by 1.10 once; covers later summons/merges, pet birth reads modified attack; old instances unchanged. Existing registered effect values and limits remain. Remaining routine lifecycle and cross-day handling are resolved by the D319 delegated studio execution contract; this is a design decision, not runtime/balance verification."
+    added: 2026-12-07
+    revised: 2026-12-07
+
+  - name: 迅捷羽
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    buff_id: P02
+    category: daily_buff_passive
+    basic_attack_frequency_bonus_percent: 10
+    effect: "本体普攻频率提高10%，不改变弹速"
+    notes: "D319 multiplies body basic attack frequency by 1.10 with applicable fire and water frequency sources, preserving preparation ratio; not projectile speed, skill cooldown or pet attack interval. Existing registered effect values and limits remain. Remaining routine lifecycle and cross-day handling are resolved by the D319 delegated studio execution contract; this is a design decision, not runtime/balance verification."
+    added: 2026-12-07
+    revised: 2026-12-07
+
+  - name: 灵能晶
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    buff_id: P03
+    category: daily_buff_passive
+    skill_damage_bonus_percent: 20
+    includes_water_pet_damage: true
+    affects_basic_attack_damage: false
+    affects_daily_active_damage: false
+    effect: "伤害技能伤害提高20%，含水宠，不加本体普攻或每日神罚"
+    notes: "D319 skill damage 1.20 once including pet attacks, excludes body basics/basic-derived spread and daily punishment; fusion retains carrier modifiers once. Existing registered effect values and limits remain. Remaining routine lifecycle and cross-day handling are resolved by the D319 delegated studio execution contract; this is a design decision, not runtime/balance verification."
+    added: 2026-12-07
+    revised: 2026-12-07
+
+  - name: 流时砂
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    buff_id: P04
+    category: daily_buff_passive
+    damaging_skill_cooldown_reduction_percent: 8
+    includes_water_pet_summon: true
+    affects_water_function_skill: false
+    affects_daily_active_cooldowns: false
+    effect: "伤害技能完整CD缩短8%，含水宠召唤，排除水功能小技和每日主动"
+    notes: "D319 complete damage-skill cooldown x0.92 including first preparation and pet summon; excludes water utility/daily actives, preserves original preparation ratio and pet debut exception. Existing registered effect values and limits remain. Remaining routine lifecycle and cross-day handling are resolved by the D319 delegated studio execution contract; this is a design decision, not runtime/balance verification."
+    added: 2026-12-07
+    revised: 2026-12-07
+
+  # 2026-12-14 design/gdd/five-gods-v2.md D339 trial. P05 interval 6 -> 7.2 battle seconds
+  - name: 聚宝囊
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/quick-specs/slower-battle-more-enemies-2026-12-14.md
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    buff_id: P05
+    category: daily_buff_passive
+    payout_interval_seconds: 7.2
+    payout_growth_mode: increment_until_fixed
+    initial_payout_gold: 2
+    payout_increment_gold: 1
+    fixed_payout_gold: 10
+    total_income_capped: false
+    effect: "每7.2秒依次给2至10局内金币，之后每次固定10，累计不封顶"
+    notes: "D339 trial replaces the D308/D319 six-second interval. First tick 7.2 battle seconds, per-tick min(10,n+1), preserve tick index and remaining time on same-battle restore, no real offline credit or grants after result lock. Existing registered effect values and limits remain. Remaining routine lifecycle and cross-day handling are resolved by the D319 delegated studio execution contract; this is a design decision, not runtime/balance verification."
+    added: 2026-12-07
+    revised: 2026-12-14
+
+  - name: 拓阵卷
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    buff_id: P06
+    category: daily_buff_passive
+    interval_seconds: 35
+    effect: "每35秒增加1个位置，共用原14总容量，不送角色"
+    notes: "D319 first interval 35 battle seconds, serial shared capacity cap 14; no role/gold/fee change and no carry-over missed interval at full capacity. Existing registered effect values and limits remain. Remaining routine lifecycle and cross-day handling are resolved by the D319 delegated studio execution contract; this is a design decision, not runtime/balance verification."
+    added: 2026-12-07
+    revised: 2026-12-07
+
+  - name: 赏金徽
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    buff_id: P07
+    category: daily_buff_passive
+    elite_bonus_gold: 5
+    minor_boss_bonus_gold: 20
+    major_boss_bonus_gold: 40
+    revival_reward_requires_final_death: true
+    effect: "击杀精英额外5、小Boss20、大Boss40局内金币，复起怪最终死亡才发"
+    notes: "D319 unique original-enemy final death awards with normal loot atomically before result lock; first downing/revival/duplicate feedback gives no extra reward or XP. Existing registered effect values and limits remain. Remaining routine lifecycle and cross-day handling are resolved by the D319 delegated studio execution contract; this is a design decision, not runtime/balance verification."
+    added: 2026-12-07
+    revised: 2026-12-07
+
+  - name: 余韵石
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    buff_id: P08
+    category: daily_buff_passive
+    element_attachment_seconds: 3.5
+    effect: "普通元素附着3秒延至3.5秒，不延长冻结等控制"
+    notes: "D319 only new/refreshed/legal residual ordinary attachments 3.5 seconds, no wind-main refresh or extension to control/protection/areas. Existing registered effect values and limits remain. Remaining routine lifecycle and cross-day handling are resolved by the D319 delegated studio execution contract; this is a design decision, not runtime/balance verification."
+    added: 2026-12-07
+    revised: 2026-12-07
+
+  - name: 开阵护符
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    buff_id: P09
+    category: daily_buff_passive
+    wall_shield_fraction: 0.3
+    effect: "原回护铃，每局开场一次给城墙最大HP30%的护盾，耗尽不补"
+    notes: "D319 one shield at real new-battle start, absorbs already-modified wall damage first; no healing, regeneration or regrant on restore/wave/day boundary. Existing registered effect values and limits remain. Remaining routine lifecycle and cross-day handling are resolved by the D319 delegated studio execution contract; this is a design decision, not runtime/balance verification."
+    added: 2026-12-07
+    revised: 2026-12-07
+
+  - name: 泥沼幡
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    buff_id: P10
+    category: daily_buff_passive
+    interval_seconds: 20
+    duration_seconds: 6
+    radius_units: 8
+    move_slow_percent: 20
+    effect: "随机一名场内怪物脚下生成固定小减速区"
+    notes: "D319 current fixed ground circle at one uniform living enemy position, first 20 battle seconds, wait one ready if empty, repeat from actual creation. Live 20% coverage vanishes on exit and maxes with the legal discrete slow. Existing registered effect values and limits remain. Remaining routine lifecycle and cross-day handling are resolved by the D319 delegated studio execution contract; this is a design decision, not runtime/balance verification."
+    added: 2026-12-07
+    revised: 2026-12-07
+
+  - name: 破幕针
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    buff_id: P11
+    category: daily_buff_passive
+    extra_barrier_layers_removed: 1
+    effect: "每名护幕怪首次有效受伤后额外移除1层护幕"
+    notes: "D319 first unique positive health-damage event per original enemy: normal shield hit/layer loss first then one extra layer, never below zero. No extra damage event, no boss protection/HP-shield/revival removal. Existing registered effect values and limits remain. Remaining routine lifecycle and cross-day handling are resolved by the D319 delegated studio execution contract; this is a design decision, not runtime/balance verification."
+    added: 2026-12-07
+    revised: 2026-12-07
+
+  - name: 抑疗符
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    buff_id: P12
+    category: daily_buff_passive
+    healing_received_reduction_percent: 30
+    affects_revive_health: false
+    healing_reduction_combination: strongest
+    effect: "全场怪物接受治疗量降低30%，不减复起HP，与其他减疗取强"
+    notes: "D319 permanent battle environment healing suppression; legal original min amount first then strongest suppression, actual healed amount only added to original-enemy lifetime ledger. Revival unaffected. Existing registered effect values and limits remain. Remaining routine lifecycle and cross-day handling are resolved by the D319 delegated studio execution contract; this is a design decision, not runtime/balance verification."
+    added: 2026-12-07
+    revised: 2026-12-07
+
+  - name: overload_explosion_radius_u
+    status: active
+    source: design/quick-specs/v2-feedback-round1-2026-12-07.md
+    referenced_by:
+      - design/requirements.md
+      - design/gdd/five-gods-v2.md
+      - design/five-gods-combat-summary.md
+      - design/combat-parameters.md
+    value: 2
+    unit: u
+    notes: "D323 studio starting radius for extremely small overload explosion; user specified 75 percent damage, not this exact radius. Closed circular boundary. Replaces overload knockback only."
+    added: 2026-12-07
+    revised: ""
+
+  - name: overload_explosion_attack_coefficient
+    status: active
+    source: design/quick-specs/v2-feedback-round1-2026-12-07.md
+    referenced_by:
+      - design/requirements.md
+      - design/gdd/five-gods-v2.md
+      - design/five-gods-combat-summary.md
+      - design/combat-parameters.md
+    value: 0.75
+    unit: multiplier
+    notes: "D323 user temporary rule: raw damage is 0.75 times max of the two contributing characters cast-time attack snapshots; not skill-scaled hit damage, not the strongest character on the field. Explosion adds no attachment and cannot recursively react."
+    added: 2026-12-07
+    revised: ""
+
+  - name: post_expansion_merge_weight_multiplier
+    status: active
+    source: design/quick-specs/v2-expansion-merge-2026-12-08.md
+    referenced_by:
+      - design/requirements.md
+      - design/gdd/five-gods-v2.md
+      - production/design/five-gods-v2/expansion-merge-economy-review.md
+      - prototypes/five-gods-v2/data/run_config.json
+    value: 3
+    unit: relative_weight_multiplier
+    notes: "D332 studio starting value, not a user-specified number. Enabled only after a successful shared ad/share expansion receipt, for the rest of that run; missing or 1 disables all new branches. Multiplies each existing tier-one god's weight once in the general branch; near-full matching and low-tier bridge pools use base relative weights, with original pity first. Ordinary summon cost, tier-one output and independent natural capacity growth remain. Reduces blocking risk without guaranteeing permanent mergeability; controlled checks do not establish natural balance or win rate."
+    added: 2026-12-08
+    revised: ""
+
+# Example:
+#
+# items:
+#   - name: goblin_arm
+#     status: active
+#     source: design/gdd/combat.md   # drop defined in combat GDD
+#     referenced_by:
+#       - design/gdd/combat.md
+#       - design/gdd/inventory.md    # inventory GDD lists its weight/stack rules
+#       - design/gdd/economy.md      # economy GDD references its sell price
+#     value_gold: 5
+#     weight: 1
+#     stackable: true
+#     category: crafting_material
+#     added: 2026-03-26
+#     revised: ""
+
+
+# ─── FORMULAS ────────────────────────────────────────────────────────────────
+# Named calculations with defined variables and output ranges.
+# Register a formula when its output feeds into another system's input,
+# or when another GDD references it by name.
+#
+# Required fields: name, status, source, referenced_by, variables[],
+#   output_range[min, max], added
+# Optional: expression (the actual formula), notes
+
+formulas:
+  - name: daily_blessing_attack
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    variables:
+      - base_attack
+      - blessing_layers
+    output_range: [0, .inf]
+    expression: "base_attack * (1 + 0.10 * blessing_layers)"
+    notes: "D306 accepts additive 10 percentage points per layer; base_attack excludes this blessing and is >=0, blessing_layers is a nonnegative integer. No extra hard cap or per-battle one-use limit. D319 defines full bonus ordering, old-instance and pet rules in design/daily-buff-execution-rules.md; use god_attack_with_daily_buffs for the combined attack and do not multiply this intermediate formula twice. No playtest claim."
+    added: 2026-12-07
+    revised: "2026-12-07"
+
+  - name: daily_blessing_merge_layers
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    variables:
+      - source_layers
+      - target_layers
+    output_range: [0, .inf]
+    expression: "source_layers + target_layers"
+    notes: "D306 accepts summing both nonnegative integer layer counts into the merge result once. Two input units disappear; no layer copy to other gods, pets or separate actors. Apply layers to the result's own blessing-free base, not the sum of two already-buffed attacks."
+    added: 2026-12-07
+    revised: ""
+
+  - name: wall_max_health
+    status: active
+    source: design/stage-growth-and-wall-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/combat-validation-plan.md
+    variables:
+      - g
+    output_range: [3000, 5000]
+    expression: "g <= 50 ? 3000 + 500 * (g - 1) / 49 : min(5000, 3500 + 10 * (g - 50))"
+    notes: "D286 user-accepted nodes: g1=3000, g50=3500, g100=4000, g150=4500, g200+=5000. Linear interpolation between nodes is studio clarification; g is integer >=1, display rounding must not change simulation HP. Not playtested. D289 now accepts the public enemy growth group; D290 selects no in-battle passive regeneration and no automatic wave-end repairs. Full HP on a genuine new run and retaining state on a same-run resume follow D05/D49/D54."
+    added: 2026-12-06
+    revised: 2026-12-06
+
+  - name: enemy_health_multiplier
+    status: active
+    source: design/stage-growth-and-wall-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/combat-validation-plan.md
+    variables:
+      - g
+    output_range: [1, .inf]
+    expression: "1 + 0.06 * max(0, g - 10)"
+    notes: "D289 accepted public group. m_H; health = immutable H_base * m_H once. g is a finite exactly represented integer >=1. No global gameplay HP cap; .inf marks an unbounded mathematical maximum, never an admissible runtime infinity. Reject overflow or loss of precision. Not implemented or playtested."
+    added: 2026-12-06
+    revised: ""
+
+  - name: enemy_wall_damage_multiplier
+    status: active
+    source: design/stage-growth-and-wall-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/combat-validation-plan.md
+    variables:
+      - g
+    output_range: [1, 1.3]
+    expression: "min(1.3, 1 + 0.002 * max(0, g - 10))"
+    notes: "D289 accepted public group. m_W; each original wall action uses its own immutable D_base once. First cap at g160. Move speed and attack intervals do not scale. Not implemented or playtested."
+    added: 2026-12-06
+    revised: ""
+
+  # 2026-12-14 design/gdd/five-gods-v2.md D339 trial. Pet lifetime note 17 -> 20.4 seconds. Damage formula unchanged
+  - name: enemy_pet_hit_damage
+    status: active
+    source: design/stage-growth-and-wall-proposal.md
+    referenced_by:
+      - design/quick-specs/slower-battle-more-enemies-2026-12-14.md
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/combat-validation-plan.md
+      - design/enemy-water-pet-combat.md
+    variables:
+      - g
+      - d_base
+    output_range: [0, 14.5]
+    expression: "min(14.5, d_base * min(1.5, 1 + 0.005 * max(0, g - 10)))"
+    notes: "D289 accepted public group. D_pet; 18 non-Boss independent pet base hits are 3..14 HP. Zero is a mathematical boundary only; no new Boss pet attack. Never multiply wall damage or enemy self resistance. Existing 60/75 HP, 20.4s trial lifetime (D339) and one level-2 tail remain. Not implemented or playtested."
+    added: 2026-12-06
+    revised: 2026-12-14
+
+  - name: enemy_stage_resistance
+    status: active
+    source: design/stage-growth-and-wall-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/combat-validation-plan.md
+      - design/elemental-enemy-roster.md
+    variables:
+      - g
+      - r_pose
+      - weak_item
+    output_range: [0, 0.7]
+    expression: "weak_item ? r_pose : min(0.7, r_pose + min(0.10, 0.001 * max(0, g - 10)))"
+    notes: "D289 accepted public resistance growth and retaining weakness. r_stage uses the immutable current-pose resistance; current six elemental weak item stays 0 and molten-frost weak armor stays 0.05. Stage bonus reaches 0.10 at g110. Apply strongest pre-hit reduction after this result, floor 0; do not stack growth on an already scaled pose. Not implemented or playtested."
+    added: 2026-12-06
+    revised: ""
+
+  - name: god_attack_before_other_bonuses
+    status: active
+    source: design/god-training-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/second-playtest-scope.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/daily-buff-execution-rules.md
+    variables:
+      - B
+      - C_s
+      - M_l
+    output_range: [10, .inf]
+    expression: "(B + C_s) * M_l"
+    notes: "D294 accepted training attack before the existing merge multiplier. B is D293 constant 10; C_s is finite nonnegative cumulative training attack; D295 selects +1 per successful training, and D298 adopts no fixed total gameplay training cap. M_l is exactly one existing D45 multiplier for merge tier 1..5. This output excludes cards/daily buffs/temporary bonuses. Reject invalid or non-finite inputs and output; .inf records an unbounded mathematical maximum under D298, never an admissible runtime infinity. D296 selects out-of-battle cultivation and match-start cultivation snapshots, retained for same-match resume and old-season tail. D319 defines the combined attack in god_attack_with_daily_buffs and design/daily-buff-execution-rules.md; this remains the training-and-merge intermediate value, never an extra multiplier. Not implemented or playtested."
+    added: 2026-12-06
+    revised: "2026-12-07"
+
+  - name: god_training_attack_gain
+    status: active
+    source: design/god-training-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/god-training-proposal.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/season-inheritance-proposal.md
+    variables:
+      - n_s
+    output_range: [0, .inf]
+    expression: "n_s"
+    notes: "D295 accepted +1 per corresponding god. C_s=n_s; n_s is finite exact nonnegative successful training count, not UI level or merge tier. Linear. D298 adopts no fixed total gameplay training cap; keep the existing 4/3 gap and seasonal reset. D296 locks cultivation at successful match start, reuses it through valid same-match resume and old-season tail, while only out-of-battle cultivation is allowed. Reject unsafe/non-finite inputs or outputs. Not implemented or playtested. .inf is a mathematical upper-bound marker, not admissible runtime infinity."
+    added: 2026-12-06
+    revised: ""
+
+  - name: god_training_cumulative_cost
+    status: active
+    source: design/god-training-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/god-training-proposal.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/season-inheritance-proposal.md
+    variables:
+      - n_s
+    output_range: [0, .inf]
+    expression: "100 * n_s"
+    notes: "D295 public cost 100 per successful legal training. P(n_s) is cumulative cost, not extra fee. No batch/refund/new sink adopted. D298 adopts no fixed total gameplay training cap; finite exact integer inputs and outputs only. Not implemented or playtested. .inf is a mathematical upper-bound marker, not admissible runtime infinity."
+    added: 2026-12-06
+    revised: ""
+
+  - name: training_first_clear_reward
+    status: active
+    source: design/god-training-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/god-training-proposal.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/season-inheritance-proposal.md
+    variables:
+      - g
+    output_range: [50, 340]
+    expression: "g <= 10 ? 50 : 340"
+    notes: "D295 standard current-season first-clear cultivation reward F(g), only after valid victory and once per current-season first-clear state. Requires finite exact integer g>=1. No prepayment or initial grant; in-battle gold/XP unchanged. Not implemented or playtested. .inf is a mathematical upper-bound marker, not admissible runtime infinity."
+    added: 2026-12-06
+    revised: ""
+
+  - name: training_repeat_clear_reward
+    status: active
+    source: design/god-training-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/god-training-proposal.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+    variables:
+      - g
+      - H
+    output_range: [5, 34]
+    expression: "H - g <= 9 ? (g <= 10 ? 5 : 34) : 5"
+    notes: "D295 old-stage victory reward. Requires finite exact integer 1<=g<=H. Closest ten include H, truncated at stage1. Inherited cleared state follows D34. Repeat entry costs original 5 stamina; in-battle gold unchanged. Reject invalid inputs before expression. Not implemented or playtested. .inf is a mathematical upper-bound marker, not admissible runtime infinity."
+    added: 2026-12-06
+    revised: ""
+
+  - name: training_standard_rebuild_budget
+    status: active
+    source: design/god-training-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/god-training-proposal.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/season-inheritance-proposal.md
+    variables:
+      - h
+    output_range: [0, .inf]
+    expression: "h <= 10 ? 50 * h : 500 + 340 * (h - 10)"
+    notes: "D30/D37 cumulative standard first-clear budget using D295 50/340 table. Given inherited cleared stage h; D300 separately selects h=f(H), and D301 selects automatic once-only activation after maintenance and account rebuilding are ready. D302 applies normal seasonal transitions to absent accounts; intermediate-season budgets do not accumulate into a return grant, and current-season real spending is never refilled. No old balances/repeats/failed runs/ad extras. B(0)=0. D298 has no fixed total cultivation cap; runtime overflow and future reward-table version-change scheduling remain unresolved. Finite exact integer inputs/outputs only. Not implemented or playtested. .inf is a mathematical upper-bound marker, not admissible runtime infinity."
+    added: 2026-12-06
+    revised: ""
+
+  - name: god_training_gap_legal
+    status: active
+    source: design/god-training-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/god-training-proposal.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/season-inheritance-proposal.md
+    variables:
+      - T_s
+    output_range: [0, 1]
+    expression: "3 * max(T_s) <= 4 * min(T_s)"
+    notes: "D295 highest cultivation-adjusted base at most 4/3 of lowest, matching public 30->40 example. T_s contains exactly five finite integers>=10, each B10+C_s, excluding merge/cards/buffs. Boolean output represented by0..1. Post-upgrade check; illegal upgrades do not spend. Not a total cap. Not implemented or playtested. .inf is a mathematical upper-bound marker, not admissible runtime infinity."
+    added: 2026-12-06
+    revised: ""
+
+  # 2026-12-14 design/gdd/five-gods-v2.md D339 trial. 202 -> 252 originals, denominator 808 -> 1008
+  - name: training_natural_defeat_reward
+    status: active
+    source: design/god-training-proposal.md
+    referenced_by:
+      - design/quick-specs/slower-battle-more-enemies-2026-12-14.md
+      - design/requirements.md
+      - design/god-training-proposal.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+    variables:
+      - b
+      - K
+      - Q
+      - is_valid_natural_defeat
+    output_range: [0, 85]
+    expression: "is_valid_natural_defeat && Q ? max(1, floor(b * K / 1008)) : 0"
+    notes: "D339 trial, D299 eligibility preserved. Progress fraction K/252 times the corresponding victory base b times 25%, rounded down, minimum 1 only after eligibility. Q means every original enemy of waves 1 and 2 is finally removed, with no pending revival. K is the finite exact integer count of unique finally killed original IDs at result lock, 0..252; no derived spawns or first revival downs. b is 5/34/50/340 from the corresponding valid first-clear or repeat victory base, excluding extras; reject invalid inputs and contradictory records before this expression. No independent K>=43 gate. Invalid runs and confirmed abandonment add zero; natural-defeat daily buff eligibility stays independent. Existing D291 outcome order and once-only settlement, and old-season tail ownership, remain. All eligible b5 runs yield 1. Not implemented or playtested."
+    added: 2026-12-06
+    revised: 2026-12-14
+
+  - name: season_inherited_cleared_stage
+    status: active
+    source: design/season-inheritance-proposal.md
+    referenced_by:
+      - design/requirements.md
+      - design/season-inheritance-proposal.md
+      - design/god-training-proposal.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/second-playtest-scope.md
+    variables:
+      - H
+    output_range: [0, .inf]
+    expression: "floor((4 * min(H, 100) + 3 * min(max(H - 100, 0), 100) + 2 * max(H - 200, 0)) / 5)"
+    notes: "D300 selected A. Each segment contributes separately: first 100 stages at 80%, stages 101..200 at 60%, excess over 200 at 40%; sum then floor once. H is a finite exactly represented nonnegative integer highest cleared stage effective at the existing season cut. Output h means inherited already-cleared stage; next challenge h+1. Deterministic, nondecreasing, 0<=h<=H, f(0)=0; H1 also gives h0, and adjacent H may share h. Full rebuild budget B(h) uses the existing standard table, not a retained fraction of old cultivation. Normal next season uses then-effective current-season highest stage, not the original H forever; D302 now applies every actual Beijing month-start cut to absent accounts as well, using inherited h as the next season's highest when there is no new clear. Only the current season's due budget and real ledger remain; no accumulated intermediate budgets or same-season reapplication/refill. Cross-version history and persistence implementation remain unresolved. No extra old balance, daily buffs, or runtime infinity. Reject loss of precision, overflow, non-finite/invalid input and output. Budget activation flow is separately adopted by D301, with cultivation initialization, full budget and inherited first-clear state becoming usable together; no manual claim or repeat refill. Not implemented or playtested. .inf is an unbounded mathematical maximum marker."
+    added: 2026-12-06
+    revised: ""
+
+# Example:
+#
+# formulas:
+#   - name: damage_formula
+#     status: active
+#     source: design/gdd/combat.md
+#     referenced_by:
+#       - design/gdd/combat.md
+#       - design/gdd/progression.md   # progression GDD scales attack variable
+#     variables:
+#       - attack
+#       - defense
+#       - crit_chance
+#       - crit_multiplier
+#     output_range: [0, 999]
+#     expression: "max(0, attack - defense) * (1 + crit_chance * crit_multiplier)"
+#     notes: "Output feeds into health-system damage intake. Min is 0 (armour
+#       can absorb all damage). Max is uncapped in formula but tuning knob
+#       damage_cap in combat.md clamps at 999."
+#     added: 2026-03-26
+#     revised: ""
+
+
+# ─── CONSTANTS ───────────────────────────────────────────────────────────────
+# Named numerical values referenced across multiple systems.
+# Register a constant when it is defined in one GDD but another GDD must
+# agree with it (e.g., gold carry limit defined in economy but checked in
+# inventory, or base inventory slots defined in inventory but displayed in HUD).
+#
+# Required fields: name, status, source, referenced_by, value, unit, added
+
+  # D342 was: 1/(20-a-p) per spin before 2026-12-14. Now probability of being on the counter.
+  - name: daily_buff_item_draw_probability
+    status: active
+    source: design/gdd/critical-cards-and-daily-shop.md
+    referenced_by:
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    variables:
+      - a
+      - b
+    output_range: [0.15, 0.21428571428571427]
+    expression: "3 / (20 - a - b)"
+    notes: "D342. Inclusion probability for one unheld item among three distinct counter offers. a=active held 0..2, b=passive held 0..4. Held items cannot be taken again. The full shelf is visible, ad selection is deterministic."
+    added: 2026-12-07
+    revised: "2026-12-14"
+
+  - name: god_attack_with_daily_buffs
+    status: active
+    source: design/daily-buff-execution-rules.md
+    referenced_by:
+      - design/requirements.md
+      - design/daily-statue-buff-proposal.md
+      - design/daily-statue-buff-tuning-proposal.md
+    variables:
+      - B
+      - C_s
+      - M_l
+      - K_card
+      - attack_stone_equipped
+      - blessing_layers
+      - water_attack_multiplier
+    output_range: [0, .inf]
+    expression: "(B + C_s) * M_l * K_card * (1 + 0.10 * attack_stone_equipped) * (1 + 0.10 * blessing_layers) * water_attack_multiplier"
+    notes: "D319 delegated studio modifier order: B=10 currently, training additive before existing merge multiplier; applicable attack card, attack stone, additive blessing-layer factor and water attack factor each occur once. Damage multipliers from burst/skill crystal remain outside A. No new gameplay cap; actual combat balance unverified."
+    added: 2026-12-07
+    revised: ""
+
+  - name: god_critical_probability
+    status: active
+    source: design/gdd/critical-cards-and-daily-shop.md
+    referenced_by:
+      - design/requirements.md
+      - design/gdd/five-gods-v2.md
+      - design/god-training-proposal.md
+      - design/combat-execution-rules.md
+    variables:
+      - n
+      - c
+    output_range: [0.03, 0.15]
+    expression: "min(1500, 300 + 5 * min(n, 100) + 700 * c) / 10000"
+    notes: "D340/D343 starting values. n = successful training count for this god at run start, c = shared card flag 0 or 1. No cap on attack growth."
+    added: "2026-12-14"
+    revised: ""
+
+
+constants:
+  # 2026-12-14 design/gdd/five-gods-v2.md D339 trial. XP multiplier 1.15 -> 1.44
+  - name: xp_threshold_multiplier
+    status: active
+    source: design/quick-specs/slower-battle-more-enemies-2026-12-14.md
+    referenced_by:
+      - design/requirements.md
+      - design/gdd/five-gods-v2.md
+      - design/combat-validation-plan.md
+      - design/stage-wave-composition.md
+      - design/second-playtest-handoff.md
+      - design/combat-parameters.md
+    value: 1.44
+    unit: cumulative_xp_threshold_multiplier
+    notes: "D339 trial preserves ten choices with 252 enemies. E(k)=ceil(1.44*k*(k+5)), one XP per original final death. First threshold 9, eleventh 254. Positive multiplier with at most two decimal places. Prototype D326 still uses 1.15 for 202 enemies."
+    added: 2026-12-08
+    revised: 2026-12-14
+
+  - name: rewarded_expansion_success_limit_per_run
+    status: active
+    source: design/quick-specs/v2-feedback-round2-2026-12-08.md
+    referenced_by:
+      - design/requirements.md
+      - design/gdd/five-gods-v2.md
+      - design/second-playtest-handoff.md
+      - design/ux/h3-battle.md
+    value: 1
+    unit: successful_ad_or_share_expansions_per_run
+    notes: "D327 explicitly corrects earlier repeat-expansion wording: ad and share are alternative channels sharing one successful expansion per run. Actual success adds min(2,14-capacity) and consumes it; fresh flows or receipts cannot grant a second success. Cancellation/explicit failure consumes none; unknown remains pending without a concurrent new flow. Same-run recovery preserves use; new run resets; natural 20 percent summon growth is independent. Real SDK verification and retry intervals remain outside this prototype."
+    added: 2026-12-08
+    revised: ""
+
+  - name: god_untrained_base_attack
+    status: active
+    source: design/second-playtest-scope.md
+    referenced_by:
+      - design/requirements.md
+      - design/combat-parameters.md
+      - design/gdd/five-gods-v2.md
+      - design/five-gods-combat-summary.md
+      - design/game-brief.md
+      - design/god-training-proposal.md
+      - design/daily-buff-execution-rules.md
+    value: 10
+    unit: attack
+    notes: "D293 accepted second-playtest starting baseline for all five gods at merge tier 1, without training/cards/temporary buffs. Existing intervals, hit coefficients and merge multipliers remain. D294 separately accepts training attack before the existing merge multiplier; training step is D295 +1 with public cost/reward/gap rules; D296 selects out-of-battle cultivation and match-start cultivation snapshots; D319 defines other bonus ordering and instance boundaries in design/daily-buff-execution-rules.md. This does not assert each hit deals 10 or authorize implementation."
+    added: 2026-12-06
+    revised: "2026-12-07"
+
+  - name: daily_buff_active_limit
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/gdd/critical-cards-and-daily-shop.md
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    value: 2
+    unit: items
+    notes: "D303 and D342. Hold up to two active buffs. Replacement exchanges one active for another, no reserve."
+    added: 2026-12-07
+    revised: "2026-12-14"
+
+  - name: daily_buff_passive_limit
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/gdd/critical-cards-and-daily-shop.md
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+      - design/daily-buff-execution-rules.md
+    value: 4
+    unit: items
+    notes: "D303 and D342. Hold up to four passive buffs. Shared shop entitlement and daily reset apply."
+    added: 2026-12-07
+    revised: "2026-12-14"
+
+  - name: daily_buff_result_item_count
+    status: active
+    source: design/gdd/critical-cards-and-daily-shop.md
+    referenced_by:
+      - design/daily-buff-execution-rules.md
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+    value: 1
+    unit: items
+    notes: "D342. One item maximum across the free counter and rewarded shelf combined for each valid settlement. No extra item after claiming."
+    added: 2026-12-07
+    revised: "2026-12-14"
+
+
+  # D342 was: one reroll. Superseded on 2026-12-14 by shelf selection.
+  - name: daily_buff_reroll_limit_per_settlement
+    status: deprecated
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/daily-buff-execution-rules.md
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+    value: 1
+    unit: successful_incentivized_rerolls
+    notes: "D342 replaces rerolls with one shelf unlock per valid settlement. This value is historical only."
+    added: 2026-12-07
+    revised: "2026-12-14"
+
+
+  - name: daily_buff_reset_hour_beijing
+    status: active
+    source: design/daily-statue-buff-proposal.md
+    referenced_by:
+      - design/daily-buff-execution-rules.md
+      - design/gdd/critical-cards-and-daily-shop.md
+      - design/requirements.md
+      - design/game-brief.md
+      - design/five-gods-combat-summary.md
+    value: 6
+    unit: hour_beijing_time
+    notes: "D314, D315, D319 and D342. Beijing 06 resets unclaimed shops and daily inventory. In-flight valid rewards retain their original transaction, battle snapshots do not change."
+    added: 2026-12-07
+    revised: "2026-12-14"
+
+
+  - name: ice_piercing_half_width_u
+    status: active
+    source: design/combat-execution-rules.md
+    referenced_by:
+      - design/requirements.md
+      - design/gdd/five-gods-v2.md
+      - design/five-gods-combat-summary.md
+      - production/design/five-gods-v2/basic-attacks-v2.md
+    value: 0.6
+    unit: u
+    notes: "D320 studio-delegated starting parameter for basic ice projectile straight continuation only after its locked first target is truly hit. Full width 1.2u, closed edge; at most one additional distinct original enemy per projectile at 75 percent of its first share. Does not enlarge the first-target phase or other skills/art. New selection, not adoption of a historical three-fusion radius. Not implemented or playtested."
+    added: 2026-12-07
+    revised: ""
+
+# Example:
+#
+# constants:
+#   - name: gold_carry_limit
+#     status: active
+#     source: design/gdd/economy.md
+#     referenced_by:
+#       - design/gdd/economy.md
+#       - design/gdd/inventory.md   # inventory enforces the carry limit
+#       - design/gdd/ui.md          # HUD displays current gold vs limit
+#     value: 9999
+#     unit: gold
+#     added: 2026-03-26
+#     revised: ""
+#
+#   - name: base_inventory_slots
+#     status: active
+#     source: design/gdd/inventory.md
+#     referenced_by:
+#       - design/gdd/inventory.md
+#       - design/gdd/progression.md  # progression unlocks additional slots
+#     value: 20
+#     unit: slots
+#     added: 2026-03-26
+#     revised: ""
+
+  - name: god_critical_damage_multiplier
+    status: active
+    source: design/gdd/critical-cards-and-daily-shop.md
+    referenced_by:
+      - design/requirements.md
+      - design/gdd/five-gods-v2.md
+      - design/combat-parameters.md
+    value: 1.75
+    unit: damage_multiplier
+    notes: "D343 trial. Applied once per eligible positive hit."
+    added: "2026-12-14"
+    revised: ""
+
+  - name: choice_ad_unlock_limit
+    status: active
+    source: design/gdd/critical-cards-and-daily-shop.md
+    referenced_by:
+      - design/requirements.md
+      - design/gdd/five-gods-v2.md
+      - design/ux/full-product-flow.md
+    value: 1
+    unit: successful_unlocks_per_choice
+    notes: "D341. One success grants unlimited refreshes and selection of up to two different cards for that choice only."
+    added: "2026-12-14"
+    revised: ""
+
+  - name: daily_shop_counter_count
+    status: active
+    source: design/gdd/critical-cards-and-daily-shop.md
+    referenced_by:
+      - design/requirements.md
+      - design/daily-buff-execution-rules.md
+      - design/ux/full-product-flow.md
+    value: 3
+    unit: distinct_items
+    notes: "D342. Three distinct unheld options on the free counter."
+    added: "2026-12-14"
+    revised: ""
+
+  - name: daily_shop_shelf_unlock_limit
+    status: active
+    source: design/gdd/critical-cards-and-daily-shop.md
+    referenced_by:
+      - design/requirements.md
+      - design/daily-buff-execution-rules.md
+      - design/ux/full-product-flow.md
+    value: 1
+    unit: successful_unlocks_per_settlement
+    notes: "D342. Ad unlocks choice from the full shelf instead of a second item."
+    added: "2026-12-14"
+    revised: ""

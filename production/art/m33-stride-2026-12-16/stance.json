@@ -1,0 +1,1480 @@
+{
+  "units": "Logical pixels at 1:1, straight advance towards the wall.",
+  "method": "Read lower alpha=0.5 contour in a narrow band at each sole. Median across columns, then add forward distance per phase. Left supports first half and right second half, including both contact endpoints. Y is relative to body origin at contact start.",
+  "limits": "Estimated vertical slip at frame boundaries only. Thin paws, adjacent gear, skirts and anti-aliasing can affect measurements. held_span_bound adds one frame of travel for a conservative bound between frames. Excludes turns, stagger, hop, floats, legacy bosses, scaling and real-time renderer jitter.",
+  "diagnostic_span_threshold": 1.5,
+  "review_if_column_spread_above": 2,
+  "review": [],
+  "before": {
+    "summary": {
+      "contacts": 40,
+      "median_span": 10.146,
+      "worst_span": 15.241,
+      "worst_held_span_bound": 18.366,
+      "above_diagnostic_threshold": 40
+    },
+    "atlas_sha256": {
+      "frontHome": "5a14779d4b6a7288c9fa7b9e112f48631d6847aa2a8c3141f731174075c991b1",
+      "frontField": "073a079bfc4f747cc31b850d55918e1c94bfcdf20e2dfe5a38fcd2396d24d814",
+      "frontLeaders": "ba9101218be0a84b2119163efc92c9d127796c0eabfe9d6a46eb9cd2c9cfcce5"
+    },
+    "observations": {
+      "marcher": {
+        "stride": 18,
+        "frames": 8,
+        "left": {
+          "center_column": 59,
+          "radius_columns": 1,
+          "world_y": [
+            -0.343,
+            2.115,
+            4.824,
+            7.281,
+            9.805
+          ],
+          "span": 10.148,
+          "max_column_spread": 0.302,
+          "held_span_bound": 12.398
+        },
+        "right": {
+          "center_column": 78,
+          "radius_columns": 1,
+          "world_y": [
+            -0.343,
+            2.114,
+            4.807,
+            7.28,
+            9.876
+          ],
+          "span": 10.219,
+          "max_column_spread": 0.185,
+          "held_span_bound": 12.469
+        }
+      },
+      "runner": {
+        "stride": 23,
+        "frames": 8,
+        "left": {
+          "center_column": 63,
+          "radius_columns": 1,
+          "world_y": [
+            -0.499,
+            2.473,
+            5.695,
+            8.958,
+            12.03
+          ],
+          "span": 12.529,
+          "max_column_spread": 0.33,
+          "held_span_bound": 15.404
+        },
+        "right": {
+          "center_column": 72,
+          "radius_columns": 1,
+          "world_y": [
+            -0.607,
+            2.44,
+            5.695,
+            8.857,
+            11.908
+          ],
+          "span": 12.515,
+          "max_column_spread": 0.196,
+          "held_span_bound": 15.39
+        }
+      },
+      "thrower": {
+        "stride": 18,
+        "frames": 8,
+        "left": {
+          "center_column": 58,
+          "radius_columns": 1,
+          "world_y": [
+            -0.35,
+            2.047,
+            4.862,
+            7.429,
+            9.809
+          ],
+          "span": 10.158,
+          "max_column_spread": 0.352,
+          "held_span_bound": 12.408
+        },
+        "right": {
+          "center_column": 80,
+          "radius_columns": 1,
+          "world_y": [
+            -0.351,
+            2.044,
+            4.65,
+            7.284,
+            9.792
+          ],
+          "span": 10.143,
+          "max_column_spread": 0.195,
+          "held_span_bound": 12.393
+        }
+      },
+      "charger": {
+        "stride": 19,
+        "frames": 8,
+        "left": {
+          "center_column": 50,
+          "radius_columns": 1,
+          "world_y": [
+            -0.408,
+            1.967,
+            4.548,
+            7.384,
+            9.835
+          ],
+          "span": 10.243,
+          "max_column_spread": 0.218,
+          "held_span_bound": 12.618
+        },
+        "right": {
+          "center_column": 86,
+          "radius_columns": 1,
+          "world_y": [
+            -0.206,
+            2.169,
+            4.894,
+            7.46,
+            9.919
+          ],
+          "span": 10.125,
+          "max_column_spread": 0.333,
+          "held_span_bound": 12.5
+        }
+      },
+      "striker": {
+        "stride": 19,
+        "frames": 8,
+        "left": {
+          "center_column": 54,
+          "radius_columns": 2,
+          "world_y": [
+            -0.523,
+            2.043,
+            4.892,
+            7.589,
+            10.044
+          ],
+          "span": 10.567,
+          "max_column_spread": 0.425,
+          "held_span_bound": 12.942
+        },
+        "right": {
+          "center_column": 81,
+          "radius_columns": 2,
+          "world_y": [
+            -0.523,
+            2.172,
+            4.894,
+            7.588,
+            10.309
+          ],
+          "span": 10.832,
+          "max_column_spread": 0.667,
+          "held_span_bound": 13.207
+        }
+      },
+      "frost_shell": {
+        "stride": 17,
+        "frames": 8,
+        "left": {
+          "center_column": 48,
+          "radius_columns": 1,
+          "world_y": [
+            -0.354,
+            1.771,
+            4.287,
+            6.688,
+            8.813
+          ],
+          "span": 9.167,
+          "max_column_spread": 0.159,
+          "held_span_bound": 11.292
+        },
+        "right": {
+          "center_column": 87,
+          "radius_columns": 1,
+          "world_y": [
+            -0.374,
+            1.741,
+            4.242,
+            6.609,
+            8.783
+          ],
+          "span": 9.157,
+          "max_column_spread": 0.301,
+          "held_span_bound": 11.282
+        }
+      },
+      "flame_coat": {
+        "stride": 17,
+        "frames": 8,
+        "left": {
+          "center_column": 57,
+          "radius_columns": 1,
+          "world_y": [
+            -0.378,
+            1.919,
+            4.483,
+            7.079,
+            9.204
+          ],
+          "span": 9.582,
+          "max_column_spread": 0.407,
+          "held_span_bound": 11.707
+        },
+        "right": {
+          "center_column": 75,
+          "radius_columns": 1,
+          "world_y": [
+            -0.664,
+            2.006,
+            4.37,
+            6.786,
+            9.048
+          ],
+          "span": 9.712,
+          "max_column_spread": 0.383,
+          "held_span_bound": 11.837
+        }
+      },
+      "thunder_mark": {
+        "stride": 17,
+        "frames": 8,
+        "left": {
+          "center_column": 56,
+          "radius_columns": 1,
+          "world_y": [
+            -0.206,
+            2.162,
+            4.484,
+            6.837,
+            8.913
+          ],
+          "span": 9.119,
+          "max_column_spread": 0.36,
+          "held_span_bound": 11.244
+        },
+        "right": {
+          "center_column": 77,
+          "radius_columns": 1,
+          "world_y": [
+            -0.202,
+            1.922,
+            4.611,
+            6.838,
+            8.963
+          ],
+          "span": 9.166,
+          "max_column_spread": 0.144,
+          "held_span_bound": 11.291
+        }
+      },
+      "shifter": {
+        "stride": 19,
+        "frames": 8,
+        "left": {
+          "center_column": 59,
+          "radius_columns": 1,
+          "world_y": [
+            -0.54,
+            2.069,
+            4.742,
+            7.485,
+            9.883
+          ],
+          "span": 10.423,
+          "max_column_spread": 0.607,
+          "held_span_bound": 12.798
+        },
+        "right": {
+          "center_column": 77,
+          "radius_columns": 1,
+          "world_y": [
+            -0.371,
+            2.07,
+            4.545,
+            7.435,
+            10.292
+          ],
+          "span": 10.663,
+          "max_column_spread": 0.467,
+          "held_span_bound": 13.038
+        }
+      },
+      "shifter_alt": {
+        "stride": 19,
+        "frames": 8,
+        "left": {
+          "center_column": 59,
+          "radius_columns": 1,
+          "world_y": [
+            -0.54,
+            2.069,
+            4.742,
+            7.485,
+            9.883
+          ],
+          "span": 10.423,
+          "max_column_spread": 0.607,
+          "held_span_bound": 12.798
+        },
+        "right": {
+          "center_column": 77,
+          "radius_columns": 1,
+          "world_y": [
+            -0.371,
+            2.07,
+            4.545,
+            7.435,
+            10.292
+          ],
+          "span": 10.663,
+          "max_column_spread": 0.467,
+          "held_span_bound": 13.038
+        }
+      },
+      "shield": {
+        "stride": 17,
+        "frames": 8,
+        "left": {
+          "center_column": 54,
+          "radius_columns": 2,
+          "world_y": [
+            -0.95,
+            1.34,
+            3.994,
+            6.597,
+            8.722
+          ],
+          "span": 9.672,
+          "max_column_spread": 0.426,
+          "held_span_bound": 11.797
+        },
+        "right": {
+          "center_column": 77,
+          "radius_columns": 2,
+          "world_y": [
+            -0.518,
+            1.822,
+            4.392,
+            6.839,
+            8.964
+          ],
+          "span": 9.483,
+          "max_column_spread": 0.739,
+          "held_span_bound": 11.608
+        }
+      },
+      "stubborn": {
+        "stride": 17,
+        "frames": 8,
+        "left": {
+          "center_column": 56,
+          "radius_columns": 1,
+          "world_y": [
+            -1.341,
+            1.1,
+            3.464,
+            6.011,
+            8.247
+          ],
+          "span": 9.588,
+          "max_column_spread": 0.332,
+          "held_span_bound": 11.713
+        },
+        "right": {
+          "center_column": 83,
+          "radius_columns": 1,
+          "world_y": [
+            -0.872,
+            1.607,
+            3.997,
+            6.616,
+            8.817
+          ],
+          "span": 9.689,
+          "max_column_spread": 0.436,
+          "held_span_bound": 11.814
+        }
+      },
+      "steady": {
+        "stride": 17,
+        "frames": 8,
+        "left": {
+          "center_column": 53,
+          "radius_columns": 2,
+          "world_y": [
+            -0.445,
+            1.773,
+            4.392,
+            6.692,
+            9.048
+          ],
+          "span": 9.493,
+          "max_column_spread": 0.387,
+          "held_span_bound": 11.618
+        },
+        "right": {
+          "center_column": 82,
+          "radius_columns": 2,
+          "world_y": [
+            -0.321,
+            1.919,
+            4.596,
+            7.167,
+            9.292
+          ],
+          "span": 9.613,
+          "max_column_spread": 0.418,
+          "held_span_bound": 11.738
+        }
+      },
+      "recoil": {
+        "stride": 17,
+        "frames": 8,
+        "left": {
+          "center_column": 54,
+          "radius_columns": 1,
+          "world_y": [
+            -0.87,
+            1.736,
+            4.127,
+            6.746,
+            8.743
+          ],
+          "span": 9.613,
+          "max_column_spread": 0.531,
+          "held_span_bound": 11.738
+        },
+        "right": {
+          "center_column": 80,
+          "radius_columns": 1,
+          "world_y": [
+            -0.87,
+            1.621,
+            4.008,
+            6.618,
+            8.759
+          ],
+          "span": 9.629,
+          "max_column_spread": 0.405,
+          "held_span_bound": 11.754
+        }
+      },
+      "healer": {
+        "stride": 17,
+        "frames": 8,
+        "left": {
+          "center_column": 57,
+          "radius_columns": 1,
+          "world_y": [
+            -0.654,
+            1.336,
+            3.839,
+            6.526,
+            8.513
+          ],
+          "span": 9.166,
+          "max_column_spread": 0.749,
+          "held_span_bound": 11.291
+        },
+        "right": {
+          "center_column": 78,
+          "radius_columns": 1,
+          "world_y": [
+            -0.962,
+            1.336,
+            3.902,
+            6.517,
+            8.642
+          ],
+          "span": 9.604,
+          "max_column_spread": 0.856,
+          "held_span_bound": 11.729
+        }
+      },
+      "reviver": {
+        "stride": 17,
+        "frames": 8,
+        "left": {
+          "center_column": 54,
+          "radius_columns": 2,
+          "world_y": [
+            -0.516,
+            1.775,
+            4.375,
+            6.788,
+            9.159
+          ],
+          "span": 9.675,
+          "max_column_spread": 0.517,
+          "held_span_bound": 11.8
+        },
+        "right": {
+          "center_column": 82,
+          "radius_columns": 2,
+          "world_y": [
+            -0.321,
+            1.919,
+            4.4,
+            6.923,
+            9.315
+          ],
+          "span": 9.636,
+          "max_column_spread": 0.379,
+          "held_span_bound": 11.761
+        }
+      },
+      "raider": {
+        "stride": 25,
+        "frames": 8,
+        "left": {
+          "center_column": 94,
+          "radius_columns": 2,
+          "world_y": [
+            -1.389,
+            2.056,
+            5.951,
+            9.987,
+            13.852
+          ],
+          "span": 15.241,
+          "max_column_spread": 0.77,
+          "held_span_bound": 18.366
+        },
+        "right": {
+          "center_column": 136,
+          "radius_columns": 2,
+          "world_y": [
+            -1.069,
+            2.363,
+            6.401,
+            10.296,
+            13.421
+          ],
+          "span": 14.49,
+          "max_column_spread": 0.94,
+          "held_span_bound": 17.615
+        }
+      },
+      "siege": {
+        "stride": 23,
+        "frames": 8,
+        "left": {
+          "center_column": 90,
+          "radius_columns": 3,
+          "world_y": [
+            -1.194,
+            1.681,
+            5.086,
+            8.869,
+            12.296
+          ],
+          "span": 13.49,
+          "max_column_spread": 0.38,
+          "held_span_bound": 16.365
+        },
+        "right": {
+          "center_column": 142,
+          "radius_columns": 3,
+          "world_y": [
+            -0.8,
+            2.687,
+            6.332,
+            9.977,
+            12.852
+          ],
+          "span": 13.652,
+          "max_column_spread": 0.688,
+          "held_span_bound": 16.527
+        }
+      },
+      "magma_frost": {
+        "stride": 25,
+        "frames": 8,
+        "left": {
+          "center_column": 77,
+          "radius_columns": 3,
+          "world_y": [
+            -1.389,
+            2.461,
+            6.356,
+            10.097,
+            12.858
+          ],
+          "span": 14.247,
+          "max_column_spread": 0.884,
+          "held_span_bound": 17.372
+        },
+        "right": {
+          "center_column": 152,
+          "radius_columns": 3,
+          "world_y": [
+            -1.392,
+            1.691,
+            5.506,
+            9.249,
+            12.858
+          ],
+          "span": 14.25,
+          "max_column_spread": 0.6,
+          "held_span_bound": 17.375
+        }
+      },
+      "magma_frost_alt": {
+        "stride": 25,
+        "frames": 8,
+        "left": {
+          "center_column": 77,
+          "radius_columns": 3,
+          "world_y": [
+            -1.389,
+            2.461,
+            6.356,
+            10.097,
+            12.858
+          ],
+          "span": 14.247,
+          "max_column_spread": 0.884,
+          "held_span_bound": 17.372
+        },
+        "right": {
+          "center_column": 152,
+          "radius_columns": 3,
+          "world_y": [
+            -1.392,
+            1.659,
+            5.506,
+            9.249,
+            12.858
+          ],
+          "span": 14.25,
+          "max_column_spread": 0.6,
+          "held_span_bound": 17.375
+        }
+      }
+    }
+  },
+  "after": {
+    "summary": {
+      "contacts": 40,
+      "median_span": 0.226,
+      "worst_span": 0.357,
+      "worst_held_span_bound": 1.37,
+      "above_diagnostic_threshold": 0
+    },
+    "atlas_sha256": {
+      "frontHome": "c0db5851b06a4c62a5adbc9ea125fe677c8f89aabad94e868b9c213840da0e99",
+      "frontField": "a175fac14a0df6fb7448d2fd1c65dba1b0767af25a87a5b803be9539775b58bb",
+      "frontLeaders": "e0a3089e6e37c824815bda20089fdaf9431d7893581124b53dbdbbd537d2541b"
+    },
+    "observations": {
+      "marcher": {
+        "stride": 11,
+        "frames": 16,
+        "left": {
+          "center_column": 59,
+          "radius_columns": 1,
+          "world_y": [
+            2.997,
+            3.018,
+            3.039,
+            3.059,
+            3.08,
+            2.946,
+            2.967,
+            2.988,
+            3.009
+          ],
+          "span": 0.134,
+          "max_column_spread": 0.008,
+          "held_span_bound": 0.822
+        },
+        "right": {
+          "center_column": 78,
+          "radius_columns": 1,
+          "world_y": [
+            2.997,
+            3.018,
+            3.039,
+            3.059,
+            3.08,
+            2.946,
+            2.967,
+            2.988,
+            3.009
+          ],
+          "span": 0.134,
+          "max_column_spread": 0,
+          "held_span_bound": 0.822
+        }
+      },
+      "runner": {
+        "stride": 14,
+        "frames": 16,
+        "left": {
+          "center_column": 63,
+          "radius_columns": 1,
+          "world_y": [
+            3.427,
+            3.321,
+            3.379,
+            3.385,
+            3.594,
+            3.488,
+            3.546,
+            3.552,
+            3.446
+          ],
+          "span": 0.272,
+          "max_column_spread": 0.31,
+          "held_span_bound": 1.147
+        },
+        "right": {
+          "center_column": 72,
+          "radius_columns": 1,
+          "world_y": [
+            3.336,
+            3.29,
+            3.34,
+            3.294,
+            3.503,
+            3.457,
+            3.507,
+            3.461,
+            3.442
+          ],
+          "span": 0.216,
+          "max_column_spread": 0.026,
+          "held_span_bound": 1.091
+        }
+      },
+      "thrower": {
+        "stride": 11,
+        "frames": 16,
+        "left": {
+          "center_column": 58,
+          "radius_columns": 1,
+          "world_y": [
+            2.977,
+            2.998,
+            3.019,
+            3.04,
+            3.061,
+            2.919,
+            2.94,
+            2.961,
+            2.982
+          ],
+          "span": 0.141,
+          "max_column_spread": 0.048,
+          "held_span_bound": 0.829
+        },
+        "right": {
+          "center_column": 80,
+          "radius_columns": 1,
+          "world_y": [
+            3.024,
+            3.045,
+            3.065,
+            3.086,
+            3.107,
+            2.925,
+            2.946,
+            2.967,
+            2.988
+          ],
+          "span": 0.182,
+          "max_column_spread": 0.042,
+          "held_span_bound": 0.869
+        }
+      },
+      "charger": {
+        "stride": 12,
+        "frames": 16,
+        "left": {
+          "center_column": 50,
+          "radius_columns": 1,
+          "world_y": [
+            2.921,
+            3.004,
+            2.888,
+            2.972,
+            3.055,
+            2.869,
+            2.952,
+            2.838,
+            2.921
+          ],
+          "span": 0.218,
+          "max_column_spread": 0.175,
+          "held_span_bound": 0.968
+        },
+        "right": {
+          "center_column": 86,
+          "radius_columns": 1,
+          "world_y": [
+            3.151,
+            3.235,
+            3.148,
+            3.231,
+            3.314,
+            3.232,
+            3.315,
+            3.068,
+            3.151
+          ],
+          "span": 0.247,
+          "max_column_spread": 0.43,
+          "held_span_bound": 0.997
+        }
+      },
+      "striker": {
+        "stride": 11,
+        "frames": 16,
+        "left": {
+          "center_column": 54,
+          "radius_columns": 2,
+          "world_y": [
+            2.821,
+            2.842,
+            2.863,
+            2.884,
+            2.905,
+            2.707,
+            2.727,
+            2.748,
+            2.769
+          ],
+          "span": 0.198,
+          "max_column_spread": 0.406,
+          "held_span_bound": 0.886
+        },
+        "right": {
+          "center_column": 81,
+          "radius_columns": 2,
+          "world_y": [
+            2.901,
+            2.922,
+            2.943,
+            2.964,
+            2.984,
+            2.826,
+            2.847,
+            2.868,
+            2.888
+          ],
+          "span": 0.158,
+          "max_column_spread": 0.406,
+          "held_span_bound": 0.846
+        }
+      },
+      "frost_shell": {
+        "stride": 10,
+        "frames": 16,
+        "left": {
+          "center_column": 48,
+          "radius_columns": 1,
+          "world_y": [
+            2.528,
+            2.486,
+            2.445,
+            2.403,
+            2.578,
+            2.536,
+            2.495,
+            2.453,
+            2.411
+          ],
+          "span": 0.175,
+          "max_column_spread": 0.173,
+          "held_span_bound": 0.8
+        },
+        "right": {
+          "center_column": 87,
+          "radius_columns": 1,
+          "world_y": [
+            2.452,
+            2.41,
+            2.369,
+            2.327,
+            2.576,
+            2.535,
+            2.493,
+            2.451,
+            2.41
+          ],
+          "span": 0.249,
+          "max_column_spread": 0.118,
+          "held_span_bound": 0.874
+        }
+      },
+      "flame_coat": {
+        "stride": 11,
+        "frames": 16,
+        "left": {
+          "center_column": 57,
+          "radius_columns": 1,
+          "world_y": [
+            2.905,
+            2.926,
+            2.947,
+            2.968,
+            2.989,
+            2.725,
+            2.745,
+            2.766,
+            2.787
+          ],
+          "span": 0.264,
+          "max_column_spread": 0.496,
+          "held_span_bound": 0.952
+        },
+        "right": {
+          "center_column": 75,
+          "radius_columns": 1,
+          "world_y": [
+            2.905,
+            2.926,
+            2.947,
+            2.968,
+            2.989,
+            2.725,
+            2.745,
+            2.632,
+            2.787
+          ],
+          "span": 0.357,
+          "max_column_spread": 0.418,
+          "held_span_bound": 1.045
+        }
+      },
+      "thunder_mark": {
+        "stride": 11,
+        "frames": 16,
+        "left": {
+          "center_column": 56,
+          "radius_columns": 1,
+          "world_y": [
+            2.945,
+            2.966,
+            2.987,
+            3.008,
+            3.029,
+            2.847,
+            2.868,
+            2.889,
+            2.91
+          ],
+          "span": 0.182,
+          "max_column_spread": 0.341,
+          "held_span_bound": 0.869
+        },
+        "right": {
+          "center_column": 77,
+          "radius_columns": 1,
+          "world_y": [
+            3.025,
+            3.046,
+            3.067,
+            3.088,
+            3.109,
+            2.973,
+            2.994,
+            3.015,
+            3.036
+          ],
+          "span": 0.136,
+          "max_column_spread": 0.001,
+          "held_span_bound": 0.823
+        }
+      },
+      "shifter": {
+        "stride": 10,
+        "frames": 16,
+        "left": {
+          "center_column": 59,
+          "radius_columns": 1,
+          "world_y": [
+            2.417,
+            2.375,
+            2.333,
+            2.292,
+            2.564,
+            2.522,
+            2.48,
+            2.439,
+            2.397
+          ],
+          "span": 0.272,
+          "max_column_spread": 0.495,
+          "held_span_bound": 0.897
+        },
+        "right": {
+          "center_column": 77,
+          "radius_columns": 1,
+          "world_y": [
+            2.833,
+            2.792,
+            2.75,
+            2.708,
+            2.855,
+            2.813,
+            2.771,
+            2.73,
+            2.688
+          ],
+          "span": 0.167,
+          "max_column_spread": 0.306,
+          "held_span_bound": 0.792
+        }
+      },
+      "shifter_alt": {
+        "stride": 10,
+        "frames": 16,
+        "left": {
+          "center_column": 59,
+          "radius_columns": 1,
+          "world_y": [
+            2.417,
+            2.375,
+            2.333,
+            2.292,
+            2.564,
+            2.522,
+            2.48,
+            2.439,
+            2.397
+          ],
+          "span": 0.272,
+          "max_column_spread": 0.495,
+          "held_span_bound": 0.897
+        },
+        "right": {
+          "center_column": 77,
+          "radius_columns": 1,
+          "world_y": [
+            2.833,
+            2.792,
+            2.75,
+            2.708,
+            2.855,
+            2.813,
+            2.771,
+            2.73,
+            2.688
+          ],
+          "span": 0.167,
+          "max_column_spread": 0.306,
+          "held_span_bound": 0.792
+        }
+      },
+      "shield": {
+        "stride": 9,
+        "frames": 16,
+        "left": {
+          "center_column": 54,
+          "radius_columns": 2,
+          "world_y": [
+            1.889,
+            1.785,
+            2.006,
+            1.902,
+            1.935,
+            1.831,
+            1.727,
+            1.826,
+            1.722
+          ],
+          "span": 0.284,
+          "max_column_spread": 0.278,
+          "held_span_bound": 0.846
+        },
+        "right": {
+          "center_column": 77,
+          "radius_columns": 2,
+          "world_y": [
+            2.359,
+            2.254,
+            2.31,
+            2.206,
+            2.417,
+            2.313,
+            2.208,
+            2.296,
+            2.192
+          ],
+          "span": 0.225,
+          "max_column_spread": 0.296,
+          "held_span_bound": 0.787
+        }
+      },
+      "stubborn": {
+        "stride": 11,
+        "frames": 16,
+        "left": {
+          "center_column": 56,
+          "radius_columns": 1,
+          "world_y": [
+            2.064,
+            2.085,
+            2.105,
+            2.126,
+            2.147,
+            1.888,
+            1.909,
+            1.93,
+            1.951
+          ],
+          "span": 0.259,
+          "max_column_spread": 0.113,
+          "held_span_bound": 0.946
+        },
+        "right": {
+          "center_column": 83,
+          "radius_columns": 1,
+          "world_y": [
+            2.602,
+            2.623,
+            2.644,
+            2.665,
+            2.686,
+            2.479,
+            2.5,
+            2.521,
+            2.542
+          ],
+          "span": 0.206,
+          "max_column_spread": 0.24,
+          "held_span_bound": 0.894
+        }
+      },
+      "steady": {
+        "stride": 11,
+        "frames": 16,
+        "left": {
+          "center_column": 53,
+          "radius_columns": 2,
+          "world_y": [
+            2.821,
+            2.842,
+            2.863,
+            2.884,
+            2.905,
+            2.631,
+            2.652,
+            2.673,
+            2.694
+          ],
+          "span": 0.273,
+          "max_column_spread": 0.292,
+          "held_span_bound": 0.961
+        },
+        "right": {
+          "center_column": 82,
+          "radius_columns": 2,
+          "world_y": [
+            3.023,
+            3.043,
+            3.017,
+            3.085,
+            3.106,
+            2.938,
+            2.958,
+            2.979,
+            3
+          ],
+          "span": 0.168,
+          "max_column_spread": 0.209,
+          "held_span_bound": 0.856
+        }
+      },
+      "recoil": {
+        "stride": 12,
+        "frames": 16,
+        "left": {
+          "center_column": 54,
+          "radius_columns": 1,
+          "world_y": [
+            2.723,
+            2.806,
+            2.618,
+            2.701,
+            2.784,
+            2.698,
+            2.781,
+            2.64,
+            2.723
+          ],
+          "span": 0.189,
+          "max_column_spread": 0.238,
+          "held_span_bound": 0.939
+        },
+        "right": {
+          "center_column": 80,
+          "radius_columns": 1,
+          "world_y": [
+            2.821,
+            2.905,
+            2.684,
+            2.767,
+            2.851,
+            2.755,
+            2.839,
+            2.738,
+            2.821
+          ],
+          "span": 0.221,
+          "max_column_spread": 0.238,
+          "held_span_bound": 0.971
+        }
+      },
+      "healer": {
+        "stride": 9,
+        "frames": 16,
+        "left": {
+          "center_column": 57,
+          "radius_columns": 1,
+          "world_y": [
+            1.851,
+            1.747,
+            1.949,
+            1.845,
+            1.953,
+            1.849,
+            1.745,
+            1.788,
+            1.684
+          ],
+          "span": 0.269,
+          "max_column_spread": 0.667,
+          "held_span_bound": 0.832
+        },
+        "right": {
+          "center_column": 78,
+          "radius_columns": 1,
+          "world_y": [
+            2.056,
+            1.952,
+            2.073,
+            1.969,
+            2.101,
+            1.997,
+            1.892,
+            1.994,
+            1.89
+          ],
+          "span": 0.211,
+          "max_column_spread": 0.667,
+          "held_span_bound": 0.774
+        }
+      },
+      "reviver": {
+        "stride": 9,
+        "frames": 16,
+        "left": {
+          "center_column": 54,
+          "radius_columns": 2,
+          "world_y": [
+            2.344,
+            2.24,
+            2.416,
+            2.312,
+            2.48,
+            2.376,
+            2.271,
+            2.281,
+            2.177
+          ],
+          "span": 0.303,
+          "max_column_spread": 0.496,
+          "held_span_bound": 0.865
+        },
+        "right": {
+          "center_column": 82,
+          "radius_columns": 2,
+          "world_y": [
+            2.517,
+            2.413,
+            2.613,
+            2.509,
+            2.607,
+            2.503,
+            2.399,
+            2.455,
+            2.351
+          ],
+          "span": 0.262,
+          "max_column_spread": 0.152,
+          "held_span_bound": 0.825
+        }
+      },
+      "raider": {
+        "stride": 18,
+        "frames": 16,
+        "left": {
+          "center_column": 94,
+          "radius_columns": 2,
+          "world_y": [
+            4.309,
+            4.163,
+            4.248,
+            4.103,
+            4.188,
+            4.258,
+            4.127,
+            4.197,
+            4.336
+          ],
+          "span": 0.234,
+          "max_column_spread": 0.767,
+          "held_span_bound": 1.359
+        },
+        "right": {
+          "center_column": 136,
+          "radius_columns": 2,
+          "world_y": [
+            4.54,
+            4.379,
+            4.48,
+            4.319,
+            4.419,
+            4.564,
+            4.359,
+            4.503,
+            4.552
+          ],
+          "span": 0.245,
+          "max_column_spread": 0.676,
+          "held_span_bound": 1.37
+        }
+      },
+      "siege": {
+        "stride": 14,
+        "frames": 16,
+        "left": {
+          "center_column": 90,
+          "radius_columns": 3,
+          "world_y": [
+            3.36,
+            3.241,
+            3.345,
+            3.229,
+            3.334,
+            3.439,
+            3.219,
+            3.324,
+            3.204
+          ],
+          "span": 0.235,
+          "max_column_spread": 0.202,
+          "held_span_bound": 1.11
+        },
+        "right": {
+          "center_column": 142,
+          "radius_columns": 3,
+          "world_y": [
+            3.828,
+            3.767,
+            3.872,
+            3.569,
+            3.673,
+            3.778,
+            3.686,
+            3.791,
+            3.731
+          ],
+          "span": 0.304,
+          "max_column_spread": 0.53,
+          "held_span_bound": 1.179
+        }
+      },
+      "magma_frost": {
+        "stride": 15,
+        "frames": 16,
+        "left": {
+          "center_column": 77,
+          "radius_columns": 3,
+          "world_y": [
+            3.537,
+            3.421,
+            3.379,
+            3.546,
+            3.436,
+            3.321,
+            3.488,
+            3.445,
+            3.335
+          ],
+          "span": 0.225,
+          "max_column_spread": 0.572,
+          "held_span_bound": 1.163
+        },
+        "right": {
+          "center_column": 152,
+          "radius_columns": 3,
+          "world_y": [
+            3.359,
+            3.323,
+            3.234,
+            3.401,
+            3.258,
+            3.222,
+            3.389,
+            3.3,
+            3.157
+          ],
+          "span": 0.244,
+          "max_column_spread": 0.593,
+          "held_span_bound": 1.181
+        }
+      },
+      "magma_frost_alt": {
+        "stride": 15,
+        "frames": 16,
+        "left": {
+          "center_column": 77,
+          "radius_columns": 3,
+          "world_y": [
+            3.537,
+            3.42,
+            3.379,
+            3.546,
+            3.436,
+            3.319,
+            3.487,
+            3.445,
+            3.335
+          ],
+          "span": 0.227,
+          "max_column_spread": 0.572,
+          "held_span_bound": 1.164
+        },
+        "right": {
+          "center_column": 152,
+          "radius_columns": 3,
+          "world_y": [
+            3.359,
+            3.323,
+            3.234,
+            3.401,
+            3.258,
+            3.222,
+            3.389,
+            3.3,
+            3.157
+          ],
+          "span": 0.244,
+          "max_column_spread": 0.593,
+          "held_span_bound": 1.181
+        }
+      }
+    }
+  }
+}

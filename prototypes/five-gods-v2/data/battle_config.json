@@ -1,0 +1,565 @@
+{
+  "schema_version": 1,
+  "baseline": "g1_untrained_no_daily_items",
+  "sources": [
+    "design/combat-execution-rules.md",
+    "design/stage-wave-composition.md",
+    "design/second-playtest-handoff.md",
+    "design/quick-specs/slower-battle-more-enemies-2026-12-14.md",
+    "design/god-training-proposal.md:D295,D296,D298",
+    "design/gdd/critical-cards-and-daily-shop.md:1"
+  ],
+  "defeat_preview": {"base": 50, "required_waves": 2, "divisor": 4},
+  "training": {
+    "cost": 100,
+    "attack_step": 1,
+    "gap_numerator": 4,
+    "gap_denominator": 3,
+    "preview_counts": [0, 20, 100]
+  },
+  "rules": {
+    "initial_coins": 45,
+    "initial_capacity": 5,
+    "max_capacity": 14,
+    "rewarded_expansion_slots": 2,
+    "max_merge_tier": 5,
+    "original_enemy_count": 252,
+    "summon_first_cost": 10,
+    "summon_cost_step": 5,
+    "summon_cost_band": 6,
+    "xp_curve_offset": 5,
+    "xp_threshold_multiplier": 1.44,
+    "xp_per_original_enemy": 1,
+    "base_attack": 10,
+    "wall_hp": 3000,
+    "world_width_u": 100,
+    "spawn_wall_distance_u": 100,
+    "wave_interval_s": 56,
+    "ice_piercing_half_width_u": 0.6,
+    "merge_multipliers": [
+      1,
+      2,
+      3.52,
+      5.4208,
+      7.155456
+    ]
+  },
+  "gods": {
+    "wind": {
+      "attack_interval_s": 1.8,
+      "projectile_speed_u_s": 160
+    },
+    "thunder": {
+      "attack_interval_s": 1.44,
+      "projectile_speed_u_s": 240
+    },
+    "water": {
+      "attack_interval_s": 1.8,
+      "projectile_speed_u_s": 100
+    },
+    "fire": {
+      "attack_interval_s": 1.8,
+      "projectile_speed_u_s": 140
+    },
+    "ice": {
+      "attack_interval_s": 2.04,
+      "projectile_speed_u_s": 160
+    }
+  },
+  "enemies": {
+    "marcher": {
+      "health": 96,
+      "reward_gold": 20,
+      "boss": false,
+      "resistances": {
+        "wind": 0.1,
+        "thunder": 0.1,
+        "water": 0.1,
+        "fire": 0.1,
+        "ice": 0.1
+      }
+    },
+    "tide_film": {
+      "health": 128,
+      "reward_gold": 20,
+      "boss": false,
+      "resistances": {
+        "wind": 0.1,
+        "thunder": 0,
+        "water": 0.6,
+        "fire": 0.1,
+        "ice": 0.1
+      }
+    },
+    "runner": {
+      "health": 72,
+      "reward_gold": 25,
+      "boss": false,
+      "resistances": {
+        "wind": 0.1,
+        "thunder": 0.1,
+        "water": 0.1,
+        "fire": 0.1,
+        "ice": 0.1
+      }
+    },
+    "thrower": {
+      "health": 128,
+      "reward_gold": 35,
+      "boss": false,
+      "resistances": {
+        "wind": 0.1,
+        "thunder": 0.1,
+        "water": 0.1,
+        "fire": 0.1,
+        "ice": 0.1
+      }
+    },
+    "bulwark": {
+      "health": 1800,
+      "reward_gold": 200,
+      "boss": true,
+      "resistances": {
+        "wind": 0.2,
+        "thunder": 0.2,
+        "water": 0.2,
+        "fire": 0.2,
+        "ice": 0.2
+      }
+    },
+    "tempest": {
+      "health": 5000,
+      "reward_gold": 400,
+      "boss": true,
+      "resistances": {
+        "wind": 0.2,
+        "thunder": 0.2,
+        "water": 0.2,
+        "fire": 0.2,
+        "ice": 0.2
+      }
+    }
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "boss": null,
+      "batches": [
+        {
+          "at_s": 0,
+          "enemies": [
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 7,
+          "enemies": [
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 14,
+          "enemies": [
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 21,
+          "enemies": [
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "boss": null,
+      "batches": [
+        {
+          "at_s": 0,
+          "enemies": [
+            "tide_film",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 8.4,
+          "enemies": [
+            "tide_film",
+            "runner",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 16.8,
+          "enemies": [
+            "tide_film",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 25.2,
+          "enemies": [
+            "tide_film",
+            "runner",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "boss": "bulwark",
+      "batches": [
+        {
+          "at_s": 0,
+          "enemies": [
+            "tide_film",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 7,
+          "enemies": [
+            "tide_film",
+            "runner",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 14,
+          "enemies": [
+            "tide_film",
+            "tide_film",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 21,
+          "enemies": [
+            "tide_film",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 28,
+          "enemies": [
+            "tide_film",
+            "thrower",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 33.6,
+          "enemies": [
+            "tide_film",
+            "tide_film",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "boss": null,
+      "batches": [
+        {
+          "at_s": 0,
+          "enemies": [
+            "tide_film",
+            "tide_film",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 8.4,
+          "enemies": [
+            "tide_film",
+            "tide_film",
+            "thrower",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 16.8,
+          "enemies": [
+            "tide_film",
+            "tide_film",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 25.2,
+          "enemies": [
+            "tide_film",
+            "tide_film",
+            "runner",
+            "thrower",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 33.6,
+          "enemies": [
+            "tide_film",
+            "tide_film",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 42,
+          "enemies": [
+            "tide_film",
+            "tide_film",
+            "thrower",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 5,
+      "boss": "tempest",
+      "batches": [
+        {
+          "at_s": 0,
+          "enemies": [
+            "tide_film",
+            "tide_film",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 7,
+          "enemies": [
+            "tide_film",
+            "tide_film",
+            "runner",
+            "thrower",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 14,
+          "enemies": [
+            "tide_film",
+            "tide_film",
+            "thrower",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 21,
+          "enemies": [
+            "tide_film",
+            "tide_film",
+            "thrower",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 28,
+          "enemies": [
+            "tide_film",
+            "tide_film",
+            "tide_film",
+            "thrower",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 35,
+          "enemies": [
+            "tide_film",
+            "tide_film",
+            "tide_film",
+            "runner",
+            "thrower",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 42,
+          "enemies": [
+            "tide_film",
+            "tide_film",
+            "thrower",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        },
+        {
+          "at_s": 50.4,
+          "enemies": [
+            "tide_film",
+            "tide_film",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher",
+            "marcher"
+          ]
+        }
+      ]
+    }
+  ]
+}

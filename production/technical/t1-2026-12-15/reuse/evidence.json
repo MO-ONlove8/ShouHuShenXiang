@@ -1,0 +1,359 @@
+{
+  "node": "v24.22.2",
+  "esbuild": "0.21.4",
+  "matched_files": 27,
+  "inputs": {
+    "core/abilities.mjs": {
+      "bytes": 32586,
+      "sha256": "cbe2adbe05689b7484219ccccfd08e3882226c53d237963f92db3ecb97bc68cb",
+      "literal_candidates": [
+        "structuredClone",
+        "window."
+      ]
+    },
+    "core/actors.mjs": {
+      "bytes": 43798,
+      "sha256": "691b462f301af505725e730825780d473d8e99167b9ab807eca12227f5996b6c",
+      "literal_candidates": [
+        "structuredClone",
+        ".at(",
+        "window."
+      ]
+    },
+    "core/choices.mjs": {
+      "bytes": 19227,
+      "sha256": "a15534831fd4b53bd81a78b691c6d99e5592dcc6a7eba27afa9e5a3e63c7350a",
+      "literal_candidates": [
+        "Object.fromEntries",
+        "Object.hasOwn",
+        ".flatMap("
+      ]
+    },
+    "core/combat.mjs": {
+      "bytes": 21769,
+      "sha256": "f4c15c9fc2c0aa9e68edfa4e6fb8af1734da11cdba175030a01158f8b191d21e",
+      "literal_candidates": [
+        "structuredClone",
+        "window."
+      ]
+    },
+    "core/critical.mjs": {
+      "bytes": 2218,
+      "sha256": "667f7df07050d77a0c05557c09b34b31766b38eb0d7438c8f6e7c96f5ec88462",
+      "literal_candidates": []
+    },
+    "core/daily-effects.mjs": {
+      "bytes": 5441,
+      "sha256": "d607909257792dcba36b4e3f8bb215a5d3af68c0e93614d1f9821f4c39232e43",
+      "literal_candidates": [
+        "structuredClone"
+      ]
+    },
+    "core/elements.mjs": {
+      "bytes": 20127,
+      "sha256": "5aa1830d82fd4dfcad512a3e3057678fac2e3f2f499bc945ba36405a651a4bde",
+      "literal_candidates": [
+        ".flatMap("
+      ]
+    },
+    "core/geometry.mjs": {
+      "bytes": 11868,
+      "sha256": "9c4dd791c55d7a0f75ec287d3d3edbc5cb86ec3f5351687018ba8f21d0e0d4de",
+      "literal_candidates": []
+    },
+    "core/ledger.mjs": {
+      "bytes": 13438,
+      "sha256": "2704fc5943c23655503674c3e3dedd76d5b56c9855bce2992e1bf0747b0c9dcb",
+      "literal_candidates": [
+        "structuredClone"
+      ]
+    },
+    "core/projectiles.mjs": {
+      "bytes": 21124,
+      "sha256": "450088fa562583d558d561c5b1fe7e84c50cb62ff94331c9993b20e7e14913da",
+      "literal_candidates": [
+        "structuredClone",
+        "window."
+      ]
+    },
+    "core/readiness.mjs": {
+      "bytes": 7411,
+      "sha256": "de875a4a5c1abf2f5e7965ec77057613302d1a7b554eaf9d0444e95df97b4e62",
+      "literal_candidates": [
+        "Object.hasOwn"
+      ]
+    },
+    "core/rng.mjs": {
+      "bytes": 1850,
+      "sha256": "0521d40346d4d05dbe8dd47739f8951906e09bddcac4903ff41d7877a5aacc5f",
+      "literal_candidates": [
+        "BigInt("
+      ]
+    },
+    "core/roster.mjs": {
+      "bytes": 20158,
+      "sha256": "bc5f4f2087e2089adb49a6b4c5862ca1ab88e2bd629a73dca4efd2d1a4f540ff",
+      "literal_candidates": [
+        "BigInt(",
+        "structuredClone",
+        "Object.hasOwn",
+        ".at("
+      ]
+    },
+    "core/rules.mjs": {
+      "bytes": 8415,
+      "sha256": "e6a39930ef0e654b75a1b76ea3d2279e203feb13e11ae1173b55bab413ffd2e9",
+      "literal_candidates": [
+        "BigInt(",
+        "structuredClone",
+        "Object.hasOwn",
+        ".flatMap("
+      ]
+    },
+    "core/session.mjs": {
+      "bytes": 23526,
+      "sha256": "51f00442653662dfa5bfb9eefa6015513b2c45eeb0a4845ea5700c7f5287a6d1",
+      "literal_candidates": [
+        "structuredClone",
+        "Object.hasOwn"
+      ]
+    },
+    "core/shop.mjs": {
+      "bytes": 9467,
+      "sha256": "2b55cd4d919c4b45cdf90b19ad937f46343fbdf956a2362e97ff6cf8b99b287c",
+      "literal_candidates": [
+        "structuredClone"
+      ]
+    },
+    "core/synergies.mjs": {
+      "bytes": 12799,
+      "sha256": "1a38b007ef7aeea36531d3ad2c180d42a27810f280573f4febcbbaed00df9e59",
+      "literal_candidates": [
+        "structuredClone"
+      ]
+    },
+    "core/timeline.mjs": {
+      "bytes": 12464,
+      "sha256": "5318023d3df87157fde927ad010c0702a2cf9f4a273d10a9827f384d9ff2653a",
+      "literal_candidates": [
+        "Object.fromEntries"
+      ]
+    },
+    "core/training.mjs": {
+      "bytes": 2625,
+      "sha256": "bb2a38ff27bc3de37394d71ed884100ee1478c8684476ac2849e7dfe4a214b0a",
+      "literal_candidates": [
+        "BigInt(",
+        "Object.hasOwn"
+      ]
+    },
+    "core/waves.mjs": {
+      "bytes": 3481,
+      "sha256": "4faf45b8539ea83de8a636169420365b00b8664a97bc638b5b519a47067b6bcf",
+      "literal_candidates": [
+        "structuredClone",
+        ".at("
+      ]
+    },
+    "data/actor_combat.json": {
+      "bytes": 1949,
+      "sha256": "032545b3162acab6d9e409479ea8431c21d5f680a8184ebadb719588673047a1",
+      "literal_candidates": []
+    },
+    "data/battle_config.json": {
+      "bytes": 11472,
+      "sha256": "ede4d51bf1dd303b0a332260112892d04493fb6a78fa0f158bbe3fd67d552778",
+      "literal_candidates": []
+    },
+    "data/cards.json": {
+      "bytes": 3505,
+      "sha256": "6b6bbf963ad5efe745c9c007909516160d0b9ac2b9429f371218dfbae8490e81",
+      "literal_candidates": []
+    },
+    "data/daily_items.json": {
+      "bytes": 3712,
+      "sha256": "998760c10007acadb83ceef662aedea23d39ed42ec8e2bf96b2204a682b5c558",
+      "literal_candidates": []
+    },
+    "data/player_combat.json": {
+      "bytes": 5593,
+      "sha256": "64041e70bbca646554ead2e7701ae0a3f91e602ae410bfb3404d3d5e1cef2a63",
+      "literal_candidates": []
+    },
+    "data/run_config.json": {
+      "bytes": 1225,
+      "sha256": "4d44aad1c0084713dc85ec51bf17c007cdd60d7eb088f6d262fd64753c929826",
+      "literal_candidates": []
+    },
+    "data/runtime_config.json": {
+      "bytes": 476,
+      "sha256": "12cce49532599ec6836c7bd6d764c329a8eea601aa6470eaa82ecb02fab4b176",
+      "literal_candidates": []
+    },
+    "adapter/card-values.mjs": {
+      "bytes": 4352,
+      "sha256": "2daae054fb01f6c92ac06fb74b836ad82c8bb4c1e09666817f97a4be8be2ce2e",
+      "literal_candidates": []
+    },
+    "adapter/client.mjs": {
+      "bytes": 4695,
+      "sha256": "d21111116d210564514e82c77edab3ed853a20bd1676be6d0052a1dd7ca64bad",
+      "literal_candidates": [
+        "localStorage",
+        "new Worker"
+      ]
+    },
+    "adapter/engine.mjs": {
+      "bytes": 11816,
+      "sha256": "0cfe155be9efb55df5859c9536b20fe5451771a285a164d3456404030b710d6c",
+      "literal_candidates": [
+        "structuredClone"
+      ]
+    },
+    "adapter/market.mjs": {
+      "bytes": 4890,
+      "sha256": "15350cb81e31b665208d9113eb60924aca825d5f68e4d33a967a1dd7b89a5cab",
+      "literal_candidates": []
+    },
+    "adapter/projection.mjs": {
+      "bytes": 8020,
+      "sha256": "c69824858f2485d924962558cfefb6a456027829932e0562caa41da25a29bd72",
+      "literal_candidates": [
+        "structuredClone",
+        "Object.fromEntries",
+        ".flatMap("
+      ]
+    },
+    "adapter/worker.mjs": {
+      "bytes": 3019,
+      "sha256": "92b349f0b816f7b942c7116ec140ef073012c2bb18689b4056b2da90864cbcab",
+      "literal_candidates": [
+        "Object.fromEntries",
+        "performance.now",
+        "crypto.",
+        "fetch("
+      ]
+    },
+    "ui/card-details.mjs": {
+      "bytes": 3503,
+      "sha256": "9aefb7b15fee519920690d4d9a69cb01d8dd6b0585c11f2290fdf929116bf804",
+      "literal_candidates": []
+    },
+    "ui/daily-hud.mjs": {
+      "bytes": 3727,
+      "sha256": "05ea4fe45a4c158addc10c24d7fd83f91e32e1461a1f339aea85b30fe39a34eb",
+      "literal_candidates": [
+        "performance.now",
+        "document.",
+        "window."
+      ]
+    },
+    "ui/icons.mjs": {
+      "bytes": 3405,
+      "sha256": "f8ff38c01e1497c2ea4a9352cd3b05869de7b7960934c5fa22d27f04dd565c44",
+      "literal_candidates": []
+    },
+    "ui/input.mjs": {
+      "bytes": 7463,
+      "sha256": "33934f54888f7aa5cfd15eae937bf928beae72d5e73ae208d2131f4741a2486e",
+      "literal_candidates": [
+        ".at(",
+        "requestAnimationFrame",
+        "document."
+      ]
+    },
+    "ui/item-icons.mjs": {
+      "bytes": 2730,
+      "sha256": "727def5890414292a11a1e44802c3978d8c231b6586e973e26bc4d0041809cd9",
+      "literal_candidates": []
+    },
+    "ui/main.mjs": {
+      "bytes": 11709,
+      "sha256": "d4b782a9ebb3a8fcf63f293cfd8414bb97b64ffd96daec78b3350e808137002c",
+      "literal_candidates": [
+        "Object.fromEntries",
+        "localStorage",
+        "document.",
+        "window."
+      ]
+    },
+    "ui/merchant.mjs": {
+      "bytes": 3034,
+      "sha256": "78bedc321c8a44eaddbcbbeb59c37aeb1483a756e857a633e4dc837483d842ff",
+      "literal_candidates": []
+    },
+    "ui/renderer.mjs": {
+      "bytes": 17682,
+      "sha256": "56afd662b23159b68ba1904ced69ba9e843438e157b596d6a9faadeb99a25b55",
+      "literal_candidates": [
+        "requestAnimationFrame"
+      ]
+    },
+    "ui/shop-view.mjs": {
+      "bytes": 10784,
+      "sha256": "c9941acedadb69974c9603c3955f59c2243c61754da3c67596dee8fa36861c41",
+      "literal_candidates": [
+        "requestAnimationFrame",
+        "document."
+      ]
+    },
+    "ui/strings.mjs": {
+      "bytes": 13187,
+      "sha256": "d8dac3c9873b0fe0608fb212dda285ca48ee0525771c8deba4926763eeb1eba0",
+      "literal_candidates": []
+    },
+    "ui/view.mjs": {
+      "bytes": 28063,
+      "sha256": "a83f38fd9fa41c5c02e8f478b23635dc327d110adf46ebeebe6d64454171f07b",
+      "literal_candidates": [
+        "requestAnimationFrame",
+        "document."
+      ]
+    }
+  },
+  "lowered": {
+    "target": "es2017",
+    "blocked": 30,
+    "example": "Big integer literals are not available in the configured target environment (\"es2017\")"
+  },
+  "minified_es2020_bytes": 169436,
+  "entry_modules": 19,
+  "scope": "Node VM, isolated combat only. Changing syntax target does not add missing host APIs. No engine, renderer, phone or real ads.",
+  "scenarios": [
+    {
+      "name": "free/wind-11",
+      "resume_at_120": false,
+      "operations": 82,
+      "auto_opened": 2,
+      "expected": "f6708a9a90497e2b19bba21b4286dad976a818944ddb8820c4049c228255f84d",
+      "actual": "f6708a9a90497e2b19bba21b4286dad976a818944ddb8820c4049c228255f84d"
+    },
+    {
+      "name": "free/wind-11",
+      "resume_at_120": true,
+      "operations": 82,
+      "auto_opened": 2,
+      "expected": "f6708a9a90497e2b19bba21b4286dad976a818944ddb8820c4049c228255f84d",
+      "actual": "f6708a9a90497e2b19bba21b4286dad976a818944ddb8820c4049c228255f84d"
+    },
+    {
+      "name": "upgrade/thunder-37",
+      "resume_at_120": false,
+      "operations": 119,
+      "auto_opened": 4,
+      "expected": "3699837d16a602ff7f16b46bbe3f9ba246f2a9e1190155a247fd3b0f011a7cdf",
+      "actual": "3699837d16a602ff7f16b46bbe3f9ba246f2a9e1190155a247fd3b0f011a7cdf"
+    },
+    {
+      "name": "upgrade/thunder-37",
+      "resume_at_120": true,
+      "operations": 119,
+      "auto_opened": 4,
+      "expected": "3699837d16a602ff7f16b46bbe3f9ba246f2a9e1190155a247fd3b0f011a7cdf",
+      "actual": "3699837d16a602ff7f16b46bbe3f9ba246f2a9e1190155a247fd3b0f011a7cdf"
+    }
+  ],
+  "missing_host_api": "ReferenceError: structuredClone is not defined",
+  "foreign_realm": "TypeError: JSON data objects must be plain objects",
+  "missing_bigint": "TypeError: BigInt is not a function"
+}

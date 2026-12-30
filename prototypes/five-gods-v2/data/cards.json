@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "pool_id": "five_gods_v2_h1",
+  "max_candidates": 3,
+  "max_selections": 2,
+  "allowed_lock_counts": [0, 1, 2],
+  "sources": [
+    "design/gdd/critical-cards-and-daily-shop.md:1",
+    "design/requirements.md:FR-80..82,FR-167,FR-169..170,FR-229..230",
+    "design/five-gods-combat-summary.md:十二张普攻强化卡",
+    "production/design/five-gods-v2/normal-attack-card-rules-proposal.md"
+  ],
+  "weight_policy": "Weights are required from the run configuration; this catalogue has no probability defaults.",
+  "cards": [
+    { "id": "wind_enlarge", "unit_type": "wind", "kind": "normal", "level": 1, "name": "风刃扩大", "requires": [] },
+    { "id": "wind_multi", "unit_type": "wind", "kind": "normal", "level": 1, "name": "多风刃", "requires": [] },
+    { "id": "wind_attack", "unit_type": "wind", "kind": "normal", "level": 1, "name": "风神攻击力提升", "requires": [] },
+    { "id": "thunder_5", "unit_type": "thunder", "kind": "normal", "level": 1, "name": "雷增传导·5敌", "requires": [] },
+    { "id": "thunder_7", "unit_type": "thunder", "kind": "normal", "level": 1, "name": "雷增传导·7敌", "requires": ["thunder_5"] },
+    { "id": "thunder_dual", "unit_type": "thunder", "kind": "normal", "level": 1, "name": "双雷电", "requires": [] },
+    { "id": "fire_speed", "unit_type": "fire", "kind": "normal", "level": 1, "name": "火普攻加速", "requires": [] },
+    { "id": "fire_dual", "unit_type": "fire", "kind": "normal", "level": 1, "name": "双火球", "requires": [] },
+    { "id": "fire_attack", "unit_type": "fire", "kind": "normal", "level": 1, "name": "火神攻击力提升", "requires": [] },
+    { "id": "ice_pierce", "unit_type": "ice", "kind": "normal", "level": 1, "name": "冰锥穿透", "requires": [] },
+    { "id": "ice_attack", "unit_type": "ice", "kind": "normal", "level": 1, "name": "冰神攻击力提升", "requires": [] },
+    { "id": "ice_dual", "unit_type": "ice", "kind": "normal", "level": 1, "name": "双冰锥", "requires": [] },
+    { "id": "wind_core_1", "unit_type": "wind", "kind": "core", "level": 1, "name": "学习持续龙卷", "requires": [] },
+    { "id": "wind_core_2", "unit_type": "wind", "kind": "core", "level": 2, "name": "强化持续龙卷", "requires": ["wind_core_1"] },
+    { "id": "thunder_core_1", "unit_type": "thunder", "kind": "core", "level": 1, "name": "学习同区天雷三击", "requires": [] },
+    { "id": "thunder_core_2", "unit_type": "thunder", "kind": "core", "level": 2, "name": "强化同区天雷三击", "requires": ["thunder_core_1"] },
+    { "id": "water_core_1", "unit_type": "water", "kind": "core", "level": 1, "name": "学习潮汐灵宠", "requires": [] },
+    { "id": "water_core_2", "unit_type": "water", "kind": "core", "level": 2, "name": "强化潮汐灵宠", "requires": ["water_core_1"] },
+    { "id": "fire_core_1", "unit_type": "fire", "kind": "core", "level": 1, "name": "学习火龙穿行", "requires": [] },
+    { "id": "fire_core_2", "unit_type": "fire", "kind": "core", "level": 2, "name": "强化火龙穿行", "requires": ["fire_core_1"] },
+    { "id": "ice_core_1", "unit_type": "ice", "kind": "core", "level": 1, "name": "学习带刺冰球／冰凤凰", "requires": [] },
+    { "id": "ice_core_2", "unit_type": "ice", "kind": "core", "level": 2, "name": "强化带刺冰球／冰凤凰", "requires": ["ice_core_1"] },
+    { "id": "team_critical", "unit_type": "team", "kind": "normal", "level": 1, "name": "会心", "requires": [] }
+  ]
+}

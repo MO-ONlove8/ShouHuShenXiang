@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "baseline": "g1_untrained_no_daily_items",
+  "sources": ["design/basic-enemy-roster.md", "design/elemental-enemy-roster.md", "design/boss-roster.md", "design/enemy-water-pet-combat.md", "production/design/five-gods-v2/water-pet-rules.md", "production/design/five-gods-v2/water-pet-behavior-proposal.md", "design/quick-specs/slower-battle-more-enemies-2026-12-14.md"],
+  "world": {"min_x": 0, "max_x": 100, "wall_y": 0, "max_y": 100},
+  "enemy_pet": {"claim_range": 4, "claim_capacity": 4, "melee_stop": 1.5, "melee_range": 2, "ranged_stop": 6, "ranged_range": 8, "projectile_speed": 80, "projectile_lifetime": 2},
+  "enemies": {
+    "marcher": {"hp": 96, "speed": 3.2, "wall_damage": 12, "interval": 2.7, "windup": 0.6, "pet_damage": 6, "boss": false, "ranged": false},
+    "tide_film": {"hp": 128, "speed": 2.56, "wall_damage": 14, "interval": 3.36, "windup": 0.7, "pet_damage": 6, "boss": false, "ranged": false},
+    "runner": {"hp": 72, "speed": 5.6, "wall_damage": 9, "interval": 2.16, "windup": 0.4, "pet_damage": 4, "boss": false, "ranged": false},
+    "thrower": {"hp": 128, "speed": 2.56, "wall_damage": 18, "interval": 3.84, "windup": 1, "pet_damage": 7, "boss": false, "ranged": true, "wall_stop": 35, "wall_range": 35, "projectile_speed": 80},
+    "bulwark": {"hp": 1800, "speed": 2.24, "wall_damage": 30, "interval": 3.84, "windup": 1, "boss": true, "ranged": false, "guard_duration": 6, "open_duration": 4, "guard_factor": 0.5},
+    "tempest": {"hp": 5000, "speed": 2, "boss": true, "ranged": true, "first_remote_distance": 50, "remote_duration": 4, "advance_duration": 6, "remote_shots": [1.5, 2, 2.5], "remote_damage": 25, "remote_range": 60, "projectile_speed": 80}
+  },
+  "pet": {"birth_wall_distance": 2, "speed": 18, "attack_range": 4, "windup": 0.25, "interval": 2.4, "lifetime": 20.4, "tail_duration": 3.6, "levels": {"1": {"hp": 60, "attack_factor": 0.6}, "2": {"hp": 75, "attack_factor": 0.75}}}
+}
