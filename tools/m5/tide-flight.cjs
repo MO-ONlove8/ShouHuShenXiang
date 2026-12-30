@@ -2,11 +2,12 @@
 // bearings in separate temporary offline sessions. Only the aim and cards
 // are fixtures. The actual controller, field, timeline and renderer advance.
 'use strict';
-const frost=process.env.M2_DELIVERY==='m5frost';
-process.env.M2_DELIVERY=frost?'m5frost':'m5tide';
+const crest=process.env.M2_DELIVERY==='m5crest';
+const frost=crest||process.env.M2_DELIVERY==='m5frost';
+process.env.M2_DELIVERY=crest?'m5crest':frost?'m5frost':'m5tide';
 const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict');
 const {run}=require('../m2/play.cjs');
-const out=path.resolve(__dirname,frost?'../../production/technical/frost-check':'../../production/technical/tide-check');
+const out=path.resolve(__dirname,crest?'../../production/technical/crest-check':frost?'../../production/technical/frost-check':'../../production/technical/tide-check');
 async function check(open,edge){
   const {p,f,errors}=await open(390,844,1);
   try{

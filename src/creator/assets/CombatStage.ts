@@ -134,7 +134,7 @@ export class CombatStage {
             }else if(e.kind==='pet-tide'){
                 // Only the first actual swing creates a tide. Capture the origin,
                 // never follow the pet as it changes target after the strike.
-                this.burst('reel_wave',e.center,t,.8,e.radius);
+                this.burst('reel_surge_back',e.center,t,1.05,e.radius);
                 // Brief droplets identify the targets that accepted the element.
                 // These are not extra damage events, including on a reaction.
                 for(const id of e.targetIds){
@@ -151,7 +151,7 @@ export class CombatStage {
                 const accent=cast?.role==='innate'&&(cast.god==='wind'||cast.god==='thunder');
                 if(accent){
                     const bolt=cast.god==='thunder';
-                    this.burst(bolt?'reel_focus':'reel_burst',u.position,t,bolt?.55:.5,1,u.boss?57:20,bolt?5:0);
+                    this.burst(bolt?'reel_focus':'reel_burst',u.position,t,bolt?.55:.65,1,u.boss?57:20,bolt?5:0);
                     this.emit(bolt?'reel_focus':'reel_gust',t,now);
                 }
                 if(!(e.hpLoss>0))continue;
@@ -159,7 +159,10 @@ export class CombatStage {
                 const p=u.position,lift=u.boss?57:20;
                 this.damage.show(this.x(p),this.y(p)-lift-21,Math.max(1,Math.round(e.hpLoss)),!!e.critical);
                 const key='reel_hit_'+e.element;
-                this.burst(this.art.sheets[key]?key:'hit'+element(e.element),p,t,.41,quiet?.72:e.critical?1.35:1,lift);
+                // The gale itself opens over the impact point. Adding a generic
+                // round hit here would make it look like the basic projectile.
+                if(!accent||cast.god!=='wind')
+                    this.burst(this.art.sheets[key]?key:'hit'+element(e.element),p,t,.41,quiet?.72:e.critical?1.35:1,lift);
                 if(!accent)this.sound.hit(e.element,!!e.critical,t,now,e.attackId);
             }else if(e.kind==='overload-explosion')this.burst('ignite',e.center,t,.34);
             else if(e.kind==='actor-event'){
@@ -410,9 +413,12 @@ export class CombatStage {
             this.effects[alive++]=e;
             if(now<e.at)continue;
             const frame=e.first+(now-e.at)/e.duration*(this.art.sheets[e.key].count-e.first);
-            if(e.key==='reel_wave'){
-                const s=e.size/75;
-                this.fx.draw(e.key,frame,this.x(e.pos),this.y(e.pos),3.14*s,(this.h-420)/100*s,0,quiet?.55:1);
+            if(e.key==='reel_surge_back'){
+                // One ring split at its equator. The rising far wall stays behind
+                // the actors. Only the low foreground breakers cross their feet.
+                const x=this.x(e.pos),y=this.y(e.pos),sx=e.size*3.14/38,sy=e.size*(this.h-420)/5100;
+                this.ground.draw(e.key,frame,x,y,sx,sy,0,quiet?.62:1);
+                this.fx.draw('reel_surge_front',frame,x,y,sx,sy,0,quiet?.55:.97);
                 continue;
             }
             this.fx.draw(e.key,frame,this.x(e.pos),this.y(e.pos)-e.lift,e.size,e.size,0,quiet?.55:1);

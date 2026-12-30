@@ -53,7 +53,7 @@ export function deityDetails(god:string,player:any):Details{
         case 'wind':return {role:'击退 · 聚怪',skills:[
             skill('风刃',b.interval_s,'风刃击中带有元素的敌人时，',
                 `可将元素扩散给附近 ${b.spread_targets} 名敌人。`,true),
-            skill('突风弹',s.cooldown_s,'击退目标，使其远离城墙。',
+            skill('疾风横扫',s.cooldown_s,'扇出疾风，将目标推离城墙。',
                 '受到元素扩散的敌人也会被推开。'),
             skill('持续龙卷',c.cooldown_s,`缓慢吸引最多 ${c.target_limit} 名敌人靠近风眼，`,
                 `每 ${c.tick_interval_s} 秒对内圈敌人造成伤害。`)

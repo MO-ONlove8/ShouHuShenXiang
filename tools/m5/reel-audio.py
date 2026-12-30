@@ -21,34 +21,42 @@ SR = 48000
 GODS = ('wind', 'water', 'fire', 'thunder', 'ice')
 
 
+def phoenix(mix):
+    """Carve the answering chirps and the long rising call out of two original Sound takes."""
+    import wave
+    def sound(name):
+        with wave.open(str(ROOT / 'production/art/crest-2026-12-30' / (name+'.wav')), 'rb') as stream:
+            assert stream.getparams()[:3] == (2, 2, SR)
+            return np.frombuffer(stream.readframes(stream.getnframes()),'<i2').reshape(-1,2)/32768
+    long, short = sound('soar'), sound('trill')
+    # Keep the large bird's breath and uneven throat vibrations. Time the
+    # rise, break, then the final glide against the unfurling of the wings.
+    t=np.arange(round(SR*1.98))/SR
+    def curved(start, rate):
+        frame=start*SR+np.cumsum(rate)
+        idx=np.minimum(frame.astype(int),len(long)-2)
+        k=np.minimum(1.,frame-idx)[:,None]
+        return (1.-k)*long[idx]+k*long[idx+1]
+    phases=[0,.1,.185,.26,.315,.42,.55,.65,.88,1.06,1.17,1.28,1.42,1.64,1.98]
+    rate=np.interp(t,phases,[1.21,1.32,1.61,1.68,1.74,1.83,1.79,1.71,1.67,1.63,1.55,1.59,1.76,1.64,1.47])
+    breath=np.interp(t,phases,[0,.06,.35,.96,1,.89,.8,.75,.64,.61,.62,.58,.53,.45,0])
+    upper=curved(.17,rate)
+    body=curved(.098,rate*.501+np.sin(7*t)*.011)
+    voice=(upper+.24*body)*breath[:,None]
+    mix.clips['soar']=(voice,0,.073,len(t)/SR)
+    mix.clips['trill']=(short,0,.08,len(short)/SR)
+
+
 def frozen_voices(mix):
-    """A two-sided avian call and irregular ice fractures. No dragon samples."""
+    """Seed the existing ice fragment kit independently of the phoenix recording."""
     rng = np.random.default_rng(9065)
     tau = 2 * np.pi
     t = np.arange(round(SR*1.43))/SR
-
-    def drift(scale):
-        knots = np.arange(0, t[-1]+scale, scale)
-        return np.interp(t, knots, rng.standard_normal(len(knots)))
-
-    # Each side of the syrinx has its own pressure and roughness. The short
-    # answering reed gives the cry a broken edge without a piercing sine tone.
-    hz = np.interp(t, [0,.043,.092,.14,.28,.33,.44,.55,.77,1.,1.13,1.29,1.43],
-                      [738,1083,1641,1718,1524,1498,1395,1324,1234,915,771,630,461])
-    breath = np.interp(t,[0,.04,.098,.24,.33,.42,.57,.76,.95,1.14,1.27,1.43],
-                         [0,.42,.71,.84,.75,.78,.71,.62,.47,.31,.12,0])
-    beat = tau*np.cumsum(9 + 9*t + 2.1*drift(.082))/SR
-    flutter = (.025+.025*t)*np.sin(beat) + .012*np.sin(2.26*beat)
-    pressure = breath*(1+(.1+.17*t)*np.sin(beat+.55)+.12*drift(.014))
-    first = tau*np.cumsum(hz*(1+flutter+.011*drift(.008)+.022*drift(.0013)))/SR
-    second = tau*np.cumsum(hz*(.72+.019*t+.015*np.sin(beat-.6)+.054*drift(.001)))/SR
-    rasp = np.sin(first + .036*np.sin(second))
-    rasp += (.09+.055*breath)*np.sin(2*first+.7)+.057*np.sin(3*first+.3)
-    rasp += (.055+.09*breath)*np.sin(second) + .072*np.sin(second*2)
-    air = mix.eq(rng.standard_normal((len(t),2)),850,5500)
-    bird = (rasp*pressure)[:,None] + air*(.84*breath**.65)[:,None]
-    mix.clips['avian'] = (bird,0,0,len(t)/SR)
-
+    # Consume the exact historical noise prefix so regenerating the small
+    # orb leaves its audio sample byte-identical to the previous build.
+    for step in (.082,.014,.008,.0013):
+        rng.standard_normal(len(np.arange(0,t[-1]+step,step)))
+    rng.standard_normal((len(t),2))
     # Non-harmonic shards with short, differently damped modes. Seeded panning
     # and delayed secondary splinters stay inside one bounded playback voice.
     def shards(name,length,scatter,count,base):
@@ -173,13 +181,17 @@ def parts():
     # Anchor the call after the opening wingbeat. Separate admission groups
     # let the phoenix and dragon sound on the same beat. The smaller orb never calls.
     frozen_voices(mix)
+    phoenix(mix)
     yield render('wing', [
-        ((.055,'flap',-22,1.43,-.16,490,7200),{}),
-        ((.051,'plume',-27,1.,.02,1100,9000),dict(send=-15,width=.9)),
-        ((.156,'avian',-22,.93,0,360,5400),dict(send=-11,air=-2.8,tail=.18)),
-        ((.762,'flap',-26,1.85,.23,880,6100),{}),
-        ((.980,'plume',-29,.80,-.24,1250,8500),dict(send=-13,width=.9)),
-    ],0,1.88,-19.7,'phoenix',7,1.05,duck=2.9)
+        ((.115,'flap',-26,1.04,-.18,250,4100),dict(send=-18)),
+        ((.095,'plume',-31,.88,.17,1200,9200),dict(send=-13)),
+        ((.116,'trill',-21,.505,.12,820,6200),dict(width=.32,send=-11)),
+        ((.203,'trill',-29,.335,-.19,540,4700),dict(send=-14)),
+        ((.368,'soar',-20.5,1.02,0,275,5600),dict(send=-10,width=.58,tail=.22,air=-2.2)),
+        ((1.29,'plume',-30,.86,-.19,680,8000),dict(send=-11)),
+        ((1.27,'trill',-26,.53,.17,840,6800),dict(send=-11)),
+        ((.97,'flap',-30,1.19,.21,220,6300),dict(send=-14)),
+    ],0,2.47,-21.,'phoenix',7,1.05,duck=2.9)
     yield render('orb', [
         ((.020,'rime',-21,1.03,.02,450,7200),dict(send=-16)),
         ((.081,'flap',-25,1.97,0,480,6100),{}),
@@ -224,15 +236,25 @@ def main():
     mode.add_argument('--check', action='store_true')
     parser.add_argument('--ice-only', action='store_true',
                         help='Limit changed and verified clips to the phoenix and ice orb')
+    parser.add_argument('--phoenix-only',action='store_true',
+                        help='Only rebuild the large bird and its audio bank entry')
+    parser.add_argument('--preview',type=Path,help='Write the uncompressed, mastered phoenix to a new WAV')
     args = parser.parse_args()
     bank = json.loads(BANK.read_text(encoding='utf8'))
-    if args.write and not args.ice_only:
+    if args.write and not (args.ice_only or args.phoenix_only):
         bank['clips']['bless'].update(group='bless',priority=5,gap=.48)
     assert bank['clips']['bless']['group']=='bless'
     total = 0
     for key, pcm, config, target in parts():
         if args.ice_only and key not in ('reel_wing', 'reel_orb'):
             continue
+        if args.phoenix_only and key!='reel_wing':
+            continue
+        if args.preview and key=='reel_wing':
+            import wave
+            with args.preview.open('xb') as out, wave.open(out,'wb') as w:
+                w.setparams((2,2,SR,0,'NONE','not compressed'))
+                w.writeframes(np.rint(pcm*32767).astype('<i2').tobytes())
         path = RES / 'sfx' / (key+'.mp3')
         if args.write:
             ffmpeg('-y','-f','f32le','-ar',str(SR),'-ac','2','-i','pipe:0',
@@ -266,6 +288,8 @@ def main():
         'counter': {'impact':.38},
         'impact': {'skill':.22},
     }.items():
+        if args.phoenix_only and key != 'phoenix':
+            continue
         if args.ice_only and key not in ('phoenix', 'ice_orb'):
             continue
         if args.write:

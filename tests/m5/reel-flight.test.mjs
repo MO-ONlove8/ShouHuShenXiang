@@ -64,6 +64,66 @@ test('dual attacks split into distinct arcs and finish at their own enemies',()=
     assert.ok(Math.abs(d[2]-(28+3.14*70))<.01);
     assert.ok(Math.abs(c[3]-d[3])<.01);
 });
+// The moving leading edge is the contact point of a 152 x 124 wind fan.
+function fan(slot=3,quiet=false){
+    const {view,frames,field,sounds}=fixture();
+    const a={id:'fan',kind:'gust',bornAt:0,position:{x:50,y:0}};
+    const target={lifeSegmentId:'alive',position:{x:50,y:80}};
+    const actors=new Map([['enemy',target]]);
+    field.set(a.id,{speed:160,lock:{originalId:'enemy',lifeSegmentId:'alive'}});
+    view.launch(a.id,slot,'wind',0,'caster',true);
+    const at=(t,live=true)=>{
+        frames.length=0;
+        a.position.y=160*t;
+        view.sync({now:t,projectiles:live?[a]:[],zones:[],roster:{units:[]}},field,actors);
+        view.draw(t,844,quiet);
+        return frames.slice();
+    };
+    return {view,at,target,sounds,frames};
+}
+test('wind innate unfolds one sweeping crest with no basic projectile or straight ribbon',()=>{
+    const {at}=fan();
+    const samples=Array.from({length:15},(_,i)=>{
+        const frames=at(.5*i/14);
+        assert.deepEqual(frames.map(f=>f[0]),['reel_gust']);
+        return frames[0];
+    });
+    const start=samples[0],middle=samples[7],end=samples.at(-1);
+    assert.equal(start[1],0);assert.equal(end[1],13);
+    assert.ok(start[4]<middle[4]&&middle[4]<end[4]&&end[4]>=.95);
+    assert.ok(Math.abs(middle[2]-(start[2]+end[2])/2)>6);
+    assert.ok(Math.abs(end[2]-185)<1e-6&&Math.abs(end[3]-(544-4.24*80-20))<1e-6);
+    for(let i=1;i<samples.length;i++){
+        assert.ok(samples[i][3]<samples[i-1][3]);
+        assert.ok(samples[i][1]>=samples[i-1][1]);
+    }
+});
+test('wind from either row clears all portraits, including diagonal and quiet casts',()=>{
+    for(const slot of [0,6,7,13])for(const quiet of [false,true]){
+        const {at,target}=fan(slot,quiet);
+        target.position={x:slot%7?0:100,y:1};
+        for(const t of [0,.02,.05,.1,.15,.2]){
+            const [[key,frame,x,y,sx,sy,degrees,opacity]]=at(t);
+            const angle=degrees*Math.PI/180;
+            assert.equal(key,'reel_gust');
+            assert.ok(Number.isFinite(x)&&Number.isFinite(frame));
+            const bottom=y+76*sx*Math.abs(Math.sin(angle))+96*sy*Math.cos(angle);
+            assert.ok(bottom<=844-155-21,'crest overlapped the roster');
+            assert.ok(slot%7?degrees>0:degrees<0);
+            if(quiet)assert.ok(opacity<.8);
+        }
+    }
+});
+test('wind cancels on lost lock and repeated samples never rewind or issue a second cue',()=>{
+    const {at,frames,sounds,view,target}=fan();
+    at(.35);frames.length=0;view.draw(.375,844,false);
+    const held=frames.slice();
+    assert.deepEqual(at(.35),held);
+    target.lifeSegmentId='revived';
+    assert.deepEqual(at(.4),[]);
+    assert.deepEqual(at(.41,false),[]);
+    assert.deepEqual(sounds,[['gust',.35]]);
+});
 test('removing a zone at its final strike keeps the third transient once and clears on reset',()=>{
     const {render,sounds,view,frames}=fixture();
     const z={kind:'thunder',id:'storm',center:{x:50,y:35},strikeTimes:[.4,.9,1.4]};

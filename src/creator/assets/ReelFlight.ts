@@ -5,7 +5,8 @@ import type {BattleSound} from './BattleSound';
 type Point={x:number;y:number};
 type Projectile={id:string;kind:string;bornAt:number;position:Point;facing?:Point;direction?:Point};
 type Flight={slot:number;god:string;at:number;source:string;split:number;stamp:number;
-    shot?:Projectile;target?:Point;iceLaunch?:Point;pierceOrigin?:Point;lift:number;speed:number;span:number;led:boolean};
+    shot?:Projectile;target?:Point;iceLaunch?:Point;pierceOrigin?:Point;lift:number;speed:number;span:number;led:boolean;
+    sweep?:number};
 type Storm={id:string;center:Point;strikeTimes:number[];next:number};
 type Ray={id:string;kind:string;bornAt:number;endAt:number;origin:Point;direction:Point;speed:number;halfWidth:number};
 type Carrier=Ray&{charged:boolean;stamp:number;exiting:boolean};
@@ -168,13 +169,17 @@ export class ReelFlight {
         }
         for(const f of this.flying.values()){
             const a=f.shot!,age=Math.max(0,now-a.bornAt);
-            const gust=a.kind==='gust',god=gust?'wind':f.god;
+            if(a.kind==='gust'){
+                this.sweepWind(f,age,h,ground,unit,quiet);
+                continue;
+            }
+            const god=f.god;
             const sx=handX(f.slot,god),sy=handY(f.slot,h,god);
             const facing=a.direction??a.facing;
             const vx=facing?.x??0,vy=facing?.y??1;
             const px=28+3.14*(a.position.x+dt*f.speed*vx),py=ground-(a.position.y+dt*f.speed*vy)*unit;
             if(!heads[god])continue;
-            const frame=quiet?0:age*30%6,scale=gust?1.55:1;
+            const frame=quiet?0:age*30%6,scale=1;
             let x=px,y=py-f.lift,dx=vx*3.14,dy=-vy*unit;
             if(f.target){
                 const ex=28+3.14*f.target.x,ey=ground-f.target.y*unit-f.lift;
@@ -216,11 +221,32 @@ export class ReelFlight {
                 for(let j=0;j<3;j++)this.ribbon(god,j,frame,x-(2-j)*part*dx,y-(2-j)*part*dy,part*dx,part*dy,scale,quiet);
             }
             const angle=-Math.atan2(dy,dx)*deg;
-            if(gust)this.shots.draw('reel_gust',quiet?3:age*24%8,x,y,1,1,angle-90,quiet?.72:1);
-            else this.shots.draw(heads[god],frame,x,y,scale,scale,angle);
+            this.shots.draw(heads[god],frame,x,y,scale,scale,angle);
         }
         this.shots.end();this.sky.end();if(this.boon!==this.shots)this.boon.end();
         return quiet?0:dim;
+    }
+    // The fan already contains the three advancing fronts and loose leaves.
+    // Read the existing lock and time to impact; the wind never picks a target.
+    private sweepWind(f:Flight,age:number,h:number,ground:number,unit:number,quiet:boolean):void{
+        if(!f.target)return;
+        const p=f.sweep=Math.max(f.sweep??0,clamp(age/f.span));
+        const front=seatY(f.slot%7,h);
+        const sx=handX(f.slot,'wind'),sy=front-53;
+        const dx=28+3.14*f.target.x-sx,up=sy-ground+f.target.y*unit+f.lift;
+        // A shallow bow towards centre field opens the fan away from the bezel.
+        // Both ends stay fixed. Rotate the crest along the tangent of that bow.
+        const bend=quiet?0:(sx<195?1:-1)*Math.min(24,up*.055);
+        const x=sx+dx*p+4*bend*p*(1-p),y=sy-up*p;
+        const angle=Math.atan2(dx+4*bend*(1-2*p),up);
+        const t=clamp(p/.8),open=t*t*(3-2*t);
+        const width=.34+(quiet?.50:.70)*open,depth=.17+(quiet?.50:.77)*open;
+        // The 152 by 124 sheet pivots at (76,28). Even on a short oblique
+        // cast, the lower corner must clear all seven portrait tops.
+        const reach=76*width*Math.abs(Math.sin(angle))+96*depth*Math.cos(angle);
+        const fit=Math.min(1,(front-22-y)/reach);
+        const frame=quiet?7:Math.min(13,Math.floor(14*p));
+        this.shots.draw('reel_gust',frame,x,y,width*fit,depth*fit,-angle*deg,quiet?.65:1);
     }
     private ribbon(god:string,index:number,frame:number,x:number,y:number,dx:number,dy:number,size:number,quiet:boolean):void{
         const length=Math.hypot(dx,dy);

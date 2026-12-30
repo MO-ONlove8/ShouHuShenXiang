@@ -2,6 +2,12 @@
 
 竖屏五神守城游戏。召唤神灵，合成同神同阶的角色，在战斗中选择强化，守住城墙和神像。
 
+## 风刃潮汐
+
+风神小技「疾风横扫」挥出扇形风刃，接触目标后散开。水宠首击在身后升起浪墙，近处的浪花从脚边卷过。冰凤凰使用新制作的短呼和长鸣，冰球和火龙沿用原声。
+
+[美术与音效制作说明](production/art/crest-2026-12-30/README.md)
+
 ## 五神图鉴
 
 在培养列表点头像，可以查看神灵的定位、攻击力、暴击率和三类技能。水神的增益改用阵位左上角的小水滴提示。冰锥普攻沿原方向贯穿后方一名敌人，获得穿透牌后增加到两名。冰凤凰、冰球和火龙各自播放独立声音。
@@ -54,7 +60,7 @@
 
 ```powershell
 node --test --test-concurrency=2 tests/t2/*.test.mjs tests/m2/*.test.mjs tests/m3/*.test.mjs tests/m4/*.test.mjs tests/m5/*.test.mjs
-$env:M2_DELIVERY = 'm5frost'
+$env:M2_DELIVERY = 'm5crest'
 node tools/m2/build.mjs web-mobile
 node tools/m2/offline.cjs
 node tools/m2/offline.cjs --check
@@ -79,6 +85,7 @@ node tools/m5/reel-special.cjs --check
 node tools/m5/reel-cards.cjs --check
 node tools/m5/trio-vfx.cjs --check
 node tools/m5/tide-vfx.cjs --check
+node tools/m5/surge-vfx.cjs --check
 ```
 
-运行时包使用本地账户，不包含平台登录凭据。离线试玩文件由构建命令生成到 production/technical/m5frost-2026-12-30。通过素材检查后，如需实际写回图集与音频，可在对应脚本中使用 --write 选项。
+运行时包使用本地账户，不包含平台登录凭据。离线试玩文件由构建命令生成到 production/technical/m5crest-2026-12-30。通过素材检查后，如需实际写回图集与音频，可在对应脚本中使用 --write 选项。

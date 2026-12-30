@@ -6,10 +6,11 @@
 'use strict';
 const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
 const previous=process.argv.includes('--previous');
-const frost=process.env.M2_DELIVERY==='m5frost';
-process.env.M2_DELIVERY=frost?'m5frost':previous?'m5trio':'m5tide';
+const crest=process.env.M2_DELIVERY==='m5crest';
+const frost=crest||process.env.M2_DELIVERY==='m5frost';
+process.env.M2_DELIVERY=crest?'m5crest':frost?'m5frost':previous?'m5trio':'m5tide';
 const {run}=require('../m2/play.cjs');
-const out=path.resolve(__dirname,frost?'../../production/technical/frost-check':'../../production/technical/tide-check');
+const out=path.resolve(__dirname,crest?'../../production/technical/crest-check':frost?'../../production/technical/frost-check':'../../production/technical/tide-check');
 const cases=[
   {seed:7,god:'fire',grant:{90:'wind',180:'water'},end:380},
   {seed:20,god:'ice',grant:{},end:200}
@@ -26,12 +27,12 @@ async function play(open,spec){
     },spec);
     await p.touchscreen.tap(190,690);
     await f.waitForFunction(()=>inspectM2.b.frame.phase==='battle'&&inspectM2.b.sound.music.playing);
-    await f.evaluate(({seed,grant,end,frost})=>{
+    await f.evaluate(({seed,grant,end,frost,crest})=>{
       const {b}=inspectM2,battle=b.engine.battle,session=battle.session;
       const d=window.audit={seed,shots:{},sounds:[],plays:[],boosts:[],attacks:[],tides:[],waves:[],oldWaves:0,
         innate:[],hits:[],boostMismatch:[]};
       const pieces=b.hud.slots[0].unit.constructor.prototype,put=pieces.put;
-      const observed=new Set(['reel_gust','reel_burst','reel_focus','reel_bless','reel_wave','reel_claw','reel_wind','reel_tide']);
+      const observed=new Set(['reel_gust','reel_burst','reel_focus','reel_bless','reel_wave','reel_surge_front','reel_surge_back','reel_claw','reel_wind','reel_tide']);
       const active=[];
       pieces.put=function(k,...args){
         put.call(this,k,...args);
@@ -83,7 +84,7 @@ async function play(open,spec){
           const pet=b.frame.pets[0];
           if(pet&&!d.pet)d.pet={id:pet.id,t:pet.bornAt};
           const shot=(name)=>{if(d.shots[name])return;d.shots[name]={now,active:[...active]};return name;};
-          const visible=k=>active.find(v=>v.k==='reel_'+k);
+          const visible=k=>active.find(v=>v.k==='reel_'+(crest&&k==='wave'?'surge_front':k));
           for(const badge of active.filter(v=>v.k==='reel_bless')){
             const target=d.boosts.find(b=>Math.abs(badge.x-(frost?21.5:37.5)-52.5*(b.slot%7))<1&&
               Math.abs(badge.y-((frost?676:685)+46*Math.floor(b.slot/7)))<1&&b.t<=now+1e-7&&b.expires>=now-1e-7);
@@ -101,7 +102,7 @@ async function play(open,spec){
         }
         return {step};
       };
-    },{...spec,frost});
+    },{...spec,frost,crest});
     for(let step=0;step<spec.end;){
       const stop=await f.evaluate(()=>window.advanceTide());
       step=stop.step;
@@ -124,16 +125,18 @@ function verify(d){
     assert.ok(d.pet&&d.attacks.length>=2,'need a pet that landed two hits');
     assert.equal(d.oldWaves,0,'old birth tide is still visible');
     assert.ok(d.pet.t<=d.shots.birth.now&&d.shots.birth.now<d.attacks[0].t);
-    assert.ok(!seen('birth','wave').length);
+    assert.ok(!seen('birth',crest?'surge_front':'wave').length);
     assert.equal(d.tides.length,1,'one tide for this pet');
     const t=d.tides[0];
     assert.equal(t.petId,d.pet.id);assert.equal(t.at,d.attacks[0].t);assert.equal(t.radius,12);
     assert.ok(Array.isArray(t.targetIds)&&new Set(t.targetIds).size===t.targetIds.length);
     assert.ok(d.waves.length>1&&d.shots.wave);
     for(const w of d.waves){
-      assert.ok(w.now>=t.at-1e-7&&w.now<t.at+1,'wave outside first contact');
+      assert.ok(w.now>=t.at-1e-7&&w.now<t.at+(crest?1.05:1),'wave outside first contact');
       assert.ok(Math.abs(w.x-28-3.14*t.center.x)<.1&&Math.abs(w.y-544+4.24*t.center.y)<.1,'wave drift');
-      assert.ok(Math.abs(75*w.sx-3.14*t.radius)<.1&&Math.abs(75*w.sy-4.24*t.radius)<.1,'radius mismatch');
+      // Compare the projected footprint, not the old sheet's circular UV radius.
+      const rx=crest?38:75,ry=crest?51:75;
+      assert.ok(Math.abs(rx*w.sx-3.14*t.radius)<.1&&Math.abs(ry*w.sy-4.24*t.radius)<.1,'radius mismatch');
     }
     const audible=k=>d.sounds.filter(a=>a.k===k).map(a=>a.t);
     assert.deepEqual(audible('reel_tide'),[t.at]);

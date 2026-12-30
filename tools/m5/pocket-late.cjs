@@ -10,14 +10,15 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
 const {chromium}=require('playwright');
-const frost=process.env.M2_DELIVERY==='m5frost';
+const crest=process.env.M2_DELIVERY==='m5crest';
+const frost=crest||process.env.M2_DELIVERY==='m5frost';
 const tide=frost||process.env.M2_DELIVERY==='m5tide';
 const trio=tide||process.env.M2_DELIVERY==='m5trio';
 const reel=trio||process.env.M2_DELIVERY==='m5reel';
-process.env.M2_DELIVERY=frost?'m5frost':tide?'m5tide':trio?'m5trio':reel?'m5reel':'m5pocket';
+process.env.M2_DELIVERY=crest?'m5crest':frost?'m5frost':tide?'m5tide':trio?'m5trio':reel?'m5reel':'m5pocket';
 const {directory,demo}=require('../m2/delivery.cjs');
 const file=pathToFileURL(path.join(directory,demo)).href;
-const qa=path.resolve(__dirname,frost?'../../production/technical/frost-check':tide?'../../production/technical/tide-check':trio?'../../production/technical/trio-check':reel?'../../production/technical/reel-check':'../../production/ui/pocket-court-2026-12-30/check');
+const qa=path.resolve(__dirname,crest?'../../production/technical/crest-check':frost?'../../production/technical/frost-check':tide?'../../production/technical/tide-check':trio?'../../production/technical/trio-check':reel?'../../production/technical/reel-check':'../../production/ui/pocket-court-2026-12-30/check');
 fs.mkdirSync(qa,{recursive:true});
 const source=fs.readFileSync(path.resolve(__dirname,'../../tests/m3/campaign-smoke.mjs'),'utf8');
 const policy=source.slice(source.indexOf('const priority='),source.indexOf('if(import.meta.main)'))

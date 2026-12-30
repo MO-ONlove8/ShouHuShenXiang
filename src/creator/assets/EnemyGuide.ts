@@ -8,7 +8,7 @@ export const enemyGuide:Record<string,{name:string;kind:string;hint:string;detai
     runner:{
         name:'疾跑者',kind:'基础',hint:'跑得快血少，早拦截',
         detail:'能赶过前排的行军者，贴墙后攻击也快。',
-        tip:'风神的突风弹能把它推离城墙。'
+        tip:'风神的疾风横扫能把它推离城墙。'
     },
     thrower:{
         name:'投掷者',kind:'基础',hint:'能从远处投掷攻墙',
@@ -18,12 +18,12 @@ export const enemyGuide:Record<string,{name:string;kind:string;hint:string;detai
     charger:{
         name:'冲撞者',kind:'基础',hint:'靠近城墙冲刺一次',
         detail:'冲刺前会短暂停步，冲完后恢复步行。',
-        tip:'突风弹能打断冲刺，潮汐灵宠也能引开它。'
+        tip:'疾风横扫能打断冲刺，潮汐灵宠也能引开它。'
     },
     striker:{
         name:'蓄击者',kind:'基础',hint:'击退可打断蓄力重击',
         detail:'出手慢，重击一旦落下就会重创城墙。',
-        tip:'风神的突风弹和持续龙卷都能打断蓄力。'
+        tip:'风神的疾风横扫和持续龙卷都能打断蓄力。'
     },
     weaver:{
         name:'游移者',kind:'基础',hint:'侧身左右交替跳',

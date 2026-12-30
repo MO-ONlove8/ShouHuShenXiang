@@ -1,12 +1,13 @@
 // Exercise the installed offline file through actual Creator touches. Temporary profile only.
-const frost=process.env.M2_DELIVERY==='m5frost';
+const crest=process.env.M2_DELIVERY==='m5crest';
+const frost=crest||process.env.M2_DELIVERY==='m5frost';
 const tide=frost||process.env.M2_DELIVERY==='m5tide';
 const trio=tide||process.env.M2_DELIVERY==='m5trio';
 const reel=trio||process.env.M2_DELIVERY==='m5reel';
-process.env.M2_DELIVERY=frost?'m5frost':tide?'m5tide':trio?'m5trio':reel?'m5reel':'m5pocket';
+process.env.M2_DELIVERY=crest?'m5crest':frost?'m5frost':tide?'m5tide':trio?'m5trio':reel?'m5reel':'m5pocket';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {run}=require('../m2/play.cjs');
-const out=path.resolve(__dirname,frost?'../../production/technical/frost-check':tide?'../../production/technical/tide-check':trio?'../../production/technical/trio-check':reel?'../../production/technical/reel-check':'../../production/ui/pocket-court-2026-12-30/check');
+const out=path.resolve(__dirname,crest?'../../production/technical/crest-check':frost?'../../production/technical/frost-check':tide?'../../production/technical/tide-check':trio?'../../production/technical/trio-check':reel?'../../production/technical/reel-check':'../../production/ui/pocket-court-2026-12-30/check');
 fs.mkdirSync(out,{recursive:true});
 const results=[];
 run(async open=>{

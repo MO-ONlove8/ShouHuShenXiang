@@ -6,12 +6,13 @@
 // Pass criteria: every assertion holds, ten portraits retained, no web traffic.
 'use strict';
 const previous=process.argv.includes('--previous');
-process.env.M2_DELIVERY=previous?'m5tide':'m5frost';
+const crest=process.env.M2_DELIVERY==='m5crest';
+process.env.M2_DELIVERY=crest?'m5crest':previous?'m5tide':'m5frost';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {run}=require('../m2/play.cjs');
-const out=path.resolve(__dirname,'../../production/technical/frost-check');
+const out=path.resolve(__dirname,crest?'../../production/technical/crest-check':'../../production/technical/frost-check');
 const heroes=[
-  ['wind','风神','风刃','突风弹','持续龙卷'],
+  ['wind','风神','风刃',crest?'疾风横扫':'突风弹','持续龙卷'],
   ['thunder','雷神','连锁闪电','集中雷击','天雷三击'],
   ['water','水神','水弹','水之祝福','潮汐灵宠'],
   ['fire','火神','火种','穿透火束','火龙穿行'],
