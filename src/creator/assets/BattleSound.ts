@@ -3,7 +3,7 @@ import { StageArt, layer } from './StageArt';
 import { VoiceBudget } from './VoiceBudget';
 import type { Cue } from './Rehearsal';
 
-const core:Record<string,string>={wind:'reel_vortex',water:'birth',fire:'reel_roar',ice:'reel_wing',thunder:'reel_storm'};
+const core:Record<string,string>={wind:'reel_vortex',water:'birth',fire:'reel_roar',thunder:'reel_storm'};
 const innate:Record<string,string>={water:'bless',fire:'beam',ice:'reel_frost'};
 const lift:Record<string,string>={wind:'reel_lift_wind',fire:'reel_lift_fire',ice:'reel_lift_ice',thunder:'reel_lift_thunder'};
 const bolts=['reel_bolt0','reel_bolt1','reel_bolt2'];
@@ -24,6 +24,10 @@ export class BattleSound {
     private readonly nextImpact:Record<string,number>=Object.create(null);
     private readonly dragons=new Map<string,number>();
     private readonly accent:Cue={id:0,t:0,kind:''};
+    // Preserve the phoenix call even if a dragon starts in this same simulation
+    // update. Both voices still pass through the four-channel budget.
+    private readonly bird:Cue={id:0,t:0,kind:'core',sound:'reel_wing'};
+    private pendingBird=false;
     private dip=0;
     private dipAt=0;
     private candidate?:Cue;
@@ -114,7 +118,7 @@ export class BattleSound {
             this.scheduleBatch();
         }
         this.channels.fill(undefined);
-        this.candidate=undefined;this.best=-1;
+        this.candidate=undefined;this.best=-1;this.pendingBird=false;
         this.dip=0;
         if(this.budget)this.music.volume=this.budget.bank.music;
         this.budget?.reset();
@@ -122,6 +126,7 @@ export class BattleSound {
     /** Called on run changes. Pauses close channels but preserve airborne dragons. */
     resetAttacks():void{
         this.dragons.clear();
+        this.pendingBird=false;
         for(const k in this.nextImpact)this.nextImpact[k]=0;
     }
     // One reusable candidate per simulation update. No sound is reserved until flush().
@@ -134,8 +139,15 @@ export class BattleSound {
         cue.sound=sound;cue.kind=kind;cue.t=t;
         this.candidate=cue;
     }
-    /** Example: launch(e.god,e.role,e.at,now,e.id) on an actual ability-start. */
-    launch(god:string,role:string,t:number,now:number,id?:string):void{
+    /** Use the actual cast form, e.g. launch('ice','core',t,now,id,ray.kind). */
+    launch(god:string,role:string,t:number,now:number,id?:string,carrier?:string):void{
+        if(role==='core'&&god==='ice'){
+            if(carrier==='ice_ball')this.offer('reel_orb','core',t,now);
+            if(carrier==='phoenix'&&this.enabled&&this.sources.reel_wing){
+                this.bird.t=t;this.pendingBird=true;
+            }
+            return;
+        }
         if(role==='core'&&god==='fire'&&id){
             for(const [key,at] of this.dragons)if(t-at>5)this.dragons.delete(key);
             this.dragons.set(id,t);
@@ -182,16 +194,20 @@ export class BattleSound {
     }
     /** Example: flush(now) immediately after scanning this update's events. Never queue losers. */
     flush(now:number):void{
-        const e=this.candidate;
-        this.candidate=undefined;this.best=-1;
+        const e=this.candidate,bird=this.pendingBird;
+        this.candidate=undefined;this.best=-1;this.pendingBird=false;
         if(!this.enabled||!this.budget)return;
-        if(!e?.sound){this.duck(now,0);return;}
+        const depth=bird?this.admit(this.bird,now):0;
+        this.duck(now,Math.max(depth,e?this.admit(e,now):0));
+    }
+    private admit(e:Cue,now:number):number{
+        if(!this.budget||!e.sound)return 0;
         const slot=this.budget.take(e.sound,e.t,now-e.t,e.kind);
-        if(slot<0){this.duck(now,0);return;}
+        if(slot<0)return 0;
         const clip=this.budget.bank.clips[e.sound];
         if(clip.group==='impact')this.nextImpact[e.kind]=((this.nextImpact[e.kind]??0)+1)%7;
-        this.duck(now,clip.duck_db??0);
         this.play(slot,e);
+        return clip.duck_db??0;
     }
     private play(slot:number,e:Cue):void{
         const s=this.sources[e.sound!];

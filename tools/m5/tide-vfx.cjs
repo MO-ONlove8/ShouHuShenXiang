@@ -10,7 +10,7 @@ const strips={
     focus:[0,192,224,8,16,156,184,78,143],   // 5 lock-on frames, then 11 discharge frames
     gust:[448,192,192,8,8,120,120,60,38],    // looping, pointing up
     burst:[640,128,128,12,12,108,108,54,54], // wind pressure at impact
-    bless:[768,128,160,12,24,84,104,42,75],  // center on the receiving god
+    bless:[768,64,72,1,1,14,16,7,8],       // one small corner badge
     wave:[1088,192,192,8,16,180,180,90,90]   // crest reaches radius 75 at the pet's feet
 };
 const width=1536,height=1472;
@@ -184,35 +184,18 @@ function bake({width,height,strips}){
         }
         star(0,0,29*(1-t));pop();
     }
-    function bless(i){
-        const t=i/24,bob=sin(t*T*2),gain=clamp((24-i)/5)*clamp((i+1)/4);
-        push(0,0,0,gain);
-        glow(0,9,34,'#037aff',.48,19);
-        oval(0,12,27,9,'#27ffff',1.6);
-        for(let j=0;j<2;j++){
-            const p=path(v=>polar(28-(1-v)*9,v*4.9+j*PI+t*T,0,12-v*38,.28));
-            ribbon(p,5,'#087df1');ribbon(p,3,'#39fafa');ribbon(p,1.6,'#faffff');
-        }
-        for(let j=0;j<12;j++){
-            const v=frac(rand(j)+t*2),x=(j%2?1:-1)*(14+10*rand(j)+4*sin(j+7*v));
-            push(x,12-56*v,0,sin(v*PI));
-            if(j%3)star(0,0,3.6+1.5*rand(j),'#c5fcff');
-            else{oval(0,0,3,3,'#1972e0');oval(0,0,2.6,2.6,'#85ffff',1);oval(-.6,-1,1,.8,'#fff');}
-            pop();
-        }
-        push(0,-22-16*ease(i/6)-2*bob);
-        glow(0,0,26,'#0062ee',.91);glow(0,0,16,'#62ffff',.78);
-        const drop=[[0,-24],[-12,-9],[-15,1],[-12,10],[-7,14],[0,16],[7,14],[12,10],[15,1],[12,-9],[0,-24]];
-        stroke(drop,gradient(-24,40,'#a6ffff','#00b6fc','#1150bc','#15dbff'));
-        stroke(drop,'#0f518e',3.4);stroke(drop,'#beffff',1.6);
-        for(const y of [6,-3]){
-            push(0,y-1.8*bob);
-            const chevron=[[-10,0],[0,-8],[10,0],[10,6],[0,-1],[-10,6],[-10,0]];
-            stroke(chevron,'#17498c',2.6);
-            stroke(chevron,gradient(-7,13,'#fffde0','#ffe75e','#f9a52b'));
-            stroke(chevron.slice(0,3),'#ffffff',1.5);pop();
-        }
-        star(-11,-9,6,'#fffee1');star(12,5,4.5);pop();pop();
+    // A static enamel drop. The dark rim separates it from both the unit
+    // and its seat. The arrow still reads when hue perception is reduced.
+    function bless(){
+        c.beginPath();c.moveTo(0,-6.75);
+        c.bezierCurveTo(-1,-5.5,-5.7,-1.4,-5.7,1.25);
+        c.bezierCurveTo(-5.7,8.35,5.7,8.35,5.7,1.25);
+        c.bezierCurveTo(5.7,-1.4,1,-5.5,0,-6.75);c.closePath();
+        c.lineJoin='round';c.lineWidth=2.1;c.strokeStyle='#052542';c.stroke();
+        c.fillStyle=gradient(-6,13,'#68fffd','#149fdf','#045ab4');c.fill();
+        c.lineWidth=.85;c.strokeStyle='#acffff';c.stroke();
+        stroke([[0,3.55],[0,-2.1]],'#fffad1',1.75);
+        stroke([[-2.5,.35],[0,-2.3],[2.5,.35]],'#fffad1',1.75);
     }
     function wave(i){
         const t=i/16,r=8+67*ease(t*1.45);

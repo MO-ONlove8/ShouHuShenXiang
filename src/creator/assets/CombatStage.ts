@@ -120,22 +120,17 @@ export class CombatStage {
             }
             if(e.action!=='combat')continue;
             if(e.kind==='ability-start'){
+                let carrier:string|undefined;
                 this.hud.cast(e.sourceId,t,e.role==='core');
                 if(e.role==='body'||(e.role==='innate'&&e.god==='wind')){
                     const source=frame.roster.units.find((u:any)=>u.id===e.sourceId);
                     if(source&&e.god==='thunder'&&e.role==='body')this.arcs.start(e.id,source.slot,this.h,t);
-                    else if(source)this.flight.launch(e.id,source.slot,e.god,t,e.sourceId,e.role==='innate');
+                    else if(source)this.flight.launch(e.id,source.slot,e.god,t,e.sourceId,e.role==='innate',
+                        e.god==='ice'?battle.abilities.instances.get(e.id)?.iceLaunch:undefined);
                 }else if(e.role==='core'&&(e.god==='fire'||e.god==='ice')){
-                    this.flight.carrier(battle.field.get(e.id));
-                }else if(e.role==='innate'&&e.god==='water'){
-                    const units=frame.roster.units,source=units.find((u:any)=>u.id===e.sourceId);
-                    const cast=battle.abilities.instances.get(e.id);
-                    if(source&&cast?.receivers)for(const id of cast.receivers){
-                        const target=units.find((u:any)=>u.id===id);
-                        if(target?.buff)this.flight.bless(id,source.slot,target.slot,t,target.buff.expiresAt);
-                    }
+                    carrier=this.flight.carrier(battle.field.get(e.id))?.kind;
                 }
-                this.sound.launch(e.god,e.role,t,now,e.id);
+                this.sound.launch(e.god,e.role,t,now,e.id,carrier);
             }else if(e.kind==='pet-tide'){
                 // Only the first actual swing creates a tide. Capture the origin,
                 // never follow the pet as it changes target after the strike.

@@ -61,6 +61,7 @@ function validateHost() {
 function tune(data, spec) {
     const {config,playerConfig}=data;
     playerConfig.learned_core_windup_s=spec.learned_core_windup_s;
+    playerConfig.gods.ice.body.base_pierce_targets=spec.ice_base_pierce_targets;
     // Live first-contact tide and outer wind capture. T1 retains the original tables.
     playerConfig.gods.water.core.tide_radius_u=spec.pet_tide_radius_u;
     data.runtimeConfig.engineering.converge_pet_contacts=true;

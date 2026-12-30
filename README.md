@@ -2,6 +2,12 @@
 
 竖屏五神守城游戏。召唤神灵，合成同神同阶的角色，在战斗中选择强化，守住城墙和神像。
 
+## 五神图鉴
+
+在培养列表点头像，可以查看神灵的定位、攻击力、暴击率和三类技能。水神的增益改用阵位左上角的小水滴提示。冰锥普攻沿原方向贯穿后方一名敌人，获得穿透牌后增加到两名。冰凤凰、冰球和火龙各自播放独立声音。
+
+[冰锥穿透规则](design/quick-specs/ice-line-2026-12-30.md) · [培养页神灵详情](design/ux/training-details.md)
+
 ## 潮汐聚风
 
 火龙与冰凤凰从顶部或两侧飞出画面，尾焰和羽翼持续到完全离屏。雷神集中雷击、风神突风弹和水神队友增益各有独立的施放反馈。水宠首次有效爪击触发一圈水元素附着，龙卷扩大吸附范围，在原有伤害圈外慢慢聚拢敌人。
@@ -48,7 +54,7 @@
 
 ```powershell
 node --test --test-concurrency=2 tests/t2/*.test.mjs tests/m2/*.test.mjs tests/m3/*.test.mjs tests/m4/*.test.mjs tests/m5/*.test.mjs
-$env:M2_DELIVERY = 'm5tide'
+$env:M2_DELIVERY = 'm5frost'
 node tools/m2/build.mjs web-mobile
 node tools/m2/offline.cjs
 node tools/m2/offline.cjs --check
@@ -75,4 +81,4 @@ node tools/m5/trio-vfx.cjs --check
 node tools/m5/tide-vfx.cjs --check
 ```
 
-运行时包使用本地账户，不包含平台登录凭据。离线试玩文件由构建命令生成到 production/technical/m5tide-2026-12-30。通过素材检查后，如需实际写回图集与音频，可在对应脚本中使用 --write 选项。
+运行时包使用本地账户，不包含平台登录凭据。离线试玩文件由构建命令生成到 production/technical/m5frost-2026-12-30。通过素材检查后，如需实际写回图集与音频，可在对应脚本中使用 --write 选项。

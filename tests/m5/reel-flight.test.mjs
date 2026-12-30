@@ -121,17 +121,44 @@ test('a short outward shot that already crossed between samples still flies off 
     assert.ok(Math.abs(frames[0][2]-(28-3*3.14))<1e-5);
     render(4);assert.deepEqual(frames,[]);
 });
-test('the water blessing stays with the two chosen heroes and clears on removal and expiry',()=>{
+test('water boost uses only a small seat-corner mark even during the first frame and refresh',()=>{
     const {view,frames}=fixture();
-    const show=(now,units)=>{
+    const show=(now,units,quiet=true)=>{
         frames.length=0;
         view.sync({now,roster:{units},projectiles:[],zones:[]},new Map(),new Map());
-        view.draw(now,844,true);
-        return frames.filter(a=>a[0]==='reel_bless').map(a=>a[2]);
+        view.draw(now,844,quiet);
+        assert.ok(frames.every(a=>a[0]==='reel_bless'&&a[4]===1&&a[5]===1));
+        return frames.map(a=>[a[2],a[3]]);
     };
-    const team=[{id:'A',slot:0},{id:'B',slot:9},{id:'C',slot:4}];
-    view.bless('A',4,0,10,12.4);view.bless('B',4,9,10,12.4);
-    assert.deepEqual(show(10.5,team),[37.5,142.5]);
-    assert.deepEqual(show(12.2,team.slice(1)),[142.5]);
-    assert.deepEqual(show(12.4,team),[]);
+    const team=[{id:'A',slot:0,buff:{expiresAt:12.4}},{id:'B',slot:9,buff:{expiresAt:12.4}},{id:'C',slot:4}];
+    assert.deepEqual(show(10.1,team,false),[[21.5,676],[126.5,722]]);
+    team[0].buff.expiresAt=12.7;
+    assert.deepEqual(show(10.5,team),[[21.5,676],[126.5,722]]);
+    assert.deepEqual(show(12.2,team.slice(1)),[[126.5,722]]);
+    const merged=[{id:'joined',slot:9,buff:{expiresAt:12.7}},team[2]];
+    assert.deepEqual(show(12.4,merged),[[126.5,722]]);
+    view.reset();
+    assert.deepEqual(show(12.5,merged),[[126.5,722]]);
+    assert.deepEqual(show(12.7,merged),[]);
+});
+test('ice keeps its incoming tangent, height and full trail when the field changes to piercing',()=>{
+    const {render,view,frames,field}=fixture();
+    const len=Math.hypot(10,40),direction={x:10/len,y:40/len},contact={x:60,y:40};
+    const lock={originalId:'enemy',lifeSegmentId:'first'};
+    const shot={id:'cone',bornAt:0,kind:'ice',position:contact,facing:direction};
+    view.launch(shot.id,3,'ice',0,'A',false,{x:50,y:0});
+    field.set(shot.id,{speed:100,lock});
+    // Align the target and source ray. The height is the victim's center, not its feet.
+    const actors=new Map([['enemy',{position:contact,lifeSegmentId:'first'}]]);
+    view.sync({now:.4,projectiles:[shot],zones:[],roster:{units:[]}},field,actors);
+    view.draw(.4,844,false);
+    const a=frames.find(([key])=>key==='reel_head_ice');
+    field.set(shot.id,{speed:100,origin:contact});
+    const continuation={...shot,kind:'ice_continuation',bornAt:.4,direction};
+    const [b]=render(.4,[continuation]);
+    assert.ok(Math.abs(b[6]-a[6])<1e-6);
+    assert.deepEqual(b.slice(2,4),a.slice(2,4));
+    assert.equal(frames.filter(([k])=>k!=='reel_head_ice').length,3);
+    const [c]=render(.45,[continuation]);
+    assert.ok(c[2]>b[2]&&c[3]<b[3]);
 });

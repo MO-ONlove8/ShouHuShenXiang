@@ -30,10 +30,20 @@ module.exports=function targeted(file,source){
     }
     if(file==='core/projectiles.mjs'){
         // The first hit is final. A continuation must start inside the closed battlefield.
+        replace('continueIce({projectileId, time: at, speed, halfWidth})',
+            'continueIce({projectileId, time: at, speed, halfWidth, iceLaunch, pierceLimit = 1})');
         const line='item.direction = facing(item.lastIncoming, item.facing); item.origin = {...item.lastContact.point};';
         replace(line,`const {x,y}=item.lastContact.point,b=this.#bounds;
     if(x<b.minX || x>b.maxX || y<b.minY || y>b.maxY)return {accepted:false,reason:'outside_battlefield'};
-    `+line);
+    if (!Number.isSafeInteger(pierceLimit) || pierceLimit < 1) throw new RangeError('Invalid ice pierce limit');
+    // At a moving interception pure pursuit can end tangent to the victim's
+    // march toward the wall. Extend the ray through the impact from the
+    // original firing position instead. Keep the old fallback for T1 replays.
+    item.direction = facing(iceLaunch ? subtract(item.lastContact.point, iceLaunch) : item.lastIncoming, item.facing);
+    if (iceLaunch) item.facing = item.direction;
+    item.origin = {...item.lastContact.point};`);
+        replace("item.kind = 'ice_continuation'; item.maxHits = 1;",
+            "item.kind = 'ice_continuation'; item.maxHits = pierceLimit;");
     }
     if(file==='core/daily-effects.mjs'){
         replace("!item.implemented || !['A02','A08']", "!item.implemented || !['A01','A02','A03','A08']");
@@ -162,7 +172,18 @@ module.exports=function targeted(file,source){
     const count = !split ? 1 : distinct ? Math.min(ranked.length, split.projectiles) : split.projectiles;
     const multi = count > 1;`);
         replace('this._tracking(instance, target, origin, spec.speed_u_s, unit.god);',
-            'this._tracking(instance, ranked[distinct ? index : 0], origin, spec.speed_u_s, unit.god);');
+            `// Ice piercing, 2026-12-30. Freeze the origin and card increment
+      // per projectile. A later merge or upgrade must not redirect a shot.
+      if (unit.god === 'ice' && spec.base_pierce_targets > 0) {
+        instance.iceLaunch = origin;
+        instance.pierceLimit = spec.base_pierce_targets +
+          (instance.piercing ? this.config.normal_cards.ice_pierce.additional_targets : 0);
+        instance.piercing = true;
+      }
+      this._tracking(instance, ranked[distinct ? index : 0], origin, spec.speed_u_s, unit.god);`);
+        replace('speed: this.config.gods.ice.body.speed_u_s, halfWidth: this.config.normal_cards.ice_pierce.half_width_u});',
+            `speed: this.config.gods.ice.body.speed_u_s, halfWidth: this.config.normal_cards.ice_pierce.half_width_u,
+        iceLaunch: instance.iceLaunch, pierceLimit: instance.pierceLimit});`);
         replace('    const target = this._first(unit);','    const target = unit.god===\'ice\' ? this._nearest(unit,false)[0] : this._first(unit);');
     }
     return source;

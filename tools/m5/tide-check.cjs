@@ -6,9 +6,10 @@
 'use strict';
 const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
 const previous=process.argv.includes('--previous');
-process.env.M2_DELIVERY=previous?'m5trio':'m5tide';
+const frost=process.env.M2_DELIVERY==='m5frost';
+process.env.M2_DELIVERY=frost?'m5frost':previous?'m5trio':'m5tide';
 const {run}=require('../m2/play.cjs');
-const out=path.resolve(__dirname,'../../production/technical/tide-check');
+const out=path.resolve(__dirname,frost?'../../production/technical/frost-check':'../../production/technical/tide-check');
 const cases=[
   {seed:7,god:'fire',grant:{90:'wind',180:'water'},end:380},
   {seed:20,god:'ice',grant:{},end:200}
@@ -25,7 +26,7 @@ async function play(open,spec){
     },spec);
     await p.touchscreen.tap(190,690);
     await f.waitForFunction(()=>inspectM2.b.frame.phase==='battle'&&inspectM2.b.sound.music.playing);
-    await f.evaluate(({seed,grant,end})=>{
+    await f.evaluate(({seed,grant,end,frost})=>{
       const {b}=inspectM2,battle=b.engine.battle,session=battle.session;
       const d=window.audit={seed,shots:{},sounds:[],plays:[],boosts:[],attacks:[],tides:[],waves:[],oldWaves:0,
         innate:[],hits:[],boostMismatch:[]};
@@ -84,8 +85,8 @@ async function play(open,spec){
           const shot=(name)=>{if(d.shots[name])return;d.shots[name]={now,active:[...active]};return name;};
           const visible=k=>active.find(v=>v.k==='reel_'+k);
           for(const badge of active.filter(v=>v.k==='reel_bless')){
-            const target=d.boosts.find(b=>Math.abs(badge.x-37.5-52.5*(b.slot%7))<1&&
-              Math.abs(badge.y-(685+46*Math.floor(b.slot/7)))<1&&b.t<=now+1e-7&&b.expires>=now-1e-7);
+            const target=d.boosts.find(b=>Math.abs(badge.x-(frost?21.5:37.5)-52.5*(b.slot%7))<1&&
+              Math.abs(badge.y-((frost?676:685)+46*Math.floor(b.slot/7)))<1&&b.t<=now+1e-7&&b.expires>=now-1e-7);
             if(!target)d.boostMismatch.push({now,badge});
           }
           if(visible('tide'))d.oldWaves++;
@@ -100,7 +101,7 @@ async function play(open,spec){
         }
         return {step};
       };
-    },spec);
+    },{...spec,frost});
     for(let step=0;step<spec.end;){
       const stop=await f.evaluate(()=>window.advanceTide());
       step=stop.step;
@@ -145,7 +146,7 @@ function verify(d){
     assert.equal(recipients.length,2);
     const marks=seen('bless','bless');
     assert.equal(marks.length,2);
-    for(const {slot} of recipients)assert.ok(marks.some(m=>Math.abs(m.x-(37.5+52.5*(slot%7)))<1));
+    for(const {slot} of recipients)assert.ok(marks.some(m=>Math.abs(m.x-((frost?21.5:37.5)+52.5*(slot%7)))<1));
     for(const k of ['reel_tide','reel_claw','reel_gust','bless'])heard(k);
   }else{
     assert.ok(seen('warning','focus').length&&seen('strike','focus').length,'missing warning or strike');

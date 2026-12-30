@@ -4,6 +4,18 @@ import assert from 'node:assert/strict';
 import {VoiceBudget} from '../../src/creator/assets/VoiceBudget.ts';
 import bank from '../../src/creator/assets/resources/audio_bank.json' with {type:'json'};
 
+test('ice phoenix, small orb and fire dragon retain different voices at simultaneous release',()=>{
+    const budget=new VoiceBudget(bank);
+    const dragon=budget.take('reel_roar',1,0,'core');
+    const bird=budget.take('reel_wing',1,0,'core');
+    assert.ok(bird>=0&&dragon>=0&&bird!==dragon);
+    assert.equal(budget.take('reel_wing',1.1,0,'core'),-1);
+    assert.equal(budget.take('reel_orb',1.1,0,'core'),-1);
+    assert.ok(budget.take('reel_orb',1.8,0,'core')>=0);
+    assert.equal(bank.clips.reel_orb.group,'ice_orb');
+    assert.equal(bank.clips.reel_wing.group,'phoenix');
+});
+
 test('a point-blank first claw can play the tide just after the summon sound',()=>{
     const budget=new VoiceBudget(bank);
     assert.ok(budget.take('birth',1,0)>=0);

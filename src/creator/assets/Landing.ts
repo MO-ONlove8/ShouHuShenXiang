@@ -1,9 +1,9 @@
-import {Node,Color,Label,Graphics} from 'cc';
+import {Node,Color,Label,Graphics,UITransform} from 'cc';
 import {Piece,layer,StageArt} from './StageArt';
 import {box,label,panel,plate} from './StageHud';
 import {gods,names} from './PlayHud';
 import {HomeSkirmish} from './HomeSkirmish';
-import {homeWords as t} from './HomeWords';
+import {homeWords as t,deityDetails} from './HomeWords';
 import {text} from './Copy';
 import {stageInfo} from './CombatCore';
 import type {LocalGame} from './LocalGame';
@@ -26,7 +26,7 @@ function inlay(g:Graphics,x:number,y:number,half:number,len:number,color=gold):v
 }
 type Action=()=>void;
 type Target={x:number;y:number;w:number;h:number;action:Action};
-type Modal=''|'energy'|'energyTest'|'records'|'chest'|'help'|'sidebar';
+type Modal=''|'energy'|'energyTest'|'records'|'chest'|'help'|'sidebar'|'deity';
 type Sidebar=ReturnType<LocalGame['sidebar']>;
 
 /** A presentation-only cold start layer. Entering never invokes the lobby's fight action. */
@@ -92,6 +92,8 @@ export class Landing {
     private focus=-1;
     private training=false;
     private modal:Modal='';
+    private deityIndex=0;
+    private portraitButton?:Target;
     private historyPage=0;
     private recordButton?:Target;
     private sidebarButton?:Target;
@@ -122,6 +124,7 @@ export class Landing {
     private clear():void{
         if(this.page){this.page.active=false;this.page.destroy();this.page=undefined;}
         this.controls=[];this.startButton=undefined;this.recordButton=undefined;this.sidebarButton=undefined;
+        this.portraitButton=undefined;
         this.notice=undefined;this.demo=undefined;this.countdown=undefined;
     }
     show(frame:any,h:number,quiet:boolean,headerOffset=0,large=false):void{
@@ -190,6 +193,7 @@ export class Landing {
     private open(m:Modal):void{
         const restore=this.modal==='records'&&!m;
         const restoreSidebar=this.modal==='sidebar'&&!m;
+        const restorePortrait=this.modal==='deity'&&!m;
         if(m==='sidebar'||restoreSidebar){this.returned();this.jumpFailed=false;}
         if(m==='records')this.historyPage=0;
         this.modal=m;this.focus=-1;this.message='';
@@ -197,6 +201,7 @@ export class Landing {
         this.render();
         if(restore&&this.recordButton){this.focus=this.controls.indexOf(this.recordButton);this.highlight();}
         if(restoreSidebar&&this.sidebarButton){this.focus=this.controls.indexOf(this.sidebarButton);this.highlight();}
+        if(restorePortrait&&this.portraitButton){this.focus=this.controls.indexOf(this.portraitButton);this.highlight();}
     }
     private tab(training:boolean):void{this.training=training;this.open('');}
     accountSwitched():void{
@@ -315,7 +320,7 @@ export class Landing {
         this.image('record',347,95+shift,.76);
         const hint=!this.game.viewOnly&&p.balance<config.training.cost
             ?(p.pendingCount?t.claimToTrain:t.earnToTrain):t.next;
-        this.text(195,120+shift,this.large?15:14,this.game.warning||this.message||hint,this.message?gold:mint);
+        this.text(195,120+shift,this.large?15:14,this.game.warning||this.message||t.inspectHint(hint),this.message?gold:mint);
         for(let i=0;i<5;i++){
             const key=gods[i],y=184+shift+i*gap,n=p.counts[key],fav=p.preference===key;
             const atk=config.rules.base_attack+n*config.training.attack_step;
@@ -325,7 +330,9 @@ export class Landing {
             const width=Math.min(53,ht*.72),scale=width/88;
             box(this.g,50-width*.47,y-width*.47,width*.94,width*.94,width*.47,wash[i]);
             box(this.g,18,y-ht*.29,3,ht*.58,1.5,element[i]);
-            this.image('hero_'+key,50,y,scale);
+            if(this.art.sheets['hero_'+key])this.image('hero_'+key,50,y,scale);
+            this.target(50,y,56,56,()=>{this.deityIndex=i;this.open('deity');});
+            if(this.deityIndex===i)this.portraitButton=this.controls[this.controls.length-1];
             inlay(this.g,138,y-dy,23,14,element[i]);
             this.text(138,y-dy,this.large?18:16,names[i],element[i],element[i]);
             this.text(138,y,this.large?15:14,t.strength(atk,atk+config.training.attack_step),ink,ink);
@@ -344,7 +351,87 @@ export class Landing {
                 this.feedback(result,names[i]+' · '+t.trained);
             },p.balance>=config.training.cost);
         }
+        const lens=panel(this.page!,'Inspect');
+        for(let i=0;i<gods.length;i++){
+            const y=201+shift+i*gap;
+            // Filled rings and a solid handle stay legible on the smallest canvas.
+            box(lens,59,y-9,18,18,9,'#13243f');
+            lens.fillColor=new Color().fromHEX('#ffeca6');
+            lens.moveTo(68,-y-1.2);lens.lineTo(69.8,-y+.6);
+            lens.lineTo(74,-y-3.9);lens.lineTo(72.2,-y-5.7);lens.close();lens.fill();
+            lens.circle(66.5,-y+1.5,4.9);lens.fill();
+            lens.fillColor=new Color().fromHEX('#13243f');
+            lens.circle(66.5,-y+1.5,2.6);lens.fill();
+        }
         this.target(347,96+shift,48,46,()=>this.open('help'));
+    }
+
+    private skillGlyph(index:number,x:number,y:number):void{
+        const g=this.g;
+        g.strokeColor=new Color().fromHEX('#ffefa7');g.lineWidth=2.25;
+        if(index===0){
+            g.moveTo(x-6,-y-6);g.lineTo(x+6,-y+6);
+            g.moveTo(x,-y+6);g.lineTo(x+6,-y+6);g.lineTo(x+6,-y);
+            g.moveTo(x-6,-y-1);g.lineTo(x-6,-y-6);g.lineTo(x-1,-y-6);
+        }else if(index===1){
+            g.moveTo(x,-y+7);g.lineTo(x+2,-y+2);g.lineTo(x+7,-y);g.lineTo(x+2,-y-2);
+            g.lineTo(x,-y-7);g.lineTo(x-2,-y-2);g.lineTo(x-7,-y);g.lineTo(x-2,-y+2);g.close();
+        }else{
+            g.roundRect(x-4,-y-4,9,11,1.5);
+            g.moveTo(x-7,-y+4);g.lineTo(x-7,-y-7);g.lineTo(x+2,-y-7);
+            g.circle(x+.5,-y+1.5,1);
+        }
+        g.stroke();
+    }
+    // Training details never issue a game command. Background targets have
+    // already been dropped by dialog(), including in read-only sessions.
+    private deity(y:number):void{
+        const i=this.deityIndex,key=gods[i],top=y-292;
+        const {config,playerConfig}=this.game.engine.data;
+        const n=this.game.profile.counts[key],c=playerConfig.critical;
+        const atk=config.rules.base_attack+n*config.training.attack_step;
+        const crit=Math.min(c.training_cap_bp,c.base_bp+n*c.training_step_bp);
+        const info=deityDetails(key,playerConfig);
+        const close=()=>this.open('');
+        plate(this.g,13,top,364,584,'panel',18);
+        inlay(this.g,195,top+28,55,34);
+        this.text(195,top+28,this.large?23:21,t.deityTitle,gold);
+        this.closeSeal(348,top+29);this.target(348,top+29,50,50,close);
+
+        const hero='hero_'+key;
+        box(this.g,38,top+56,112,112,56,'#eac179');
+        box(this.g,40,top+58,108,108,54,ink);
+        box(this.g,43,top+61,102,102,51,wash[i]);
+        if(this.art.sheets[hero])this.image(hero,94,top+110,1.2);
+        else this.text(94,top+111,23,names[i],ink,ink);
+        this.text(258,top+73,this.large?29:27,names[i],gold);
+        this.text(258,top+103,this.large?17:16,info.role,mint);
+        box(this.g,162,top+120,192,44,10,'#0b1930');
+        box(this.g,257,top+126,1,32,.5,'#456080');
+        this.text(210,top+132,this.large?14:13,t.attack,'#c7d9ec');
+        this.text(305,top+132,this.large?14:13,t.critical,'#c7d9ec');
+        this.text(210,top+152,this.large?18:17,Number.isFinite(atk)?String(atk):t.unknown,gold);
+        this.text(305,top+152,this.large?18:17,Number.isFinite(crit)?(crit/100).toFixed(2)+'%':t.unknown,gold);
+
+        info.skills.forEach((skill,j)=>{
+            const row=top+179+104*j;
+            plate(this.g,27,row,336,96,'paper',12);
+            box(this.g,39,row+10,88,26,8,element[i]);
+            this.skillGlyph(j,52,row+23);
+            this.text(91,row+23,this.large?14:13,t.skillTypes[j],white,white);
+            this.text(183,row+23,this.large?18:17,skill.name,ink,ink);
+            this.text(298,row+23,this.large?14:13,skill.timing,'#664325','#664325');
+            box(this.g,42,row+42,306,1,0,'#d8bc8e');
+            skill.lines.forEach((line,k)=>{
+                const body=this.text(43,row+57+21*k,this.large?16:15,line,'#28334b','#28334b');
+                body.node.getComponent(UITransform)!.setAnchorPoint(0,.5);
+                body.horizontalAlign=Label.HorizontalAlign.LEFT;
+            });
+        });
+        this.text(195,y+211,this.large?15:14,t.skillHint,mint);
+        plate(this.g,117,y+230,156,46,'primary',12);
+        this.text(195,y+252,this.large?19:17,t.back,brown,'#ffeca6');
+        this.target(195,y+253,156,50,close);
     }
 
     private feedback(response:any,message:string):void{
@@ -439,6 +526,7 @@ export class Landing {
         this.controls=[];this.g=panel(this.page!,'Dialog');
         box(this.g,0,0,390,this.h,0,'#070c25bf');
         if(this.modal==='records'){this.records(y);return;}
+        if(this.modal==='deity'){this.deity(y);return;}
         plate(this.g,24,y-145,342,292,'panel',18);
         inlay(this.g,195,y-83,7,94,'#bf955b');
         box(this.g,192.5,y-85.5,5,5,2.5,gold);

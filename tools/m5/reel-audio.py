@@ -2,6 +2,7 @@
 
 Python 3, NumPy and ffmpeg. Run with --write to rebuild the reel_* samples and
 their bank entries, or --check to verify the bank, durations and decoded peaks.
+Add --ice-only to regenerate or audition just the phoenix and orb.
 """
 import argparse
 import importlib.util
@@ -18,6 +19,54 @@ BANK = RES / 'audio_bank.json'
 REEL = ROOT / 'production/art/pocket-reel-2026-12-30/work'
 SR = 48000
 GODS = ('wind', 'water', 'fire', 'thunder', 'ice')
+
+
+def frozen_voices(mix):
+    """A two-sided avian call and irregular ice fractures. No dragon samples."""
+    rng = np.random.default_rng(9065)
+    tau = 2 * np.pi
+    t = np.arange(round(SR*1.43))/SR
+
+    def drift(scale):
+        knots = np.arange(0, t[-1]+scale, scale)
+        return np.interp(t, knots, rng.standard_normal(len(knots)))
+
+    # Each side of the syrinx has its own pressure and roughness. The short
+    # answering reed gives the cry a broken edge without a piercing sine tone.
+    hz = np.interp(t, [0,.043,.092,.14,.28,.33,.44,.55,.77,1.,1.13,1.29,1.43],
+                      [738,1083,1641,1718,1524,1498,1395,1324,1234,915,771,630,461])
+    breath = np.interp(t,[0,.04,.098,.24,.33,.42,.57,.76,.95,1.14,1.27,1.43],
+                         [0,.42,.71,.84,.75,.78,.71,.62,.47,.31,.12,0])
+    beat = tau*np.cumsum(9 + 9*t + 2.1*drift(.082))/SR
+    flutter = (.025+.025*t)*np.sin(beat) + .012*np.sin(2.26*beat)
+    pressure = breath*(1+(.1+.17*t)*np.sin(beat+.55)+.12*drift(.014))
+    first = tau*np.cumsum(hz*(1+flutter+.011*drift(.008)+.022*drift(.0013)))/SR
+    second = tau*np.cumsum(hz*(.72+.019*t+.015*np.sin(beat-.6)+.054*drift(.001)))/SR
+    rasp = np.sin(first + .036*np.sin(second))
+    rasp += (.09+.055*breath)*np.sin(2*first+.7)+.057*np.sin(3*first+.3)
+    rasp += (.055+.09*breath)*np.sin(second) + .072*np.sin(second*2)
+    air = mix.eq(rng.standard_normal((len(t),2)),850,5500)
+    bird = (rasp*pressure)[:,None] + air*(.84*breath**.65)[:,None]
+    mix.clips['avian'] = (bird,0,0,len(t)/SR)
+
+    # Non-harmonic shards with short, differently damped modes. Seeded panning
+    # and delayed secondary splinters stay inside one bounded playback voice.
+    def shards(name,length,scatter,count,base):
+        y = np.zeros((round(SR*length),2))
+        for i in range(count):
+            start = 0 if i == 0 else round(rng.uniform(.008, scatter)*SR)
+            x = t[:min(len(y)-start,round(SR*.38))]
+            f = base*(1 if i==0 else rng.uniform(.75,1.82))
+            pan = rng.uniform(-.45,.45)
+            modes = np.zeros(len(x))
+            for j,ratio in enumerate((1.,1.73,2.87,4.32)):
+                ring = np.exp(-x*(14+9*j)*rng.uniform(.66,1.5))
+                modes += .65**j * ring*np.sin(tau*f*ratio*x + .5*np.exp(-x*205))
+            env = (1-np.exp(-x*3100))*(1 if i==0 else rng.uniform(.18,.46))
+            y[start:start+len(x)] += (modes*env)[:,None]*np.sqrt([1-pan,1+pan])
+        mix.clips[name] = (y,0,0,length)
+    shards('plume',.82,.54,20,1450)
+    shards('rime',.54,.205,12,1120)
 
 
 def parts():
@@ -121,6 +170,22 @@ def parts():
         assert layers
         yield render('offer_'+key,layers,start,length,level_db,'interface',7,.08)
 
+    # Anchor the call after the opening wingbeat. Separate admission groups
+    # let the phoenix and dragon sound on the same beat. The smaller orb never calls.
+    frozen_voices(mix)
+    yield render('wing', [
+        ((.055,'flap',-22,1.43,-.16,490,7200),{}),
+        ((.051,'plume',-27,1.,.02,1100,9000),dict(send=-15,width=.9)),
+        ((.156,'avian',-22,.93,0,360,5400),dict(send=-11,air=-2.8,tail=.18)),
+        ((.762,'flap',-26,1.85,.23,880,6100),{}),
+        ((.980,'plume',-29,.80,-.24,1250,8500),dict(send=-13,width=.9)),
+    ],0,1.88,-19.7,'phoenix',7,1.05,duck=2.9)
+    yield render('orb', [
+        ((.020,'rime',-21,1.03,.02,450,7200),dict(send=-16)),
+        ((.081,'flap',-25,1.97,0,480,6100),{}),
+        ((.057,'chips',-24,1.93,-.12,940,9600),{}),
+    ],0,.65,-20.4,'ice_orb',5,.48,duck=1.3)
+
     # The new skills share the reel's own transient kit. Match each material
     # to its action: rushing air, breaking water, crystal wings and ground ice.
     skills={
@@ -129,7 +194,6 @@ def parts():
         'vortex':[(0,'swish',-22,.82),(.08,'swell',-22,1.03),(.19,'flap',-21,.73),(.42,'swish',-24,.70),(.77,'flap',-24,1.07)],
         'tide':[(0,'snap',-20,.85),(.04,'boom',-23,1.2),(.10,'chips',-20,.69),(.32,'flap',-22,.84),(.44,'ring',-26,1.29)],
         'claw':[(0,'swish',-24,1.38),(.038,'slap',-20,1.36),(.081,'chips',-24,1.45)],
-        'wing':[(0,'edge',-22,.91),(.07,'wing',-22,1.42),(.15,'ring',-24,1.12),(.41,'chips',-23,1.56),(.66,'flap',-25,1.17)],
         'frost':[(0,'ring',-27,1.64),(.35,'knock',-20,1.25),(.358,'edge',-21,1.72),(.41,'chips',-21,.95)]}
     for key,parts_ in skills.items():
         layers=[((t,name,level_db,pitch,0,115,10800),{}) for t,name,level_db,pitch in parts_]
@@ -158,13 +222,17 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--write', action='store_true')
     mode.add_argument('--check', action='store_true')
+    parser.add_argument('--ice-only', action='store_true',
+                        help='Limit changed and verified clips to the phoenix and ice orb')
     args = parser.parse_args()
     bank = json.loads(BANK.read_text(encoding='utf8'))
-    if args.write:
+    if args.write and not args.ice_only:
         bank['clips']['bless'].update(group='bless',priority=5,gap=.48)
     assert bank['clips']['bless']['group']=='bless'
     total = 0
     for key, pcm, config, target in parts():
+        if args.ice_only and key not in ('reel_wing', 'reel_orb'):
+            continue
         path = RES / 'sfx' / (key+'.mp3')
         if args.write:
             ffmpeg('-y','-f','f32le','-ar',str(SR),'-ac','2','-i','pipe:0',
@@ -183,6 +251,8 @@ def main():
         total += path.stat().st_size
     for key, holds in {
         'core': {'impact':.68,'lift':.58},
+        'phoenix': {'impact':.58,'lift':.48,'ice_orb':.35},
+        'ice_orb': {'impact':.30,'lift':.21},
         'strike': {'impact':.40,'lift':.37,'critical':.28,'skill':.35},
         'dragon_hit': {'impact':.4,'lift':.37,'critical':.28,'skill':.35},
         'frost': {'impact':.38,'lift':.25},
@@ -196,6 +266,8 @@ def main():
         'counter': {'impact':.38},
         'impact': {'skill':.22},
     }.items():
+        if args.ice_only and key not in ('phoenix', 'ice_orb'):
+            continue
         if args.write:
             bank['holds'].setdefault(key,{}).update(holds)
         assert all(bank['holds'][key][k]==v for k,v in holds.items())
