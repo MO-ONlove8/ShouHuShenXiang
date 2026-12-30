@@ -6,13 +6,14 @@
 // Pass criteria: every assertion holds, ten portraits retained, no web traffic.
 'use strict';
 const previous=process.argv.includes('--previous');
-const arc=process.env.M2_DELIVERY==='m5arc';
+const ice=process.env.M2_DELIVERY==='m5ice';
+const arc=ice||process.env.M2_DELIVERY==='m5arc';
 const mist=arc||process.env.M2_DELIVERY==='m5mist';
 const crest=mist||process.env.M2_DELIVERY==='m5crest';
-process.env.M2_DELIVERY=arc?'m5arc':mist?'m5mist':crest?'m5crest':previous?'m5tide':'m5frost';
+process.env.M2_DELIVERY=ice?'m5ice':arc?'m5arc':mist?'m5mist':crest?'m5crest':previous?'m5tide':'m5frost';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {run}=require('../m2/play.cjs');
-const out=path.resolve(__dirname,arc?'../../production/technical/arc-check':mist?'../../production/technical/mist-check':crest?'../../production/technical/crest-check':'../../production/technical/frost-check');
+const out=path.resolve(__dirname,ice?'../../production/technical/ice-check':arc?'../../production/technical/arc-check':mist?'../../production/technical/mist-check':crest?'../../production/technical/crest-check':'../../production/technical/frost-check');
 const heroes=[
   ['wind','风神','风刃',crest?'疾风横扫':'突风弹','持续龙卷'],
   ['thunder','雷神','连锁闪电','集中雷击','天雷三击'],
@@ -84,6 +85,13 @@ async function check(open,w,h,large){
       const {labels,attack,crit,heroes:images}=await details(key);
       const words=labels.map(l=>l.text);
       assert.deepEqual(images,['hero_'+key]);
+      if(ice&&key==='ice'){
+        const text=words.join('');
+        assert.match(text,/初始只打单体/);
+        assert.match(text,/冰锥穿透/);
+        assert.match(text,/后方 1 人/);
+        assert.match(text,/75%/);
+      }
       for(const word of ['神灵详情','攻击力','暴击率',attack,crit,'普攻','小技','核心技能',...titles])
         assert.ok(words.includes(word),key+' missing '+word+' in '+words.join(' '));
       assert.ok(!words.some(s=>/NaN|undefined|null|Infinity/.test(s)));

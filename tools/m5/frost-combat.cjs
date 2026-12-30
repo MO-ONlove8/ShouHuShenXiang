@@ -2,9 +2,10 @@
 // renderer, combat clocks and four-channel Web Audio mix. No production hooks.
 'use strict';
 const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict');
-process.env.M2_DELIVERY='m5frost';
+const gated=process.env.M2_DELIVERY==='m5ice';
+process.env.M2_DELIVERY=gated?'m5ice':'m5frost';
 const {run}=require('../m2/play.cjs');
-const out=path.resolve(__dirname,'../../production/technical/frost-check');
+const out=path.resolve(__dirname,gated?'../../production/technical/ice-check':'../../production/technical/frost-check');
 const audioInit=()=>{
   const connect=AudioNode.prototype.connect;
   AudioNode.prototype.connect=function(target,...args){
@@ -145,10 +146,17 @@ async function play(open,seed){
     assert.deepEqual(errors,[]);
     if(seed===80){
       const groups=Object.values(Object.groupBy(report.hits,h=>h[0]));
-      assert.deepEqual(groups.map(hits=>hits.map(h=>h[2])),[report.targets.slice(0,2),report.targets]);
+      const expected=gated?[1,2]:[2,3];
+      assert.deepEqual(groups.map(hits=>hits.map(h=>h[2])),expected.map(n=>report.targets.slice(0,n)));
+      if(gated){
+        assert.deepEqual(groups.map(hits=>hits.map(h=>h[3])),[['direct'],['direct','pierce']]);
+        // The unupgraded bolt must disappear on screen, too.
+        const first=groups[0][0][1];
+        assert.ok(!report.heads.some(([t])=>t>first+.05&&t<first+1));
+      }
       for(const hits of groups){
-        const points=report.heads.filter(([t])=>t>=hits[0][1]-.15&&t<hits.at(-1)[1]);
-        assert.ok(points.length>=4);
+        const points=report.heads.filter(([t])=>t>=hits[0][1]-.2&&t<hits.at(-1)[1]);
+        assert.ok(points.length>=(hits.length===1?3:4));
         for(let i=1;i<points.length;i++)assert.ok(points[i][2]<=points[i-1][2],'ice reversed');
       }
       console.log('PASS diagonal shots',groups.map(a=>a.length));

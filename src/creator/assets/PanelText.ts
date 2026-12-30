@@ -65,7 +65,7 @@ export function offerCopy(card:Offer):[string,string,string,string] {
         case 'wind_enlarge':return ['风刃扩大','风刃大小','+'+pct(s.scale-1),detail];
         case 'thunder_5':case 'thunder_7':return ['雷增传导','雷链目标',`${s.oldTargets}→${s.targets}敌`,detail];
         case 'fire_speed':return ['火神加速','普攻频率','+'+pct(s.frequency-1),''];
-        case 'ice_pierce':return ['冰锥穿透','额外穿透',`${s.extra} 名敌人`,detail];
+        case 'ice_pierce':return ['冰锥穿透','解锁穿透',`后方 ${s.extra} 人`,detail];
         case 'wind_multi':case 'fire_dual':case 'ice_dual':case 'thunder_dual':{
             const loss=pct(1-(s.multiplier??s.primary/s.basePrimary));
             const unit=card.id==='thunder_dual'?'链':'发';
@@ -104,7 +104,7 @@ export function shelfCopy(card:Offer):[string,string] {
         case 'thunder_5':case 'thunder_7':body=`雷链目标数\n${s.oldTargets} → ${s.targets}`;break;
         case 'thunder_dual':body=`${s.count} 链分攻\n不同敌人\n每链伤害\n-${pct(1-s.multiplier)}\n单敌不变`;break;
         case 'fire_speed':body=`普攻频率\n+${pct(s.frequency-1)}`;break;
-        case 'ice_pierce':body=`多穿透 ${s.extra} 人\n穿透伤害为\n首击的 ${pct(s.multiplier)}`;break;
+        case 'ice_pierce':body=`解锁穿透\n再打后方 ${s.extra} 人\n首击伤害的 ${pct(s.multiplier)}`;break;
         default:body=`${s.count} 发分攻\n不同敌人\n单发伤害\n-${pct(1-s.primary/s.basePrimary)}\n单敌不变`;
     }
     return [title,body];
@@ -140,7 +140,7 @@ export function benefit(card:Offer):string {
         case 'thunder_5':case 'thunder_7':return `雷链目标 +${s.targets-s.oldTargets}`;
         case 'thunder_dual':return `${s.count} 链各攻一敌\n每链伤害 -${pct(1-s.multiplier)}\n单敌不变`;
         case 'fire_speed':return `普攻频率 +${pct(s.frequency-1)}`;
-        case 'ice_pierce':return `多穿透 ${s.extra} 名敌人\n穿透伤害为首击 ${pct(s.multiplier)}`;
+        case 'ice_pierce':return `冰锥再打直线后方 ${s.extra} 人\n伤害为首击的 ${pct(s.multiplier)}`;
         case 'wind_multi':case 'fire_dual':case 'ice_dual':
             return `${s.count} 发各攻一敌\n单发伤害 -${pct(1-s.primary/s.basePrimary)}\n单敌不变`;
         default:return missing;

@@ -16,7 +16,7 @@
 
 ## 五神图鉴
 
-在培养列表点头像，可以查看神灵的定位、攻击力、暴击率和三类技能。水神的增益改用阵位左上角的小水滴提示。冰锥普攻沿原方向贯穿后方一名敌人，获得穿透牌后增加到两名。冰凤凰、冰球和火龙各自播放独立声音。
+在培养列表点头像，可以查看神灵的定位、攻击力、暴击率和三类技能。水神的增益改用阵位左上角的小水滴提示。冰锥普攻初始只能命中一人。确认选择「冰锥穿透」后，每枚新冰锥沿直线最多再打后方一人，造成首击基础伤害的 75%。「双冰锥」只增加发射数量。冰凤凰、冰球和火龙各自播放独立声音。
 
 [冰锥穿透规则](design/quick-specs/ice-line-2026-12-30.md) · [培养页神灵详情](design/ux/training-details.md)
 
@@ -66,7 +66,7 @@
 
 ```powershell
 node --test --test-concurrency=2 tests/t2/*.test.mjs tests/m2/*.test.mjs tests/m3/*.test.mjs tests/m4/*.test.mjs tests/m5/*.test.mjs
-$env:M2_DELIVERY = 'm5arc'
+$env:M2_DELIVERY = 'm5ice'
 node tools/m2/build.mjs web-mobile
 node tools/m2/offline.cjs
 node tools/m2/offline.cjs --check
@@ -94,4 +94,4 @@ node tools/m5/tide-vfx.cjs --check
 node tools/m5/surge-vfx.cjs --check
 ```
 
-运行时包使用本地账户，不包含平台登录凭据。离线试玩文件由构建命令生成到 production/technical/m5arc-2026-12-30。通过素材检查后，如需实际写回图集与音频，可在对应脚本中使用 --write 选项。
+运行时包使用本地账户，不包含平台登录凭据。离线试玩文件由构建命令生成到 production/technical/m5ice-2026-12-30。通过素材检查后，如需实际写回图集与音频，可在对应脚本中使用 --write 选项。

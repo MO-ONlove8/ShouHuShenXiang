@@ -172,13 +172,13 @@ module.exports=function targeted(file,source){
     const count = !split ? 1 : distinct ? Math.min(ranked.length, split.projectiles) : split.projectiles;
     const multi = count > 1;`);
         replace('this._tracking(instance, target, origin, spec.speed_u_s, unit.god);',
-            `// Ice piercing, 2026-12-30. Freeze the origin and card increment
-      // per projectile. A later merge or upgrade must not redirect a shot.
-      if (unit.god === 'ice' && spec.base_pierce_targets > 0) {
+            `// D188 / ice-line: snapshot the origin even for a single hit.
+      // Only the card held at release adds a continuation to the live base.
+      if (unit.god === 'ice' && spec.base_pierce_targets !== undefined) {
         instance.iceLaunch = origin;
         instance.pierceLimit = spec.base_pierce_targets +
           (instance.piercing ? this.config.normal_cards.ice_pierce.additional_targets : 0);
-        instance.piercing = true;
+        instance.piercing = instance.pierceLimit > 0;
       }
       this._tracking(instance, ranked[distinct ? index : 0], origin, spec.speed_u_s, unit.god);`);
         replace('speed: this.config.gods.ice.body.speed_u_s, halfWidth: this.config.normal_cards.ice_pierce.half_width_u});',

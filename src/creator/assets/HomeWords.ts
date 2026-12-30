@@ -85,8 +85,8 @@ export function deityDetails(god:string,player:any):Details{
         default:{
             const card=player.normal_cards.ice_pierce;
             return {role:'穿透 · 减速',skills:[
-                skill('冰锥',b.interval_s,`直线穿透后方 ${b.base_pierce_targets} 人，穿透牌再加 ${card.additional_targets} 人。`,
-                    `每次穿透造成首击 ${pct(card.damage_multiplier)} 的伤害。`,true),
+                skill('冰锥',b.interval_s,'初始只打单体。选「冰锥穿透」后，',
+                    `再打直线后方 ${card.additional_targets} 人，伤害为首击的 ${pct(card.damage_multiplier)}。`,true),
                 skill('霜环冰爆',s.cooldown_s,'在随机敌人脚下引爆霜环，',
                     `范围内敌人减速 ${pct(s.slow_strength)}，持续 ${s.slow_duration_s} 秒。`),
                 skill('冰球与凤凰',c.cooldown_s,'最高星的一位冰神放出冰凤凰，',
