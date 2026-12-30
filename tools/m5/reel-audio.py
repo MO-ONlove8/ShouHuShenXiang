@@ -229,6 +229,22 @@ def ffmpeg(*args, data=None):
                           check=True, stdout=subprocess.PIPE).stdout
 
 
+def local_phoenix(config):
+    """An optional local-only WAV replaces the entire call, including its tail.
+    Without it the normal original sound pack remains fully reproducible.
+    """
+    path = ROOT / 'production/local-audio/phoenix.wav'
+    if not path.exists():
+        return None
+    raw = ffmpeg('-i',str(path),'-ar',str(SR),'-ac','1','-f','f32le','pipe:1')
+    source = np.frombuffer(raw,'<f4')
+    if not 0 < len(source) <= 5 * SR or np.max(np.abs(source)) > 1.:
+        raise ValueError('Invalid local phoenix effect')
+    pcm = np.repeat(source[:,None],2,axis=1)
+    # No synthesis, pitch shift, time stretch or additional mix layers.
+    return pcm, dict(config,duration=round(len(source)/SR,4),gain=.53), -20.5
+
+
 def main():
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -250,6 +266,10 @@ def main():
             continue
         if args.phoenix_only and key!='reel_wing':
             continue
+        if key=='reel_wing':
+            override = local_phoenix(config)
+            if override is not None:
+                pcm,config,target = override
         if args.preview and key=='reel_wing':
             import wave
             with args.preview.open('xb') as out, wave.open(out,'wb') as w:

@@ -13,9 +13,8 @@ const pad=2,size=2048;
 // One texture, one quad per effect, precomputed particles, no runtime shaders or allocation.
 const sheets={
     wind:    [0,256,244,8,16,228,216,114,164],
-    tide:    [488,256,186,8,16,250,181,125,125],
-    claw:    [860,168,144,12,12,142,121,71,63],
-    phoenix: [1004,256,264,8,16,244,251,122,77],
+    claw:    [488,168,144,12,12,142,121,71,63],
+    phoenix: [632,340,300,6,16,244,251,122,77],
     orb:     [1532,168,164,12,12,141,138,70.5,46],
     frost:   [1696,256,176,8,16,212,145,106,89]
 };
@@ -124,75 +123,6 @@ function plates(c,images,strips,at,pop,add,line,oval,glow,glint,tail,arcOf,spray
             pop();
         }
     }
-    function tide(t){
-        const u=ease(t*1.65),rise=sin(PI*clamp(.018+t*1.02))**.67,opacity=1-smooth((t-.57)/.47);
-        at(0,0,0,opacity);
-        const rx=20+91*u,ry=rx*.37;
-        glow(0,-12,121,'#1273ff',.83,65);
-        oval(0,0,rx,ry,'#0740b68a');oval(0,0,rx*.98,ry*.98,'#25edff',1.9);
-        for(let j=0;j<7;j++){
-            const a=j*2.36+t*T*1.1,d=(.51+.076*j);
-            arc(0,0,rx*d,ry*d,a,a+2.36,2.8,j%2?'#91faff':'#009cf5');
-        }
-        for(const s of [-1,1]){
-            at(0,-3);c.scale(s,1);
-            // A curling crest wraps back towards the pet, with pale blue foam on its leading lip.
-            for(let j=0;j<2;j++){
-                const scale=1-j*.23,drift=(1-u)*39,tilt=.072*sin(3*t+j+s);
-                at(-drift+j*22,j*9,tilt,1,scale);
-                const wave=path(v=>{
-                    const a=.08+v*5.42,d=41-34*v,jag=sin(24*v+t*7+s)*2;
-                    return [55+cos(a)*d+jag,-(62+sin(a)*d+jag)*rise];
-                },47);
-                const lip=wave[0],last=wave.at(-1);
-                const foam=path(v=>[108+(lip[0]-108)*v,8+(lip[1]-8)*v**.89+sin(v*11)*2]);
-                const back=path(v=>[last[0]+11*sin(PI*v)*cos(PI*v*1.24)-v*53,last[1]*(1-v*.83)+sin(v*4.8)*4+v*22]);
-                line(foam.concat(wave,back),tint(-91,21,'#8af7ff','#0dbeff','#1156d6','#0732aca8'));
-                for(let i=0;i<5;i++){
-                    const band=path(v=>[29+10*i+51*sin(v*PI*.75)-67*v*v+2*sin(12*v+t*8),
-                        14-87*rise*sin(v*PI*.64)+i*3+sin(v*11+i)*2]);
-                    const clip=new Path2D();
-                    for(const [x,y] of [...foam,...wave,...back])clip.lineTo(x,y);
-                    c.save();c.clip(clip);
-                    tail(band,i%2?5:2,i%2?'#0957c4af':'#a4ffffc9',taper);
-                    tail(path(v=>[77+i*7-45*v**3,-87*rise*v+3*sin(v*5+t*7+i)]),1.4,'#e5ffffd8',taper);
-                    c.restore();
-                }
-                ribbon(wave,4,'#55dcf7','#f8ffff');
-                for(let i=4;i<wave.length;i+=2){
-                    const [x,y]=wave[i];
-                    const size=(2+rng(i*8)*4.2)*rise;
-                    oval(x,y,size*1.4,size,'#c3fcff');
-                    oval(x-size*.3,y-.7*size,size*.87,size*.64,'white');
-                    const d=rng(i+22)*14*rise;
-                    oval(x-d*.75,y-d*1.15,size*.37,size*.46,'#edffff');
-                }
-                pop();
-            }
-            for(let j=0;j<22;j++){
-                const f=clamp((t-rng(j*7)*.14)*1.2),r=rng(j+6),b=rng(j*2+9);
-                const x=10+37*b+f*(25+70*r),y=4-(38+79*r)*4*f*(1-f)+9*b;
-                if(f>0&&f<1){
-                    at(x,y,0,taper(f));
-                    if(j%4)splash(0,0,atan2(48*r,190*(1-2*f)),2+7*b);
-                    else gleam(0,0,2+4*r);
-                    pop();
-                }
-            }
-            for(let j=0;j<9;j++){
-                const a=t*6.5+j*.72;
-                const x=97+sin(a*2)*8,y=-36+cos(a)*32;
-                splash(x*u,y*rise,.45+sin(a+4)*.38,4+7*rng(j+4));
-            }
-            pop();
-        }
-        glow(0,-11,63,'#3cfaff',.87*rise,56);
-        for(let j=0;j<3;j++){
-            const a=t*T+j*2.1;
-            at();add();arc(0,3,rx*.92,ry*.91,a,a+1.8,3.3,'#c9ffff');pop();
-        }
-        pop();
-    }
     function claw(t){
         const vis=1-smooth((t-.5)/.55);
         at(0,0,0,vis);
@@ -233,37 +163,154 @@ function plates(c,images,strips,at,pop,add,line,oval,glow,glint,tail,arcOf,spray
             else gleam(x,y,4*taper(a),.6);
         }
     }
-    function phoenix(t,i){
-        const f=T*t,z=cos(f),y=5*sin(f);
-        wake(t,63,174,34);
-        glow(0,4,108,'#51b8ff',.64,57);
-        for(const s of [-1,1]){
-            at();c.scale(s,1);
-            for(let j=0;j<7;j++){
-                const pts=path(v=>[23+83*v+j*1.5,72+6*j-103*v+42*sin(f+.8*v)*v-29*sin(PI*v)]);
-                tail(pts,4.8,j%2?'#0c88fb46':'#67deff5c',taper);
-                if(j%2)ribbon(pts,1.4,'#11afffaf','#e7ffffc4',.65);
+    // GOD-015 panel 11, shoulder and wrist phase from the original flight rig.
+    // Draw each crystalline plane at bake resolution. No enlargement of the
+    // tiny interior of the old portrait strip or glow painted across the face.
+    function phoenix(t){
+        const phase=t*T,lift=p=>(.5-.5*cos(p))**2;
+        const shoulder=.13*sin(phase)-.18*lift(phase);
+        const wrist=.122*sin(phase)-.31*(lift(phase-.48)-lift(-.48));
+        const unit=211/124*.84;
+        const blue='#164ea9',rim='#dfffff',edge='#408fff',shadow='#1163cb';
+        const pose=(x,y)=>{
+            const a=wrist*smooth((x-13)/18),u=23+(x-23)*cos(a)-(y+14)*sin(a);
+            const v=-14+(x-23)*sin(a)+(y+14)*cos(a);
+            return [5+(u-5)*cos(shoulder)-v*sin(shoulder),(u-5)*sin(shoulder)+v*cos(shoulder)];
+        };
+        function pendant(){
+            const crest=[-1,-3],end=[0,17],l=[-6,7],r=[3,7],mid=[-1,4];
+            const shell=[crest,l,end,r,crest];
+            line(shell,blue,1.72);line(shell,tint(-3,17,blue,shadow,'#41c5ff','#cbfdff'));
+            line([crest,l,end,mid],tint(-3,17,shadow,'#68c7ff','#f1ffff',rim));
+            line([mid,end,r],'#65e8ff94');
+            line([crest,mid,end],'#e7feff',.53);
+            line([crest,l,end],rim,.7);
+        }
+        // Hold trails beneath the bird. The curve follows the actual
+        // animated wingtips, including the turn at the top of each upstroke.
+        at(0,0,0,.75);wake(t,58,173,26);pop();
+        glow(0,5,104,'#51b8ff',.56,62);
+        for(const side of [-1,1]){
+            at();c.scale(side,1);
+            const [tx,ty]=pose(71,-9+1.7*sin(phase-.34*8));
+            for(let j=0;j<4;j++){
+                const trail=path(u=>[tx*unit*(1-u)+u*(11+j*6)+sin(u*PI)*(-5+6*j)+4*u*sin(8*u+phase+j),
+                    ty*unit*(1-u)+u*(122+7*j)-sin(u*T+phase)*6*u]);
+                tail(trail,2+.6*j,'#4deaff33',taper);
+                tail(trail,j%2?.63:1.04,j%2?'#d7fbffc3':'#5addffad',taper);
             }
-            for(let j=0;j<7;j++){
-                const a=j/7,x=28+a*66,dy=12+23*sin(f+1.4*a)+16*a;
-                shard(x,dy,.74+.49*a,6-2*a,36-11*a,.98);
+            const plume=path(u=>[u*tx*unit+23*sin(PI*u)+5,154*(1-u)+ty*unit*u+8*sin(T*u+phase)*u*(1-u)]);
+            tail(plume,1.13,'#c9fbffbe',taper);
+            for(let j=0;j<6;j++){
+                const p=fract(t+rng(j+4));
+                flake(20+(tx*unit-12)*p,103+(ty*unit-105)*p+6*sin(j),phase+.4*j,2+4*rng(j),taper(p)*.79);
             }
             pop();
         }
-        sprite('crystalWing',i,211,0,0);
-        for(const s of [-1,1]){
-            at();c.scale(s,1);
-            const plume=path(u=>[11+74*sin(u*PI*.92)+16*u,138-163*u+11*sin(9*u+f)*u]);
-            ribbon(plume,1.9,'#4b94ff9c','#c5ffff');
-            const j=fract(t+.15*s);
-            gleam(96*j,-17+21*sin(f+1.4*j),2+7*sin(PI*j),f);
-            for(let k=0;k<6;k++){
-                const a=fract(t*.99999+rng(k+4));
-                flake(51+a*56,87-99*a+12*sin(k),f+.4*k,1+6*rng(k),taper(a)*.86);
-            }
+        at(0,0,0,1,unit);
+        // Bent vanes follow a smooth rachis. First the blue contour, then the
+        // transparent lower web, then a narrow reflection on the leading edge.
+        function vane(a,b,d,startWidth,endWidth,opacity,shine){
+            const bone=path(v=>[(1-v)**2*a[0]+2*v*(1-v)*b[0]+v**2*d[0],
+                                (1-v)**2*a[1]+2*v*(1-v)*b[1]+v**2*d[1]],24);
+            const width=v=>(startWidth+(endWidth-startWidth)*v)*taper(v)**.93;
+            const grad=c.createLinearGradient(...a,...d);
+            grad.addColorStop(0,'#1361c8');grad.addColorStop(.51,'#41caff');
+            grad.addColorStop(.83,shine?'#beffff':'#82e1ff');grad.addColorStop(1,'#f0ffff');
+            at(0,0,0,opacity);
+            tail(bone,1,blue,v=>width(v)+.78*sin(PI*v)**.27);
+            tail(bone,1,grad,width);
+            const side=bone.map(([x,y],j)=>{
+                const v=j/(bone.length-1),dx=(b[0]-a[0])*(1-v)+(d[0]-b[0])*v,dy=(b[1]-a[1])*(1-v)+(d[1]-b[1])*v;
+                const w=width(v)*.86/Math.max(.05,Math.hypot(dx,dy));
+                return [x+dy*w,y-dx*w];
+            });
+            line(bone.concat(side.slice().reverse()),shine?'#d4fcffac':'#2467d582');
+            tail(side,.42,'#e2feff',taper);tail(bone,.46,'#b0eeff',taper);
             pop();
         }
-        gleam(0,8+y*.4,8+z*3,.38);
+        // Secondary tail streamers swing in delayed arcs behind the shoulder.
+        for(const s of [-1,1]){
+            at();c.scale(s,1);
+            for(let k=0;k<3;k++){
+                const x=38-9*k+sin(phase+k*.65+s*.48)*7;
+                const y=57+17*k+7*cos(phase+k*.4);
+                const trail=path(u=>[6+sin(u*PI)*x*.65+u*(24-6*k)+9*sin(4*u+phase)*u,
+                    12+u*y],40);
+                tail(trail,2.7-k*.4,'#195ec68a',taper);
+                tail(trail,2.1-k*.37,'#56deffcb',taper);
+                tail(trail,.71,'#d1ffff',taper);
+                if(k<2)gleam(...trail[29],1.45+1.1*cos(phase+s+k),phase);
+            }
+            vane([1,8],[15,18],[25+5*sin(phase),40],4.9,1.4,.94,true);
+            vane([1,12],[14,34],[26+7*cos(phase),72],6.8,.9,.82,false);
+            vane([2,14],[12,33],[8+s*8*sin(phase),87],7.5,1.25,.89,true);
+            pop();
+        }
+        vane([0,13],[-3,46],[10*sin(phase-.47),100],6.2,.48,.75,true);
+        for(const s of [-1,1]){
+            at();c.scale(s,1);
+            const web=[[3,-2],[12,-4],[22,-19],[26,-19],[37,-11],[55,-4],[32,4],[15,12],[5,9]];
+            line(web.map(p=>pose(...p)),blue,2.4);
+            line(web.map(p=>pose(...p)),tint(-21,13,'#dcffff','#3acfff','#2565d9'));
+            // Separate length, camber and lag for each flight feather.
+            for(const [j,[x,y,X,Y,w,bow]] of [
+                [8,1,17,18,4,5],[10,0,26,16,5.4,10],[13,-3,31,22,6.7,10],
+                [15,-6,41,16,6.4,11],[17,-7,49,18,6.6,10],[18,-10,55,8,6.8,10],
+                [19,-12,64,8,6.4,9],[20,-14,67,-1,6.1,11],[22,-18,71,-9,4.6,12]
+            ].entries()){
+                const yy=Y+sin(phase-.34*j)*1.7;
+                const base=pose(x,y),tip=pose(X,yy);
+                vane(base,pose((x+X)/2,(y+yy)/2+bow),tip,w*1.25,w*.56,1,j%3===1);
+                if(j>3)vane([base[0]+3,base[1]+2],pose((x+X)/2+1,(y+yy)/2+bow+3),
+                    pose(X-2.7,yy+3.6),1.55,.45,.79,true);
+            }
+            // Soft shoulder feathers, brighter than the folded lower primaries.
+            for(let j=0;j<6;j++){
+                const x=8+j*3,y=1-3.3*j;
+                vane(pose(x,y),pose(x+3,y+9),pose(x+8+3*j,y+9+.64*j),
+                    4.25,1.7,.94,true);
+            }
+            const ridge=[[4,-1],[10,-2],[16,-7],[22,-18],[25,-20],[30,-16],[37,-12],[51,-7],[66,-8]];
+            const p=fract(t+.14*s),spark=pose(22+p*37,-15+10*p);
+            tail(ridge.map(pt=>pose(...pt)),1.4,'#80c6ff',taper);
+            tail(ridge.map(pt=>pose(...pt)),.81,'#faffff',taper);
+            gleam(...spark,1.4+4*sin(p*PI),phase);
+            const shoulderGlow=pose(25,-2);
+            glow(...shoulderGlow,22,'#6cdfff',.22,15);
+            pop();
+        }
+        // The long raised neck overlaps the wing roots. The hooked beak is
+        // seen in slight profile, the crest and two wisps stream backwards.
+        for(const s of [-1,1]){
+            at();c.scale(s,1);
+            vane([3,4],[12,16],[17,22],5.5,.4,1,true);
+            vane([2,9],[11,21],[6,35],6,2,.99,false);
+            pop();
+        }
+        vane([0,2],[2,16],[-1,42],7.3,1,.99,true);
+        const breast=path(v=>[2*sin(v*PI*1.4+2),-20+43*v]);
+        const chest=u=>.5+3.1*sin(PI*u)+5*taper(clamp((u-.26)/.74));
+        tail(breast,1,blue,u=>chest(u)+1.6*taper(u));
+        tail(breast,1,tint(-12,21,'#b9faff','#eefeff','#319bfd'),chest);
+        pendant();
+        const neck=path(u=>[-1.8-2.1*sin(5*u+.14*sin(phase))+2.8*u,4-29*u]);
+        tail(neck,3.8,blue,u=>1.1+.32*cos(5*u)-.3*u);
+        tail(neck,3.4,tint(-28,5,'#8edfff','#d8ffff','#6accff'),u=>.95+.43*cos(5*u)-.25*u);
+        tail(neck,1.5,rim,taper);
+        at(2.5+.85*sin(phase),-24+cos(phase)*.65,.22*sin(phase)*.34);
+        for(let j=0;j<3;j++){
+            const k=phase+.25*j;
+            vane([1,-2],[-10-j*1.8,2],[-17+2*j+1.3*sin(k),4+4*j+1.4*sin(k)],2,.4,.96,true);
+        }
+        oval(-.2,-.8,5.1,5.4,blue);oval(.1,-1,4.5,4.75,tint(-6,3,'#f1ffff','#77dbff','#a0f9ff'));
+        line([[1,-5],[6,-6],[10,-4],[7,-3],[4,-.8]],blue,1.24);
+        line([[1,-5],[6,-6],[10,-4],[7,-3],[4,-.8]],'#dfffff');
+        line([[.6,-4],[5,-3.7],[1.9,-1],[-.9,-.7]],'#134381');
+        oval(1.8,-2.56,.78,.68,rim);
+        pop();
+        glow(0,5,12,'#d0ffff',.34);glint(-1,5,2.9+.42*cos(phase),'#ffffff',0,.69);
+        pop();
     }
     function orb(t,i){
         const a=t*T;
@@ -312,7 +359,7 @@ function plates(c,images,strips,at,pop,add,line,oval,glow,glint,tail,arcOf,spray
         spray(0,0,t*.54,4,22,83,64,.62);
         pop();
     }
-    return {wind,tide,claw,phoenix,orb,frost};
+    return {wind,claw,phoenix,orb,frost};
 }
 
 async function bake(page){
@@ -323,7 +370,7 @@ async function bake(page){
     const program=brushes+'\nreturn ('+plates.toString()+')(c,images,strips,at,pop,add,line,oval,glow,glint,tail,arcOf,spray)';
     return page.evaluate(async({size,pad,sheets,program,strips})=>{
         const images={};
-        for(const k of ['crystalWing','iceOrb','waterpet'])images[k]=await picture('../../../../src/creator/assets/resources/'+k+'.png');
+        images.iceOrb=await picture('../../../../src/creator/assets/resources/iceOrb.png');
         const draw=new Function('c','images','strips',program);
         const canvas=(width,height)=>Object.assign(document.createElement('canvas'),{width,height});
         const out=canvas(size,size),g=out.getContext('2d');
@@ -336,7 +383,8 @@ async function bake(page){
         });
         for(const [key,[top,cw,ch,cols,count,w,h,ox,oy]] of Object.entries(sheets)){
             const tw=cw-pad*2,th=ch-pad*2;
-            const large=canvas(2*tw,2*th),ctx=large.getContext('2d',{willReadFrequently:true});
+            const density=key==='phoenix'?3:2;
+            const large=canvas(density*tw,density*th),ctx=large.getContext('2d',{willReadFrequently:true});
             const small=canvas(tw,th).getContext('2d',{willReadFrequently:true});
             const render=draw(ctx,images,strips)[key];
             function paint(i,opaque){
@@ -365,14 +413,13 @@ async function bake(page){
                 g.putImageData(f,(i%cols)*cw+pad,top+Math.floor(i/cols)*ch+pad);
             }
         }
-        window.trioPet=images.waterpet;
         return out.toDataURL().split(',')[1];
     },{sheets,size,pad,program,strips});
 }
 async function preview(page,bytes){
     const png=await page.evaluate(async({uri,sheets,pad})=>{
         const sheet=await picture(uri),can=document.createElement('canvas');
-        can.width=4*256;can.height=6*237;
+        can.width=4*256;can.height=Object.keys(sheets).length*237;
         const g=can.getContext('2d');
         let row=0;
         for(const [name,[top,cw,ch,cols,count,w,h,ox,oy]] of Object.entries(sheets)){
@@ -384,10 +431,6 @@ async function preview(page,bytes){
                 const y=(237-h)/2+oy;
                 g.drawImage(sheet,(i%cols)*cw+pad,top+Math.floor(i/cols)*ch+pad,cw-2*pad,ch-2*pad,
                     128-ox,y-oy,w,h);
-                if(name==='tide'){
-                    const pose=[2,8,11,12][j];
-                    g.drawImage(window.trioPet,pose%9*212+2,Math.floor(pose/9)*172+2,208,168,128-43,y-58,86,70);
-                }
                 g.restore();
             }
             row++;
@@ -409,7 +452,7 @@ async function main(){
         await page.evaluate(()=>window.sceneReady);
         const raw=Buffer.from(await bake(page),'base64');
         assert.deepEqual(errors,[]);
-        const bytes=await sharp(raw).png({palette:true,colours:256,effort:7,dither:.8,compressionLevel:9}).toBuffer();
+        const bytes=await sharp(raw).png({palette:true,colours:256,effort:7,dither:0,compressionLevel:9}).toBuffer();
         const {data,info}=await sharp(bytes).ensureAlpha().raw().toBuffer({resolveWithObject:true});
         assert.equal(info.width,size);assert.equal(info.height,size);
         let tiles=0;

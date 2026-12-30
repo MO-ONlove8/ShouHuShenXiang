@@ -2,6 +2,12 @@
 
 竖屏五神守城游戏。召唤神灵，合成同神同阶的角色，在战斗中选择强化，守住城墙和神像。
 
+## 紫电冰凰
+
+雷神的普攻沿紫色电弧推进，接触敌人后从该点继续跳转。双链分头选敌，暂停、失锁和视口变化均按当前战斗状态更新。冰凤凰重绘了头部、翼尖和尾羽，每帧的有效像素从 252×260 提升到 336×296。
+
+公开版使用项目自制的 2.47 秒凤鸣。音频构建工具支持本地替换专用 WAV，仓库不分发替换音源。运行时只读取工程中已打包的声音。
+
 ## 风刃潮汐
 
 风神小技「疾风横扫」挥出扇形风刃，接触目标后散开。水宠首击在身后升起浪墙，近处的浪花从脚边卷过。冰凤凰使用新制作的短呼和长鸣，冰球和火龙沿用原声。
@@ -60,7 +66,7 @@
 
 ```powershell
 node --test --test-concurrency=2 tests/t2/*.test.mjs tests/m2/*.test.mjs tests/m3/*.test.mjs tests/m4/*.test.mjs tests/m5/*.test.mjs
-$env:M2_DELIVERY = 'm5crest'
+$env:M2_DELIVERY = 'm5mist'
 node tools/m2/build.mjs web-mobile
 node tools/m2/offline.cjs
 node tools/m2/offline.cjs --check
@@ -88,4 +94,4 @@ node tools/m5/tide-vfx.cjs --check
 node tools/m5/surge-vfx.cjs --check
 ```
 
-运行时包使用本地账户，不包含平台登录凭据。离线试玩文件由构建命令生成到 production/technical/m5crest-2026-12-30。通过素材检查后，如需实际写回图集与音频，可在对应脚本中使用 --write 选项。
+运行时包使用本地账户，不包含平台登录凭据。离线试玩文件由构建命令生成到 production/technical/m5mist-2026-12-30。通过素材检查后，如需实际写回图集与音频，可在对应脚本中使用 --write 选项。

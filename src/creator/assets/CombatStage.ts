@@ -161,7 +161,7 @@ export class CombatStage {
                 const key='reel_hit_'+e.element;
                 // The gale itself opens over the impact point. Adding a generic
                 // round hit here would make it look like the basic projectile.
-                if(!accent||cast.god!=='wind')
+                if(!chained&&(!accent||cast.god!=='wind'))
                     this.burst(this.art.sheets[key]?key:'hit'+element(e.element),p,t,.41,quiet?.72:e.critical?1.35:1,lift);
                 if(!accent)this.sound.hit(e.element,!!e.critical,t,now,e.attackId);
             }else if(e.kind==='overload-explosion')this.burst('ignite',e.center,t,.34);
@@ -321,6 +321,7 @@ export class CombatStage {
     }
     /** Render the last authoritative flight snapshot between simulation updates. */
     animateShots(time:number,quiet:boolean):void{
+        this.arcs.draw(time,quiet);
         const dim=this.flight.draw(time,this.h,quiet,this.halfWidth,this.halfHeight);
         const value=Math.round(255*(1-dim));
         this.valley.put(this.realm,0,0,0,1,this.h/844,0,1,false,value*0x010101);
@@ -343,6 +344,7 @@ export class CombatStage {
         if(leader)this.damage.reserveLeader(Math.max(77+this.hud.headerOffset,this.y(leader.position)-106),this.x(leader.position));
         this.events(f,engine.battle,current,quiet);
         this.flight.sync(f,engine.battle.field,current);
+        this.arcs.sync(f,engine.battle.field,current,this.h);
         this.sound.flush(f.now);
         for(const id of this.motions.keys())if(!current.has(id))this.motions.delete(id);
         const ai=engine.battle.actors;
@@ -387,26 +389,15 @@ export class CombatStage {
         // At 120 Hz the fixed-step remainder can be a few ulps below zero.
         this.animateFire(now+Math.max(0,residual),quiet);
         this.animateShots(now+Math.max(0,residual),quiet);
-        this.arcs.begin(now,quiet);
         for(const a of f.projectiles){
+            if(!a.kind.startsWith('enemy_'))continue;
             const age=now-a.bornAt;
             const x=this.x(a.position),y=this.y(a.position);
-            if(a.kind==='thunder'){
-                const lock=engine.battle.field.get(a.id)?.lock;
-                const target=current.get(lock?.originalId);
-                if(target&&target.lifeSegmentId===lock.lifeSegmentId){
-                    this.arcs.head(a.id,this.x(target.position),this.y(target.position)-(target.boss?57:20),now,quiet);
-                }
-                continue;
-            }
-            if(a.kind.startsWith('enemy_')){
-                const owner=ai.projectiles.get(a.id)?.enemyId;
-                if(ai.enemies.get(owner)?.type==='tide_thunder'){
-                    this.fx.draw('chargeTip',age*24%this.art.sheets.chargeTip.count,x,y,.65,.65,180);
-                }else this.fx.draw('stone',age*32%18,x,y,.95,.95);
-            }
+            const owner=ai.projectiles.get(a.id)?.enemyId;
+            if(ai.enemies.get(owner)?.type==='tide_thunder'){
+                this.fx.draw('chargeTip',age*24%this.art.sheets.chargeTip.count,x,y,.65,.65,180);
+            }else this.fx.draw('stone',age*32%18,x,y,.95,.95);
         }
-        this.arcs.end();
         let alive=0;
         for(const e of this.effects){
             if(!(now-e.at<e.duration))continue;
