@@ -1,0 +1,44 @@
+{
+  "sources": [
+    {
+      "identity": "god-023.png",
+      "sha256": "FEC3A9FE426AD789CCD1B5A71E4CA5FB55C77FAB06258AC1343620512F72C7ED"
+    },
+    {
+      "identity": "god-007.png",
+      "sha256": "409FCE66BEC2979BE29176C91E05E9AF2A4C9546F6BFB956807142248D8AD2B0"
+    },
+    {
+      "identity": "god-021.png",
+      "sha256": "CB268822D72C457CA1325073624E6FE7A577F86CB00FBC26237C5213C43F60DA"
+    },
+    {
+      "identity": "god-014.png",
+      "sha256": "38190A725091ED97C2F9725F4AE3C6CFBC3674E24A447F1D070CDDAA77FA198B"
+    },
+    {
+      "identity": "god-015.png",
+      "sha256": "C1258AAD38B5598AD59825A9BF620EA6FE968D3D41DDB423830AED12902CFD96"
+    }
+  ],
+  "purpose": "New miniature front silhouettes for the offline sample",
+  "referenceHeight": 60,
+  "minHeadShare": 0.7,
+  "maxHeadShare": 0.84,
+  "targetWidth": 74,
+  "slotPitch": 96,
+  "rowPitch": 75,
+  "pivot": "bottom center at feet",
+  "phases": [
+    "rest",
+    "cast"
+  ],
+  "landmarks": [
+    "wind ivory wing ears",
+    "water closed eyes droplet crown",
+    "fire rouge flame forelocks",
+    "thunder diamond headpiece",
+    "ice crown and staff"
+  ],
+  "constraints": "Whole silhouette, fixed head scale between matching frames. Reject clipped or touching poses; no full-body anatomical certification for micro units."
+}

@@ -1,5 +1,6 @@
 import {Node} from 'cc';
 import {Piece, StageArt} from './StageArt';
+import {seatX, castY} from './BattleHeader';
 
 // D355. Separate the advancing leader and the short-lived contact discharge.
 // The combat core alone chooses the next target and resolves damage.
@@ -23,7 +24,7 @@ export class Lightning {
         this.used=0;this.end();
     }
     start(id:string,slot:number,h:number,time:number):void{
-        this.paths.set(id,{x:37.5+52.5*(slot%7),y:h-212+54*Math.floor(slot/7),hop:0,at:time,seed:slot*3});
+        this.paths.set(id,{x:seatX(slot),y:castY(slot,h),hop:0,at:time,seed:slot*3});
     }
     contact(id:string,x:number,y:number,at:number):void{
         const from=this.paths.get(id);

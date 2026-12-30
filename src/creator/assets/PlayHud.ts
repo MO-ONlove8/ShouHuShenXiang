@@ -1,16 +1,14 @@
 import { Color, Graphics, Label, Node } from 'cc';
 import { layer, Piece, StageArt } from './StageArt';
-import { box, label, panel } from './StageHud';
+import { box, label, panel, plate } from './StageHud';
 import { text } from './Copy';
-import { battleHeaderOffset } from './BattleHeader';
+import { battleHeaderOffset, seatX as px, seatY as py, boardBottom, rankPitch, summonOffset } from './BattleHeader';
 import { panelText } from './PanelText';
 import type { ChoiceVideo } from './ChoiceVideo';
 
 export const gods=['wind','thunder','water','fire','ice'];
 export const names=['风神','雷神','水神','火神','冰神'];
-const gold='#ffdc86', ink='#15373f', brown='#6d3a16';
-const px=(i:number)=>37.5+52.5*(i%7);
-const py=(i:number,h:number)=>h-176+54*Math.floor(i/7);
+const gold='#ffdc86', ink='#101933', brown='#592810';
 // D345. Selection and display share the body centre. Ignore cosmetic flinch/bob.
 export function enemyX(u:any):number{return 28+3.14*u.position.x;}
 export function enemyY(u:any,h:number):number{
@@ -20,7 +18,7 @@ export function enemyY(u:any,h:number):number{
 export function enemyRadius(u:any):number{return u.boss?42:24;}
 const mint=new Color(118,255,211,195);
 export const seatAt=(x:number,y:number,h:number)=>{
-    const col=Math.floor((x-11)/52.5),row=Math.floor((y-h+211)/54);
+    const col=Math.floor((x-11)/52.5),row=Math.floor((y-h+boardBottom)/rankPitch)+2;
     return col<0||col>6||row<0||row>1?-1:row*7+col;
 };
 export function matches(a:any,b:any,max:number):boolean {
@@ -31,12 +29,6 @@ function disc(g:Graphics,x:number,y:number,r:number,c:string){
 }
 function rim(g:Graphics,x:number,y:number,r:number,c:string){
     g.strokeColor=new Color().fromHEX(c);g.lineWidth=2;g.circle(x,-y,r);g.stroke();
-}
-function button(g:Graphics,x:number,y:number,w:number,h:number,enabled=true){
-    box(g,x,y+4,w,h,12,enabled?'#82481c':ink);
-    box(g,x,y,w,h,12,enabled?'#e68b29':'#578083');
-    box(g,x+1,y+1,w-2,h-7,11,enabled?'#ffc550':'#85abaa');
-    box(g,x+2,y+2,w-4,h/2-2,10,enabled?'#ffdc7e':'#a2c7bc');
 }
 
 export class PlayHud {
@@ -62,6 +54,7 @@ export class PlayHud {
     private wave:Label;
     private price:Label;
     private coin:Label;
+    private count:Label;
     private counter:Label;
     private hint:Label;
     private loss:Label;
@@ -104,20 +97,21 @@ export class PlayHud {
         const image=(name:string)=>new Piece(root,art,name);
         this.base=layer(root,'Lower');
         this.bg=panel(this.base,'Board');
-        new Piece(this.base,art,'Fort').put('rampart',0,195,179,.99,.84);
+        new Piece(this.base,art,'Fort').put('rampart',0,195,204,.99,.58);
         this.discharge=layer(this.base,'Discharge');
         this.mud=panel(root,'GroundSlow');
-        new Piece(this.base,art,'Soul').put('item_007',0,26,113);
-        new Piece(this.base,art,'Shield').put('shield',0,29,158,.82,.82);
+        new Piece(this.base,art,'Soul').put('item_007',0,27,141,.75,.75);
+        new Piece(this.base,art,'Shield').put('shield',0,26,165,.72,.72);
         this.bars=panel(this.base,'Status');
         this.summon=new Piece(this.base,art,'Add');
         new Piece(this.base,art,'Cards').put('idol',0,195,354,1.19,1.19);
-        this.coin=word(68,0,16);
+        this.coin=word(63,0,15);
+        this.count=label(root,'Formation',242,0,13,'',gold);
         this.wall=word(257,0,14);
         this.shield=label(root,'WallShield',0,0,13,'','#9af5ff');
         this.counter=word(224,0,15);
-        this.price=label(root,'Price',356,0,18,'',brown,'#ffe4a3');
-        this.title=word(195,0,18,text.title);
+        this.price=label(root,'Price',356,0,16,'',brown,'#ffe4a3');
+        this.title=label(root,'Chapter',195,0,18,text.title,gold,ink);
         this.wave=word(195,0,14);
         this.clock=word(29,68,12);
         this.sideControls=layer(root,'SideControls');
@@ -179,7 +173,7 @@ export class PlayHud {
     }
     layout(h:number):void {
         this.h=h;this.signature='';
-        this.shield.node.setPosition(56,400-h-137);
+        this.shield.node.setPosition(144,400-h-141);
         this.mud.clear();this.mudStamp=-1;
         this.topInset=battleHeaderOffset(h);
         this.positionHeading();
@@ -191,13 +185,30 @@ export class PlayHud {
         // retaining room for all five owners above the summon button.
         this.side=Math.max(Math.min(219,h-534),Math.min(h-510,126+this.topInset));
         const g=this.bg;g.clear();
-        box(g,0,192,390,218,0,'#284853');box(g,4,195,382,158,0,'#385b61');
-        box(g,0,307,390,98,0,'#88bbae');box(g,0,309,390,96,0,'#10323f');
-        box(g,13,101,89,24,12,ink);box(g,21,150,211,16,8,ink);
+        box(g,0,208,390,204,0,ink);
+        box(g,4,212,382,104,7,'#94784c');box(g,5,213,380,102,7,'#13233c');
+        box(g,0,316,390,90,0,'#0b1129');box(g,0,317,390,19,0,'#142444');
+        box(g,13,130,78,22,11,'#d9ad66');box(g,14,131,76,20,10,ink);
+        box(g,207,130,69,22,11,'#d9ad66');box(g,208,131,67,20,10,ink);
+        disc(g,220,138,3,gold);box(g,215,142,10,5,2,gold);
+        box(g,21,157,201,16,8,ink);
+        for(const x of [78,312]){
+            box(g,x-68,347,136,1,0,'#9b7749');
+            disc(g,x,348,26,ink);rim(g,x,348,24,'#d6ad6a');
+            disc(g,x,348,20,'#233957');rim(g,x,348,18,'#51728b');
+            for(const d of [-1,1]){
+                disc(g,x+d*26,348,2.3,gold);disc(g,x,348+d*25,2.3,gold);
+            }
+            // A quiet diamond denotes an empty active slot. Owned items cover it.
+            g.fillColor=new Color().fromHEX('#7992aa');
+            g.moveTo(x,-338);g.lineTo(x+6,-348);g.lineTo(x,-358);g.lineTo(x-6,-348);g.close();g.fill();
+            disc(g,x,348,3,'#233957');
+        }
         const pauseY=32+this.topInset-h+400;
+        disc(g,29,pauseY+10,19,ink);rim(g,29,pauseY+10,18,gold);
         for(const x of [22,31]){box(g,x-1,pauseY,8,21,3,ink);box(g,x,pauseY+1,6,19,2,'#fff8d8');}
-        for(const [l,x,y] of [[this.coin,65,113],[this.wall,259,158],[this.counter,224,321],[this.hint,195,88]] as const)l.node.setPosition(x,400-h-y);
-        this.slots.forEach((s,i)=>s.tier.node.setPosition(px(i)+6,-py(i,h)-10));
+        for(const [l,x,y] of [[this.coin,62,141],[this.count,248,141],[this.wall,251,165],[this.counter,222,329],[this.hint,195,108]] as const)l.node.setPosition(x,400-h-y);
+        this.slots.forEach((s,i)=>s.tier.node.setPosition(px(i)+17,-py(i,h)-13));
     }
     // D351. Count awarded cards, including individual core levels. Team cards
     // have a separate entry, never distributed across the five portraits.
@@ -213,7 +224,7 @@ export class PlayHud {
             const y=this.side+this.visible.length*48;
             this.visible.push(i);
             disc(this.rings,360,y,19,ink);rim(this.rings,360,y,19,'#d7ba79');
-            p.put('portrait_'+gods[i],0,360,y-3,.65,.65);
+            p.put('mini_'+gods[i],0,360,y-1,.77,.77);
             disc(b,373,y+14,10,ink);rim(b,373,y+14,10,'#e6c98e');
             n.node.setPosition(373,-y-14);n.string=String(count);
         });
@@ -278,7 +289,8 @@ export class PlayHud {
             const nearTop=y<151+this.topInset;
             const ix=nearTop?x+(x>195?-66:66):x;
             // Keep the first row's stars visible when hovering over the second row.
-            const iy=nearTop?Math.max(95+this.topInset,y-12):hero&&y>=this.h-157&&y<this.h-103?this.h-222:y-56;
+            const backRow=hero&&y>=this.h-boardBottom-rankPitch&&y<this.h-boardBottom;
+            const iy=nearTop?Math.max(95+this.topInset,y-12):backRow?this.h-201:y-56;
             this.heldItem.put('daily_'+itemId,0,
                 Math.max(20,Math.min(370,ix)),iy,.87,.87,0,.92);
         }
@@ -307,7 +319,7 @@ export class PlayHud {
                 this.slots[u.slot].unit.dim(!!unit&&u.id!==unit.id&&!matches(unit,u,this.maxTier));
             }
         }
-        if(unit)this.ghost.put(unit.god,0,x,y-6,1,1,0,.82);
+        if(unit)this.ghost.put('mini_'+unit.god,1,x,y-6,1.12,1.12,0,.86);
         else this.ghost.hide();
     }
     cast(id:string,time:number):void{this.born.set(id,time);}
@@ -337,7 +349,7 @@ export class PlayHud {
         if(this.mergeUntil>0&&line!==panelText.mergeHint)this.mergeUntil=-1;
         if(this.hint.string!==line)this.hint.string=line;
     }
-    show(f:any,sel:any,cap:number,tier:number,firstStage=f.stage===1):void {
+    show(f:any,sel:any,cap:number,tier:number,firstStage=f.stage===1,quiet=false):void {
         const h=this.h,r=f.roster,now=f.now;
         this.title.string=f.stageName?text.chapter(f.stage??1,f.stageName):text.title;
         this.shield.string=f.wall.shield>0?text.shield(f.wall.shield):'';
@@ -361,6 +373,7 @@ export class PlayHud {
         this.wave.string='第 '+f.wave.index+' / '+f.wave.total+' 波';
         this.clock.string=String(Math.floor(now/60)).padStart(2,'0')+':'+String(Math.floor(now%60)).padStart(2,'0');
         this.coin.string=String(f.coins);this.wall.string=String(Math.ceil(f.wall.hp));
+        this.count.string=r.units.length+'/'+r.capacity;
         this.counter.string=f.pendingChoices?String(f.pendingChoices):'';
         const full=r.units.length>=r.capacity,expand=full&&!r.expansionUsed&&r.capacity<cap&&this.video.enabled('expand');
         const buttonText=full?(expand?panelText.expandShort:panelText.fullRoster):String(r.nextCost);
@@ -379,44 +392,52 @@ export class PlayHud {
         if(this.signature!==sig){
             this.signature=sig;
             const g=this.bars;g.clear();
-            box(g,39,153,190*Math.max(.001,f.wall.hp/f.wall.maxHp),10,5,f.wall.hp>f.wall.maxHp*.3?'#8fdf51':'#ff754b');
-            button(g,295,117,86,45,expand||(!full&&f.coins>=r.nextCost));
-            this.price.string=buttonText;this.price.node.setPosition(full?338:355,400-h-138);
-            if(full)this.summon.hide();else this.summon.put('summon',0,319,138,.87,.87);
-            if(f.pendingChoices)disc(g,224,321,11,'#c87623');
+            const hp=180*Math.max(.001,f.wall.hp/f.wall.maxHp),safe=f.wall.hp>f.wall.maxHp*.3;
+            box(g,38,160,hp,10,Math.min(5,hp/2),safe?'#73ce48':'#ff754b');
+            box(g,38,161,hp,4,Math.min(2,hp/2),safe?'#c6ff7e':'#ffb886');
+            const enabled=expand||(!full&&f.coins>=r.nextCost),sy=400-summonOffset;
+            plate(g,298,sy-18,80,36,enabled?'primary':'dim',10);
+            if(!enabled&&!full)disc(g,317,sy,13,'#ffdf99');
+            this.price.string=buttonText;this.price.node.setPosition(full?338:351,summonOffset-h);
+            this.price.color=new Color().fromHEX(enabled?brown:'#fff5d9');
+            this.price.outlineColor=new Color().fromHEX(enabled?'#ffeaaf':ink);
+            if(full)this.summon.hide();else this.summon.put('summon',0,317,sy,.8,.8);
+            if(f.pendingChoices){disc(g,222,329,12,gold);disc(g,222,329,10,'#bd3928');}
             box(g,149,392,92,4,2,'#42636b');
             const xp=(f.xp-f.xpPrevious)/Math.max(1,f.xpTarget-f.xpPrevious);
             if(xp>0)box(g,149,392,92*Math.min(1,xp),4,2,gold);
             this.owned(f.progression.acquired);
             for(let i=0;i<14;i++){
                 const x=px(i),y=py(i,h),s=this.slots[i],u=r.units.find((v:any)=>v.slot===i);
-                disc(g,x,400-h+y,21,i>=r.capacity?'#21424c':'#2c535e');
+                const cy=400-h+y;
                 const match=matches(sel,u,tier);
-                rim(g,x,400-h+y,21,sel&&sel.id===u?.id?gold:match?'#70ffbd':i<r.capacity?'#afbea0':'#38565e');
-                if(match)rim(g,x,400-h+y,24,'#ffe492');
+                const picked=sel&&sel.id===u?.id;
+                box(g,x-24,cy-21,48,42,6,picked?gold:match?'#70ffbd':u?'#8e815e':'#39516a');
+                const lip=match||picked?2.6:1;
+                box(g,x-24+lip,cy-21+lip,48-2*lip,42-2*lip,5,picked?'#513823':match?'#13504e':u?'#233653':'#17263d');
                 if(u){
-                    s.base.put('seat',0,x,y+2);s.star.put('star',0,x-7,y+10,.21,.21);
+                    s.base.put('seat',0,x,y+9,.79,.52);s.star.put('star',0,x+7,y+13,.17,.17);
                     s.tier.string=String(u.tier);
                 }else{
                     s.star.hide();s.unit.hide();s.tier.string='';
                     if(i>=r.capacity)s.base.put('padlock',0,x,y);else s.base.hide();
                 }
             }
-            if(sel)rim(g,px(sel.slot),400-h+py(sel.slot,h)-5,23,gold);
             for(let i=0;i<2;i++){
                 const item=active[i],x=i?312:78;
                 this.counters[i].node.setPosition(x,400-h-383);
                 if(!item){this.relics[i].hide();this.counters[i].string='';continue;}
-                disc(g,x,348,26,'#1c7778');rim(g,x,348,26,'#8cdbb6');
-                this.relics[i].put('daily_'+item.id,0,x,h-52,.88,.88);
+                disc(g,x,348,21,'#154357');
+                this.relics[i].put('daily_'+item.id,0,x,h-52,.84,.84);
             }
         }
         active.forEach((item:any,i:number)=>{
             this.counters[i].string=!item.implemented?'仅收藏':item.activeRemaining>0?'生效 '+Math.ceil(item.activeRemaining)+'s':item.remaining>0?Math.ceil(item.remaining)+'s':'';
         });
         for(const u of r.units){
-            const age=now-(this.born.get(u.id)??-1),scale=u.slot<7?.84:.76;
-            this.slots[u.slot].unit.put(u.god,age<.43?1+age*39:0,px(u.slot),py(u.slot,h)-2,scale,scale);
+            const age=now-(this.born.get(u.id)??-1),casting=age>=0&&age<.38;
+            const lift=quiet?0:casting?Math.sin(Math.PI*age/.38)*3:Math.sin(now*3+u.slot)*.65;
+            this.slots[u.slot].unit.put('mini_'+u.god,casting?1:0,px(u.slot),py(u.slot,h)-2-lift,.91,.91);
         }
     }
 }

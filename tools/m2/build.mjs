@@ -19,7 +19,8 @@ const localAccount = path.join(root,'tools/m4/local-account.ts');
 const editor = process.env.CREATOR_388 || 'E:/softstore/editors/Creator/3.8.8/CocosCreator.exe';
 const editorSha256 = '801334988540fa826a3016f21f8b7b039c855238e8f48bfa59b8bae393c11cb5';
 const scene = 'db://assets/Battle.scene';
-const platforms = delivery.wechatOnly ? ['web-mobile','wechatgame'] : ['web-mobile','wechatgame','bytedance-mini-game'];
+const platforms = delivery.version==='m5pocket' ? ['web-mobile'] :
+  delivery.wechatOnly ? ['web-mobile','wechatgame'] : ['web-mobile','wechatgame','bytedance-mini-game'];
 const inputs = ['.creator','settings','assets','package.json','tsconfig.json'];
 const json = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const save = (file,data) => fs.writeFileSync(file, JSON.stringify(data, null, 2)+'\n');
@@ -171,7 +172,7 @@ async function runEditor(area, staged, config, target) {
   }
   if(timedOut)throw Error(target+' exceeded '+limit+'s. Previous export retained.');
   const log = (stdout+'\n'+stderr).split(/\r?\n/);
-  const failures = editorFailures(log);
+  const failures = editorFailures(log,code);
   if (code!==36 || failures.length) {
     console.error((failures.length ? failures : log.slice(-12)).slice(0,12).join('\n').replaceAll(area,'<scratch>'));
     throw new Error(target+' editor exit '+code+', error lines '+failures.length);

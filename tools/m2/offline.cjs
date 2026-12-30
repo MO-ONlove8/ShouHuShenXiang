@@ -122,7 +122,9 @@ if (require.main===module) {
     const client=fs.readFileSync(path.join(input,'assets/main/index.js'),'utf8');
     assert(client.includes('LOCAL_ONLY_BUILD')&&!client.includes('__m3Service'),'Unexpected account client');
   }
-  const primary=pack(input,manifest);
+  const packed=pack(input,manifest);
+  const primary=version==='m5pocket'?packed.replaceAll('#102d2b','#0b1129')
+    .replaceAll('守护神像 · 潮膜来袭','守护神像 · 暮色石庭'):packed;
   const pages=[[demo,primary]];
   if(!localOnly&&(version==='m210'||campaign)){
     const anchor='function mount() {';

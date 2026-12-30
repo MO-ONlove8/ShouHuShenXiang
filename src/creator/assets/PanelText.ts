@@ -3,7 +3,9 @@ export const panelText = {
     summonHint:'点右侧按钮召唤神灵',targetHint:'选择同神同阶的目标',
     mergeHint:'依次点同神同阶可合成',choiceHint:'点底部神像选强化',
     shelfTitle:(name:string)=>name+'词条',team:'全队',shelfHelp:'点头像切换  ·  点其他位置关闭',
-    title:'选择强化', choose:'点选卡片，再点取消', lockHint:'刷新保留锁定卡',
+    title:'神像赐福', choose:'点卡选择，再点取消', lockHint:'刷新保留锁定卡',
+    deity:{wind:'风神',thunder:'雷神',water:'水神',fire:'火神',ice:'冰神',team:'全队'} as Record<string,string>,
+    technique:'绝技', chosen:'已选',
     short:'可用强化不足三张', expired:'已失效的卡片已移除', unavailable:'暂无可选强化',
     selected:(n:number,limit:number)=>`已选 ${n} / ${limit}`,
     locked:(n:number)=>`已锁 ${n} / 2`,
@@ -22,6 +24,8 @@ export const panelText = {
     expandBlocked:'暂时无法扩位，请返回战斗。',
     single:'只选这一张？',singleHint:'本次还可以再选一张。\n确认后将结束本次翻卡。',one:'只选一张',more:'再看看',
     pause:'战斗暂停',audio:'游戏声音',quiet:'减弱动效',large:'放大文字',contrast:'辅助配色',
+    bag:'本局道具',bagHint:'按开战时的持有清单生效',collection:'仅收藏',active:'主动',passive:'被动',
+    viewBag:(count:number)=>'查看本局道具 · '+count,
     gods:['风','雷','水','火','冰'],critical:(times:number)=>`暴击率    ·    暴击伤害 ×${times}`,
     on:'开',off:'关',restart:'重新开始',again:'再来一局',resume:'继续战斗',leave:'退出本局',home:'返回准备',
     warn:'退出不退体力，不结算本局奖励。',restartWarn:'将沿用当前偏好，本局进度将丢失。',
@@ -41,7 +45,8 @@ const pct=(value:number)=>fmt(value*100)+'%';
 export function shelfCopy(card:Offer):[string,string] {
     const s=card.stats;
     const name=card.name;
-    const title=name.length<=6?name:name.includes('／')?name.replace('／','\n／'):
+    const title=card.id.endsWith('_attack')?name.replace('攻击力提升','强化'):
+        name.length<=6?name:name.includes('／')?name.replace('／','\n／'):
         name.includes('·')?name.replace('·','\n·'):name.slice(0,4)+'\n'+name.slice(4);
     if(!s)return [title,benefit(card)];
     const up=card.level===2;

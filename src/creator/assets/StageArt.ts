@@ -17,6 +17,7 @@ interface Sheet extends PackedStrip { frames: SpriteFrame[] }
 interface Atlas {
     strips:Record<string,PackedStrip>;
     icons:Record<string,number[]>;
+    miniatures?:Record<string,[number,number,number,number][]>;
     homeStrips?:string[];
     foeStrips?:string[];
     laterStrips?:string[];
@@ -80,7 +81,7 @@ export class StageArt {
             withTitle&&typeof tt==='undefined'?this.loadTitle():undefined,
         ]);
     }
-    // Only the WeChat release and its web preview use the optional title illustration.
+    // Web and WeChat use the optional title illustration.
     // Retain it independently so a single tap can return its texture memory to Creator.
     private async loadTitle():Promise<void>{
         try{
@@ -183,6 +184,15 @@ export class StageArt {
                     frame.reset({texture,rect:new Rect(x,y,cw,ch)});
                     frame.packable=false;
                     this.sheets[key]={...strip,w,h,ox:w/2,oy:h/2,frames:[frame]};
+                }
+                for(const [god,rects] of Object.entries(data.miniatures??{})){
+                    const frames=rects.map(([x,y,w,h])=>{
+                        const frame=new SpriteFrame();
+                        frame.reset({texture,rect:new Rect(x,y,w,h)});
+                        frame.packable=false;
+                        return frame;
+                    });
+                    this.sheets['mini_'+god]={w:48,h:46,ox:24,oy:23,cw:96,ch:92,cols:1,count:frames.length,frames};
                 }
             }
         }));

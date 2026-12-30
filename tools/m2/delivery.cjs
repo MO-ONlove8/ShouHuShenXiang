@@ -1,13 +1,14 @@
 // Keep earlier evidence reproducible with M2_DELIVERY=m26 or m27.
 const version=process.env.M2_DELIVERY||'m502';
 const wechatOnly=['m504wx','m506wx'].includes(version);
-const date={m506wx:'2026-12-20',m504wx:'2026-12-20',m502:'2026-12-20',m414:'2026-12-19',m412:'2026-12-19',m411:'2026-12-19',m410:'2026-12-19',m409:'2026-12-19',m408:'2026-12-19',m406:'2026-12-19',m404:'2026-12-19',m402:'2026-12-19','m4-home-boss':'2026-12-19',m401:'2026-12-19',m35:'2026-12-18',m34:'2026-12-16',m33:'2026-12-16',m32:'2026-12-16',m31:'2026-12-16',m3:'2026-12-16',m26:'2026-12-15',m27:'2026-12-16',m28:'2026-12-16',m29:'2026-12-16',m210:'2026-12-16'}[version];
+const date={m5pocket:'2026-12-30',m506wx:'2026-12-20',m504wx:'2026-12-20',m502:'2026-12-20',m414:'2026-12-19',m412:'2026-12-19',m411:'2026-12-19',m410:'2026-12-19',m409:'2026-12-19',m408:'2026-12-19',m406:'2026-12-19',m404:'2026-12-19',m402:'2026-12-19','m4-home-boss':'2026-12-19',m401:'2026-12-19',m35:'2026-12-18',m34:'2026-12-16',m33:'2026-12-16',m32:'2026-12-16',m31:'2026-12-16',m3:'2026-12-16',m26:'2026-12-15',m27:'2026-12-16',m28:'2026-12-16',m29:'2026-12-16',m210:'2026-12-16'}[version];
 if(!date)throw Error('Unknown M2 delivery');
 const folder=version+'-'+date;
 const directory=require('node:path').resolve(__dirname,'../../production/technical',folder);
 const demo='守护神像-'+version.toUpperCase()+'首关试玩.html';
 const campaign=/^m[345]/.test(version);
 const titles={
+ m5pocket:'暮色石庭试玩版',
  m506wx:'微信候选本地体验',
  m504wx:'微信启动页试玩',
  m502:'M5复访测试版',
@@ -17,4 +18,4 @@ const titles={
 };
 const compact=wechatOnly||['m502','m408','m409','m410','m411','m412','m414'].includes(version);
 const mobile=require('node:path').resolve(__dirname,'../../production/technical/m408-2026-12-19/mobile');
-module.exports={wechatOnly,compact,mobile,folder,directory,campaign,localOnly:version==='m404'||version==='m406'||compact,demo:campaign?'守护神像-'+titles[version]+'.html':demo,version,split:campaign||Number(version.slice(2))>=8};
+module.exports={wechatOnly,compact,mobile,folder,directory,campaign,localOnly:version==='m5pocket'||version==='m404'||version==='m406'||compact,demo:campaign?'守护神像-'+titles[version]+'.html':demo,version,split:campaign||Number(version.slice(2))>=8};

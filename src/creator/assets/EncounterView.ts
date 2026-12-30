@@ -1,12 +1,12 @@
 import { Color, Graphics, Label, Node } from 'cc';
 import { layer, Piece, StageArt } from './StageArt';
-import { box, label, panel, Preferences } from './StageHud';
+import { box, label, panel, plate, Preferences } from './StageHud';
 import { enemyGuide } from './EnemyGuide';
 import { guideWords as words } from './EncounterWords';
 
-const cream='#fff7df',gold='#fada94',ink='#123e49',deep='#092b39';
+const cream='#fff7df',gold='#ffe195',ink='#233858',deep='#10182f';
 const color=(hex:string)=>new Color().fromHEX(hex);
-// Same bounds for painting and touch. Stay between the wallet and the summon button.
+// Same bounds for painting and touch. Use the chapter's temporarily vacant space.
 const dockLeft=104,dockRight=288,dockWidth=dockRight-dockLeft;
 function disc(g:Graphics,x:number,y:number,r:number,fill:string):void{
     g.fillColor=color(fill);g.circle(x,-y,r);g.fill();
@@ -95,13 +95,11 @@ export class EncounterView {
             g.close();g.fill();
         }
         if(!current)return;
-        // Keep the species and advice below the enemy foot line (h-300).
-        // The wave shares the transparent clock column, outside the pause hit box.
-        const entry=enemyGuide[current],cy=this.bannerY=h-271;
+        // The wave shares the clock column. Leave the wallet and coaching line clear.
+        const entry=enemyGuide[current],cy=this.bannerY=inset+44;
         this.bannerH=48;
         const y=cy-21,baseSize=p.large?16:14;
-        box(g,dockLeft,y,dockWidth,42,9,gold);
-        box(g,dockLeft+1.5,y+1.5,dockWidth-3,39,8,base);
+        plate(g,dockLeft,y,dockWidth,42,'panel',9);
         this.line(159,cy-9,baseSize,words.first(entry.name),gold);
         this.line(249,cy-9,p.large?14:13,words.inspect,'#a4f3e6');
         this.line(196,cy+9,Math.min(baseSize,Math.floor(174/entry.hint.length)),entry.hint,cream);
@@ -122,24 +120,24 @@ export class EncounterView {
         this.pageId=id;this.focus=this.current='';
         this.begin();
         const g=this.g,entry=enemyGuide[id],large=p.large;
-        const base=p.contrast?'#101a2e':ink,body=p.contrast?'#101a2e':'#194249';
+        const body=p.contrast?'#101a2e':'#273047';
         const t=this.top=Math.round((h-454)/2);
-        g.fillColor=new Color(4,26,33,164);
+        g.fillColor=new Color(9,10,33,p.contrast?214:178);
         g.rect(0,-h,390,h);g.fill();
-        box(g,30,t+4,330,454,22,deep);
-        box(g,30,t,330,454,22,gold);
-        box(g,32,t+2,326,450,20,base);
-        this.line(195,t+28,large?22:20,words.title,cream);
-        disc(g,332,t+28,17,deep);
+        plate(g,30,t,330,454,'panel',21);
+        this.line(195,t+28,large?23:21,words.title,gold);
+        disc(g,332,t+28,17,gold);
+        disc(g,332,t+28,15.5,deep);
         this.line(332,t+27,24,'×',gold);
-        box(g,49,t+52,292,1,0,'#69908a');
+        box(g,49,t+52,292,1,0,'#B59569');
+        disc(g,195,t+52,3,gold);
         disc(g,117,t+100,39,gold);
         disc(g,117,t+100,37,deep);
         this.portrait.put('guide_'+id,0,117,t+100,1,1);
         this.line(245,t+86,large?23:21,entry.name,gold);
         this.line(245,t+115,large?17:15,entry.kind,'#a4f3e6');
-        box(g,47,t+148,296,172,14,p.contrast?'#ffffff':cream);
-        box(g,65,t+233,260,1,0,'#dfcd9d');
+        plate(g,47,t+148,296,172,'paper',14);
+        box(g,65,t+233,260,1,0,'#D4B57C');
         const section=(y:number,title:string,value:string,tint:string)=>{
             this.line(195,t+y,large?17:15,title,tint);
             this.line(195,t+y+36,large?18:16,wrap(value,14),body);
@@ -147,15 +145,13 @@ export class EncounterView {
         section(166,words.trait,entry.detail,'#894218');
         section(251,words.counter,entry.tip,'#146361');
         const button=(x:number,title:string,enabled:boolean)=>{
-            box(g,x,t+331,98,46,13,enabled?gold:deep);
-            if(enabled)box(g,x+1.5,t+332.5,95,43,11,base);
-            this.line(x+49,t+354,large?17:15,title,enabled?gold:'#a8b7b8');
+            plate(g,x,t+331,98,46,enabled?'soft':'dim',13);
+            this.line(x+49,t+354,large?17:15,title,enabled?cream:'#BBC7D7');
         };
         button(47,words.previous,index>0);
         button(245,words.next,index<list.length-1);
         this.line(195,t+354,large?17:15,words.page(index,list.length),cream);
-        box(g,80,t+391,230,48,15,'#a15c28');
-        box(g,80,t+388,230,48,15,'#ffd066');
+        plate(g,80,t+388,230,48,'primary',15);
         this.line(195,t+412,large?20:18,words.resume,'#693718');
     }
     /** Swallow empty areas. Only the scrim, close and resume dismiss the page. */

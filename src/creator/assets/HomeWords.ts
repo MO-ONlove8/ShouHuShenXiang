@@ -24,7 +24,7 @@ export const homeWords={
     today:'今日道具',none:'战斗结算后可在每日商店领取',
     before:'首通奖励待领',recordHint:'首次通关后可领一次',after:'已领取首通奖励',training:'培养',trained:'培养成功',
     preferred:'已偏好',favor:'设偏好',resources:'培养资源',cost:(n:number)=>'培养一次消耗 '+n,
-    strength:(n:number,next:number)=>'攻击  '+n+' → '+next,full:'暴击已满，攻击仍可提升',crit:(a:string,b:string)=>'暴击 '+a+' → '+b,
+    strength:(n:number,next:number)=>'攻击  '+n+' → '+next,full:'暴击已满，攻击可升',crit:(a:string,b:string)=>'暴击 '+a+'→'+b,
     rules:'最高攻击不能超过最低的 4/3',next:'偏好与培养在下一局生效',wait:'待恢复',details:'培养说明',
     gained:'已领取',book:(n:number)=>'培养资源 +'+n, missing:'体力不足',ad:'本地模拟广告',trainHelp:'攻击与暴击按开战时的数值计算',
     shopCount:(n:number)=>' · '+n, nextPoint:(time:string)=>'下一点体力  '+time,valid:'每日 06:00 刷新',

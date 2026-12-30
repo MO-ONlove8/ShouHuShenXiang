@@ -2,6 +2,14 @@
 
 竖屏五神守城游戏。召唤神灵，合成同神同阶的角色，在战斗中选择强化，守住城墙和神像。
 
+## 暮色石庭
+
+这一版以正面小神将和两排七列的战阵为中心，统一了启动、大厅、培养、选卡、图鉴、结算和商店的界面。战斗采用原创配乐与独立音效。开局有五个阵位，召唤时有机会扩位。战斗和存档规则保持不变。
+
+[改版前的原版工程](https://github.com/MO-ONlove8/ShouHuShenXiang/tree/ed05c85d6ba327b6939a65ddce7168941d376b38) · [界面设计说明](design/ux/pocket-court.md) · [设计需求](design/requirements.md)
+
+![启动、大厅、培养、战斗、选卡和商店](production/ui/pocket-court-2026-12-30/暮色石庭-试玩截图.png)
+
 ## 工程入口
 
 使用 Cocos Creator 3.8.8 打开 [src/creator](src/creator)，载入 [Battle.scene](src/creator/assets/Battle.scene) 预览。场景、脚本、图片、音效和 .meta 文件一起纳入版本控制。
@@ -22,10 +30,25 @@
 
 ```powershell
 node --test --test-concurrency=2 tests/t2/*.test.mjs tests/m2/*.test.mjs tests/m3/*.test.mjs tests/m4/*.test.mjs tests/m5/*.test.mjs
-$env:M2_DELIVERY = 'm406'
+$env:M2_DELIVERY = 'm5pocket'
 node tools/m2/build.mjs web-mobile
 node tools/m2/offline.cjs
 node tools/m2/offline.cjs --check
 ```
 
 公开仓库保留项目自身的源码、设计和素材。依赖包、平台密钥、申请材料、竞品参考和本地构建产物均不随仓库分发。历史设计文档中的本机验收链接可能无法在仓库中打开。
+
+## 重新生成素材
+
+游戏工程内已包含生成好的运行时资源。制作素材时可从首个提交恢复改版前的图集底图，并用当前版本的原画重新生成。以下命令只在工作副本内恢复五个底图文件，不切换分支。素材工具使用 sharp 0.35.5、Python、NumPy 和 FFmpeg。
+
+```powershell
+$before = 'production/ui/pocket-court-2026-12-30/before'
+New-Item -ItemType Directory -Force -Path $before | Out-Null
+git archive --format=tar --output="$before/base.tar" ed05c85d6ba327b6939a65ddce7168941d376b38 src/creator/assets/resources/title.jpg src/creator/assets/resources/home.jpg src/creator/assets/resources/valley.jpg src/creator/assets/resources/play_ui.png src/creator/assets/resources/play_ui.json
+tar -xf "$before/base.tar" -C $before --strip-components=2
+node tools/m5/pocket-art.cjs --check
+python tools/m5/pocket-sound.py --check
+```
+
+运行时包使用本地账户，不包含平台登录凭据。离线试玩文件由构建命令生成到 production/technical/m5pocket-2026-12-30。通过素材检查后，如需实际写回图集与音频，可在对应脚本中使用 --write 选项。

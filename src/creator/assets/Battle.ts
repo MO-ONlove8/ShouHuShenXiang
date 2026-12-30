@@ -6,6 +6,7 @@ import { StageArt, layer } from './StageArt';
 import { Preferences, box, label, panel } from './StageHud';
 import { PlayPanels } from './PlayPanels';
 import { PlayHud, gods, names, seatAt, matches, enemyX, enemyY, enemyRadius } from './PlayHud';
+import { boardBottom, summonOffset } from './BattleHeader';
 import { Damage } from './Damage';
 import { CombatStage } from './CombatStage';
 import { CardShelf } from './CardShelf';
@@ -214,7 +215,7 @@ export class Battle {
         }
         this.assist.setAttribute('aria-keyshortcuts','S');
         Object.assign(this.assist.style,{left:box.left+box.width/2+143*scale+'px',
-            top:box.top+box.height/2+(this.height/2-262)*scale+'px',
+            top:box.top+box.height/2+(this.height/2-summonOffset)*scale+'px',
             width:90*scale+'px',height:49*scale+'px'});
     }
     private canAssist():boolean{
@@ -286,7 +287,7 @@ export class Battle {
     }
     private redraw():void{
         const rules=this.engine.data.config.rules;
-        this.hud.show(this.frame,this.frame.roster.units.find((u:any)=>u.id===this.selected),rules.max_capacity,rules.max_merge_tier);
+        this.hud.show(this.frame,this.frame.roster.units.find((u:any)=>u.id===this.selected),rules.max_capacity,rules.max_merge_tier,this.frame.stage===1,this.prefs.quiet);
         this.hud.focus(this.frame.daily?.active.find((i:any)=>i.id==='A03')?.targetId??undefined);
         if(this.aim)this.preview();
         this.syncGuide();
@@ -487,7 +488,7 @@ export class Battle {
     }
     private itemAt(x:number,y:number):any{
         const index=Math.abs(x-78)<43?0:Math.abs(x-312)<43?1:-1;
-        if(y>this.height-92)return this.frame.daily?.active[index];
+        if(y>=this.height-boardBottom)return this.frame.daily?.active[index];
     }
     private merge(a:any,b:any):void {
         if(matches(a,b,this.engine.data.config.rules.max_merge_tier))
@@ -528,8 +529,8 @@ export class Battle {
         }
         const control=this.leftControl(x,y);
         if(control==='pause'){this.send('pause');return;}
-        if(x>=290&&y>=h-289&&y<h-230){this.summon();return;}
-        if(y>h-95&&Math.abs(x-195)<50){this.send('openChoices');return;}
+        if(x>=290&&Math.abs(y-h+summonOffset)<=25){this.summon();return;}
+        if(y>=h-boardBottom&&Math.abs(x-195)<50){this.send('openChoices');return;}
         const item=this.itemAt(x,y);
         if(item&&targeted(item.id)){this.arm(item);return;}
         if(item){this.note(item.name+' · '+(item.implemented?'拖到战场释放，移出可取消':'本版仅收藏'));return;}

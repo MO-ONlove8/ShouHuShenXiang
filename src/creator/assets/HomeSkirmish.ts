@@ -1,7 +1,8 @@
 import {frontFrames} from './FrontFrames';
-import {Node} from 'cc';
+import {Node,Color} from 'cc';
 import {layer,Piece,StageArt} from './StageArt';
 import {gods} from './PlayHud';
+import {panel} from './StageHud';
 
 // FR-439. One decorative vignette sampled from local display time. No combat events or timers.
 const cycle=5, first=.35;
@@ -17,6 +18,31 @@ const clamp=(v:number)=>Math.max(0,Math.min(1,v));
 const smooth=(v:number)=>{const u=clamp(v);return u*u*(3-2*u);};
 const seat=(i:number)=>52+71.5*i;
 const rad=180/Math.PI;
+const mini=gods.map(god=>'mini_'+god);
+const accents=['#93ffe2','#d9acff','#70e3ff','#ffad68','#c3ecff'];
+const rise=(i:number)=>Math.abs(i-2)*2.2;
+
+function terrace(parent:Node,y:number):void{
+    const g=panel(parent,'Dais');
+    // The five sockets are static and share a single draw layer.
+    const base=(x:number,cy:number,w:number,h:number,tint:string)=>{
+        g.fillColor=new Color().fromHEX(tint);
+        g.ellipse(x,-cy,w,h);g.fill();
+    };
+    for(let i=0;i<5;i++){
+        const x=seat(i),cy=y+24-rise(i);
+        base(x,cy+6,34,10,'#0c1026cb');
+        base(x,cy+4,33,10,'#8b6341');
+        base(x,cy+2,33,10,'#293957');
+        base(x,cy,33,9.4,'#f5d78d');
+        base(x,cy,31,8.2,'#101c36');
+        base(x,cy,27,6.5,accents[i]);
+        base(x,cy,25.5,5.6,'#284866');
+        g.fillColor=new Color().fromHEX('#ffe0a2');
+        g.moveTo(x-5,-cy-9);g.lineTo(x,-cy-6);g.lineTo(x+5,-cy-9);
+        g.lineTo(x,-cy-14);g.close();g.fill();
+    }
+}
 
 export class HomeSkirmish {
     private boss:Piece;
@@ -30,6 +56,7 @@ export class HomeSkirmish {
     private ray:Piece;
     private puff:Piece;
     private motes:Piece[]=[];
+    private lights:Piece[]=[];
     private readonly team:number;
     private readonly extra:number;
     constructor(parent:Node,art:StageArt,h:number,private pending:boolean,finalBoss:string,
@@ -38,11 +65,12 @@ export class HomeSkirmish {
         const sprite=(name:string)=>new Piece(root,art,name);
         this.team=h-261;this.extra=h-694;
         this.bossKey='boss_'+finalBoss;
+        for(let i=0;i<9;i++)this.lights.push(sprite('Lantern'));
         this.boss=sprite('Boss');
         this.shade=sprite('Footfall');
         this.enemy=sprite('Scout');
-        sprite('Dais').put('dais',0,195,this.team+33);
-        for(const god of gods)this.heroes.push(sprite('hero_'+god));
+        terrace(root,this.team);
+        for(const key of mini)this.heroes.push(sprite(key));
         this.ray=sprite('Arc');
         for(let i=0;i<3;i++){
             this.glow.push(sprite('Cast'));
@@ -61,6 +89,16 @@ export class HomeSkirmish {
         const compact=1-smooth(this.extra/150);
         const wing=.71+this.extra*.00115-.087*compact;
         this.boss.put(this.bossKey,0,195,230+this.extra*.34+this.bannerShift+(quiet?0:4*Math.sin(time*2)),wing,wing);
+        for(let i=0;i<this.lights.length;i++){
+            const light=this.lights[i];
+            if(quiet){light.hide();continue;}
+            const phase=(time*(.107+.01*(i%3))+.37*i)%1;
+            const brightness=Math.sin(Math.PI*phase);
+            const x=195+(i%2?1:-1)*(82+(i*47)%96)+Math.sin(time*.87+i*2)*9;
+            const y=this.team-26-phase*(this.team-203-this.bannerShift);
+            const size=(.135+.038*(i%3))*(.58+.42*brightness);
+            light.put('item_007',0,x,y,size*.8,size,0,brightness*.86);
+        }
         const playing=!quiet&&t>=0&&t<2.65;
         // A full volley would pass under the deferred-shop button. Use the outer caster there.
         const count=this.pending?1:3;
@@ -91,7 +129,7 @@ export class HomeSkirmish {
 
         for(let i=0;i<this.heroes.length;i++){
             const idle=quiet?0:Math.sin(time*2.5+i*1.4);
-            this.heroes[i].put('hero_'+gods[i],0,seat(i),this.team-3+idle*1.1,.94,.94);
+            this.heroes[i].put(mini[i],0,seat(i),this.team-4-rise(i)+idle*1.35,1.38,1.38);
         }
         let showArc=false;
         for(let i=0;i<3;i++){
@@ -101,12 +139,13 @@ export class HomeSkirmish {
             const arrival=1.08+i*.11;
             const launch=id===1?arrival-.13:.52+i*.155;
             const dt=t-launch;
-            const x=seat(id),dir=x<tx?1:-1,sx=x+dir*10,sy=this.team-39;
+            const x=seat(id),dir=x<tx?1:-1,sx=x+dir*11,sy=this.team-33-rise(id);
             if(dt>=-.23&&dt<.28){
                 const lift=smooth((dt+.16)/.16)*(1-smooth((dt-.025)/.24));
                 const crouch=Math.sin(Math.PI*clamp((dt+.23)/.16));
-                this.heroes[id].put('hero_'+gods[id],0,x+dir*lift*2,this.team-3+2*crouch-5*lift,
-                    .94+.025*crouch,.94-.046*crouch+lift*.02,dir*(crouch*4-lift*5));
+                const castFrame=dt>=-.105&&dt<.16?1:0;
+                this.heroes[id].put(mini[id],castFrame,x+dir*lift*2,this.team-4-rise(id)+2*crouch-5*lift,
+                    1.38,1.38,dir*(crouch*4-lift*5));
             }
             if(dt>=-.18&&dt<.12){
                 const pulse=clamp((dt+.18)/.18)*(1-clamp(dt/.12));

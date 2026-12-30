@@ -6,6 +6,13 @@ interface WindowMetrics {
     statusBarHeight?: number;
     safeArea?: {top?: number};
 }
+// One coordinate system for hit testing, the two ranks and spell origins.
+export const rankPitch=46;
+export const boardBottom=86;
+export const seatX=(slot:number)=>37.5+52.5*(slot%7);
+export const seatY=(slot:number,h:number)=>h-boardBottom-rankPitch*(1.5-Math.floor(slot/7));
+export const castY=(slot:number,h:number)=>seatY(slot,h)-15;
+export const summonOffset=244;
 interface Host {
     getWindowInfo?: () => WindowMetrics;
     getSystemInfoSync?: () => WindowMetrics;

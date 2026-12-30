@@ -1,6 +1,6 @@
 import {Node,Color,Label,Graphics} from 'cc';
 import {Piece,layer,StageArt} from './StageArt';
-import {box,label,panel} from './StageHud';
+import {box,label,panel,plate} from './StageHud';
 import {gods,names} from './PlayHud';
 import {HomeSkirmish} from './HomeSkirmish';
 import {homeWords as t} from './HomeWords';
@@ -8,7 +8,22 @@ import {text} from './Copy';
 import {stageInfo} from './CombatCore';
 import type {LocalGame} from './LocalGame';
 import type {ChoiceVideo} from './ChoiceVideo';
-const ink='#123441',gold='#ffde8a',white='#fffbea',mint='#adf6e5',brown='#693918';
+const ink='#11172f',gold='#ffe395',white='#fff9e9',mint='#afefe3',brown='#652d11';
+const element=['#14755b','#674296','#116898','#a93820','#265092'];
+const wash=['#c9efda','#e7d7ff','#c4eafb','#ffd4ad','#d4ddff'];
+
+// Mirrored spear tips frame a short title without another texture or font.
+function inlay(g:Graphics,x:number,y:number,half:number,len:number,color=gold):void{
+    g.fillColor=new Color().fromHEX(color);
+    for(const side of [-1,1]){
+        const start=x+side*half,end=start+side*len;
+        g.moveTo(start,-y);g.lineTo(start+side*len*.27,-y+2);
+        g.lineTo(end,-y);g.lineTo(start+side*len*.27,-y-2);g.close();g.fill();
+        const point=end+side*4;
+        g.moveTo(point,-y+3.6);g.lineTo(point-2,-y);
+        g.lineTo(point,-y-3.6);g.lineTo(point+2,-y);g.close();g.fill();
+    }
+}
 type Action=()=>void;
 type Target={x:number;y:number;w:number;h:number;action:Action};
 type Modal=''|'energy'|'energyTest'|'records'|'chest'|'help'|'sidebar';
@@ -32,8 +47,10 @@ export class TitleScreen {
         this.floor=new Piece(this.node,atlas,'Floor');
         this.art=new Piece(this.node,atlas,'Cover');
         this.button=layer(this.node,'EnterGame');
-        new Piece(this.button,atlas,'Gold').put('gold',0,0,0,1.06,1.06);
-        label(this.button,'Caption',0,-2,25,text.enterGame,brown,'#fff2a5');
+        const seal=panel(this.button,'Gold');
+        plate(seal,-116,-34,232,68,'primary',17);
+        inlay(seal,0,-2,64,28,'#a7581f');
+        label(this.button,'Caption',0,-2,26,text.enterGame,brown,'#ffefaa');
     }
     layout(h:number,width:number,height:number,inset:number):void{
         // The parent uses the same centre as the 390-wide lobby. Limit cropping on tablets.
@@ -45,7 +62,7 @@ export class TitleScreen {
         const crest=Math.max(h*.036,inset-6,(h*.84-title.h*sx)*.59);
         const foot=Math.min(h*.84,crest+title.h*sx);
         this.edges.clear();
-        box(this.edges,195-width/2,(h-height)/2,width,height,0,'#0e3947');
+        box(this.edges,195-width/2,(h-height)/2,width,height,0,'#0e142e');
         this.sky.put('titleSky',0,x,top,sx,(crest-top+1)/titleSky.h);
         this.art.put('title',0,x,crest,sx,(foot-crest)/title.h);
         this.floor.put('titleFloor',0,x,foot-1,sx,(height+top-foot+1)/titleFloor.h);
@@ -206,46 +223,65 @@ export class Landing {
         if(fill===line)l.enableOutline=false;
         return l;
     }
-    private btn(x:number,y:number,w:number,s:string,run:Action,primary=true):void{
-        box(this.g,x-w/2,y-19,w,43,12,primary?'#98531d':'#092f38');
-        box(this.g,x-w/2,y-21,w,41,12,primary?'#ffbf49':'#2a686d');
-        box(this.g,x-w/2+1,y-20,w-2,20,10,primary?'#ffda77':'#33767a');
+    private btn(x:number,y:number,w:number,s:string,run:Action,primary=true,selected=false):void{
         const sidebar=this.modal==='sidebar';
-        this.text(x,y,sidebar&&this.large?19:15,s,primary?brown:white,primary?'#ffdf86':ink);
+        plate(this.g,x-w/2,y-21,w,43,primary?'primary':selected?'selected':'soft',10);
+        const size=this.large?(sidebar?19:w<80?16:17):15;
+        this.text(x,y-1,size,s,primary||selected?brown:white,primary||selected?'#ffeca6':ink);
         this.target(x,y,w,sidebar?56:45,run);
+    }
+    private closeSeal(x:number,y:number):void{
+        plate(this.g,x-16,y-16,32,32,'soft',15);
+        this.text(x,y-1,23,'×',gold);
+    }
+    private countCapsule(x:number,y:number,w:number):void{
+        box(this.g,x,y-17,w,34,17,'#080c1fdb');
+        box(this.g,x,y-18,w,33,16,'#d3ab69');
+        box(this.g,x+1.3,y-16.7,w-2.6,30.4,15,'#121e38');
+        box(this.g,x+4,y-15,w-8,12,6,'#2a3e5b');
     }
     private home(info:ReturnType<typeof stageInfo>):void{
         const h=this.h,p=this.game.profile,r=this.game.engine.data.profileRules;
         const y=h-154,team=y-107;
         const chapter=Math.max(h*.135,this.resourceY+50);
-        box(this.g,117,chapter-18,156,36,18,'#122e38de');
-        this.text(175,chapter,info.stage>99999?14:18,t.stage(info.stage));
-        this.image('record',240,chapter,.81).node.name=t.records;
-        if(p.pendingCount)this.text(254,chapter-12,15,'●',gold);
-        this.image('banner',195,chapter+48);
-        this.text(195,chapter+47,24,info.name);
+        // Keep the distant shrine visible between the navigation and the five defenders.
+        box(this.g,0,h-222,390,142,0,'#09132c48');
+        box(this.g,0,h-191,390,111,0,'#080f256d');
+        plate(this.g,122,chapter-19,146,38,'soft',13);
+        this.text(175,chapter-1,info.stage>99999?14:this.large?21:18,t.stage(info.stage));
+        this.image('record',240,chapter,.76).node.name=t.records;
+        if(p.pendingCount)this.text(253,chapter-11,14,'●','#ff683c','#fff1ad');
+        const by=chapter+48;
+        box(this.g,86,by-21,218,42,19,'#111733b8');
+        inlay(this.g,195,by,63,32);
+        this.text(195,by+1,25,info.name,'#57301c');
+        this.text(195,by-1,25,info.name,'#fff1bc');
         const finalBoss=info.bosses[info.bosses.length-1];
         this.demo=new HomeSkirmish(this.page!,this.art,h,!!this.frame.shop.pending,finalBoss,chapter-h*.135);
         this.demo.draw(this.demoTime,this.quiet||!!this.modal);
         if(this.game.viewOnly){
-            box(this.g,81,y-22,218,44,18,'#133842ed');
+            plate(this.g,81,y-22,218,44,'dim');
             this.text(190,y-2,19,'当前只读',mint);
         }else{
-            this.image('gold',190,y);
-            this.text(157,y-2,23,p.cleared?t.replay:t.fight,brown,'#ffdf86');
-            this.image('item_012',223,y-4,.68);this.text(251,y-3,20,String(r.entry_cost));
+            plate(this.g,82,y-30,216,60,'primary',16);
+            this.text(153,y-2,this.large?28:25,p.cleared?t.replay:t.fight,brown,'#ffefad');
+            box(this.g,204,y-18,72,33,16,'#b36224');
+            box(this.g,205,y-17,70,31,15,'#502e27');
+            this.image('item_012',220,y-3,.72);
+            this.text(253,y-2,this.large?22:20,String(r.entry_cost));
             this.target(190,y,217,60,()=>p.energy<r.entry_cost?this.open('energy'):this.send('start'));
             this.startButton=this.controls[this.controls.length-1];
         }
         if(this.sidebar){
             this.image('item_012',41,y-10,.85);
-            box(this.g,7,y+8,68,26,11,ink);
+            box(this.g,7,y+8,68,26,11,'#111a33cf');
             this.text(41,y+21,this.large?18:14,t.sidebar);
             if(this.sidebar.state==='ready')this.text(64,y-22,this.large?18:14,'+'+this.sidebar.amount,gold);
             this.target(41,y,70,66,()=>this.open('sidebar'));
             this.sidebarButton=this.controls[this.controls.length-1];
         }
-        this.image(p.cleared&&!p.chest?'opened':'item_004',342,y-10,.85);
+        box(this.g,308,y+9,68,24,10,'#111a33c9');
+        this.image(p.cleared&&!p.chest?'opened':'item_004',342,y-11,.86);
         if(!p.cleared)this.image('padlock',360,y-2,1.28);
         const chestLabel=p.chest?(this.game.viewOnly?'未领取':t.claim):p.cleared?t.claimed:t.ready;
         this.text(342,y+21,14,chestLabel,p.chest?gold:white);
@@ -253,8 +289,8 @@ export class Landing {
         this.recordButton=this.controls[this.controls.length-1];
         for(const step of [-1,1]){
             const x=195+step*111,stage=info.stage+step,enabled=!this.game.viewOnly&&stage>=1&&stage<=p.passed+1;
-            box(this.g,x-20,chapter-19,40,38,17,enabled?'#24555a':'#16343aba');
-            this.text(x,chapter-2,29,step<0?t.prev:t.nextStage,enabled?gold:'#86a6a6');
+            plate(this.g,x-19,chapter-19,38,38,enabled?'soft':'dim',16);
+            this.text(x,chapter-3,29,step<0?t.prev:t.nextStage,enabled?gold:'#9dacc2');
             if(enabled&&!this.game.waiting)this.target(x,chapter,48,46,()=>this.send('selectStage',{stage}));
         }
         this.target(342,y,85,73,()=>this.open('chest'));
@@ -264,7 +300,7 @@ export class Landing {
             const cy=team-76;
             this.btn(195,cy,204,t.later,()=>this.send('openShop'));
         }
-        this.notice=this.text(195,h-103,14,this.homeMessage(),white);
+        this.notice=this.text(195,h-103,this.large?15:14,this.homeMessage(),white);
     }
     private growth():void{
         const p=this.game.profile,{playerConfig,config}=this.game.engine.data;
@@ -272,23 +308,29 @@ export class Landing {
         const percent=(n:number)=>(bp(n)/100).toFixed(2)+'%';
         const shift=this.resourceY-44;
         const gap=(this.h-232-shift)/5;
-        box(this.g,9,71+shift,372,this.h-159-shift,22,'#133842ed');
-        this.text(88,95+shift,20,t.growth,gold);this.text(227,95+shift,14,t.cost(config.training.cost));
-        this.image('record',347,95+shift,.79);
+        plate(this.g,8,70+shift,374,this.h-157-shift,'panel',17);
+        this.text(80,95+shift,this.large?22:20,t.growth,gold);
+        this.image('item_003',166,95+shift,.57);
+        this.text(247,95+shift,this.large?15:14,t.cost(config.training.cost));
+        this.image('record',347,95+shift,.76);
         const hint=!this.game.viewOnly&&p.balance<config.training.cost
             ?(p.pendingCount?t.claimToTrain:t.earnToTrain):t.next;
-        this.text(195,118+shift,14,this.game.warning||this.message||hint,this.message?gold:mint);
+        this.text(195,120+shift,this.large?15:14,this.game.warning||this.message||hint,this.message?gold:mint);
         for(let i=0;i<5;i++){
             const key=gods[i],y=184+shift+i*gap,n=p.counts[key],fav=p.preference===key;
             const atk=config.rules.base_attack+n*config.training.attack_step;
-            const ht=Math.min(94,gap-7);
-            box(this.g,16,y-ht/2,358,ht,13,fav?'#ffca64':'#8aafa9');
-            box(this.g,18,y-ht/2+2,354,ht-4,12,fav?'#fff1cf':'#f8f5e5');
-            this.image('portrait_'+key,45,y-4,.72);
-            this.text(134,y-23,16,names[i],ink,ink);
-            this.text(136,y,14,t.strength(atk,atk+config.training.attack_step),ink,ink);
+            const ht=Math.min(100,gap-7),dy=Math.min(23,ht*.265);
+            if(fav)box(this.g,14,y-ht/2-2,362,ht+4,14,'#ffe188');
+            plate(this.g,16,y-ht/2,358,ht,'paper',12);
+            const width=Math.min(53,ht*.72),scale=width/88;
+            box(this.g,50-width*.47,y-width*.47,width*.94,width*.94,width*.47,wash[i]);
+            box(this.g,18,y-ht*.29,3,ht*.58,1.5,element[i]);
+            this.image('hero_'+key,50,y,scale);
+            inlay(this.g,138,y-dy,23,14,element[i]);
+            this.text(138,y-dy,this.large?18:16,names[i],element[i],element[i]);
+            this.text(138,y,this.large?15:14,t.strength(atk,atk+config.training.attack_step),ink,ink);
             const capped=bp(n)===c.training_cap_bp;
-            this.text(135,y+23,capped?12:13,capped?t.full:t.crit(percent(n),percent(n+1)),'#16557a','#16557a');
+            this.text(137,y+dy,capped?11.5:this.large?13:12.5,capped?t.full:t.crit(percent(n),percent(n+1)),'#39465e','#39465e');
             if(this.game.viewOnly){
                 if(fav)this.text(235,y,14,t.preferred,ink,ink);
                 this.text(320,y,14,'只读',ink,ink);
@@ -296,7 +338,7 @@ export class Landing {
             }
             this.btn(235,y,70,fav?t.preferred:t.favor,()=>{
                 this.feedback(this.send('favor',{god:key}),t.prefNext(names[i]));
-            },false);
+            },false,fav);
             this.btn(320,y,78,t.training,()=>{
                 const result=this.send('train',{god:key});
                 this.feedback(result,names[i]+' · '+t.trained);
@@ -316,11 +358,11 @@ export class Landing {
     private records(y:number):void{
         const p=this.game.profile,rows=5,pages=Math.max(1,Math.ceil(p.passed/rows));
         this.historyPage=Math.min(this.historyPage,pages-1);
-        box(this.g,19,y-237,352,474,19,'#d8b16d');
-        box(this.g,21,y-235,348,470,18,ink);
-        this.text(195,y-205,21,t.records,gold);
-        this.text(338,y-205,24,'×');this.target(338,y-205,48,48,()=>this.open(''));
-        this.text(195,y-171,14,this.game.warning||(this.game.waiting?t.pending:'')||this.message||t.resources+' '+p.balance,mint);
+        plate(this.g,19,y-237,352,474,'panel',18);
+        inlay(this.g,195,y-205,59,34);
+        this.text(195,y-205,this.large?24:22,t.records,gold);
+        this.closeSeal(338,y-205);this.target(338,y-205,48,48,()=>this.open(''));
+        this.text(195,y-171,this.large?16:14,this.game.warning||(this.game.waiting?t.pending:'')||this.message||t.resources+' '+p.balance,mint);
         if(!p.passed){
             this.image('item_004',195,y-52,.9);
             this.text(195,y+1,18,t.noRecords);
@@ -330,13 +372,13 @@ export class Landing {
             const stage=p.passed-this.historyPage*rows-i;
             if(stage<1)break;
             const at=y-127+i*53,pending=p.chestState(stage)==='pending';
-            box(this.g,33,at-24,324,48,10,i%2?'#1e454e':'#1a3e47');
-            this.text(78,at,stage>999?13:15,t.stage(stage));
-            this.text(151,at,14,stageInfo(stage).name,white);
-            this.image(pending?'item_004':'opened',209,at,.58);
-            this.text(249,at,16,'+'+p.value(stage),pending?gold:mint);
-            if(pending&&this.game.viewOnly)this.text(311,at,14,'未领取',gold);
-            else if(pending&&this.game.waiting)this.text(311,at,14,'…',gold);else if(pending)this.btn(311,at,70,t.take,()=>this.take(stage));
+            plate(this.g,33,at-24,324,48,pending?'paper':'soft',9);
+            this.text(76,at,stage>999?12:14,t.stage(stage),pending?ink:white,ink);
+            this.text(148,at,14,stageInfo(stage).name,pending?ink:white,ink);
+            this.image(pending?'item_004':'opened',199,at,.54);
+            this.text(244,at,15,'+'+p.value(stage),pending?brown:mint,pending?brown:ink);
+            if(pending&&this.game.viewOnly)this.text(311,at,14,'未领取',brown,brown);
+            else if(pending&&this.game.waiting)this.text(311,at,14,'…',brown,brown);else if(pending)this.btn(311,at,70,t.take,()=>this.take(stage));
             else this.text(311,at,14,t.claimed,mint);
         }
         if(pages>1){
@@ -353,9 +395,10 @@ export class Landing {
     private maintenance():void{
         const y=this.h/2,p=this.game.profile;
         this.modal='';this.training=false;this.focus=-1;
-        box(this.g,0,0,390,this.h,0,'#051c2cbf');
-        box(this.g,27,y-151,336,302,19,'#d8b16d');
-        box(this.g,29,y-149,332,298,18,ink);
+        box(this.g,0,0,390,this.h,0,'#070c25ca');
+        plate(this.g,27,y-151,336,302,'panel',18);
+        this.image('idol',195,y-176,1.05);
+        inlay(this.g,195,y-108,83,33);
         this.text(195,y-108,23,t.handover,gold);
         this.text(195,y-63,16,t.opens(this.game.engine.data.profileRules.maintenance_until_hour));
         this.text(195,y-24,16,p.inherited?t.carried(p.inherited):t.reset,mint);
@@ -394,10 +437,11 @@ export class Landing {
     private dialog(stageName:string):void{
         const y=this.h/2,p=this.game.profile,r=this.game.engine.data.profileRules;
         this.controls=[];this.g=panel(this.page!,'Dialog');
-        box(this.g,0,0,390,this.h,0,'#051c2cbf');
+        box(this.g,0,0,390,this.h,0,'#070c25bf');
         if(this.modal==='records'){this.records(y);return;}
-        box(this.g,24,y-145,342,292,19,'#d8b16d');
-        box(this.g,26,y-143,338,288,18,ink);
+        plate(this.g,24,y-145,342,292,'panel',18);
+        inlay(this.g,195,y-83,7,94,'#bf955b');
+        box(this.g,192.5,y-85.5,5,5,2.5,gold);
         const close=()=>this.open(this.modal==='energyTest'?'energy':'');
         if(this.modal==='sidebar'&&this.sidebar){
             this.sidebarDialog(y,this.sidebar);
@@ -414,7 +458,8 @@ export class Landing {
             const pending=this.video.pending('energy'),enabled=!this.game.viewOnly&&this.video.enabled('energy');
             const feedback=this.energyRequested?this.video.feedback('energy'):'';
             this.text(195,y-107,21,enabled||pending?t.energy:t.energyInfo,gold);
-            this.text(195,y-64,24,p.energy+' / '+r.energy_limit);
+            this.image('item_012',140,y-54,.72);
+            this.text(212,y-54,this.large?24:22,p.energy+' / '+r.energy_limit);
             this.text(195,y-23,15,t.energyHint(r.recovery_ms/60000,r.natural_limit));
             if(p.energy<r.natural_limit)this.countdown=this.text(195,y+9,16,this.nextPoint(),mint);
             else this.text(195,y+9,15,t.energyReady,mint);
@@ -437,11 +482,11 @@ export class Landing {
             }
         }else if(this.modal==='help'){
             this.text(195,y-104,21,t.details,gold);
-            this.image('item_003',195,y-57);
+            this.image('item_003',195,y-51,.98);
             [t.cost(this.game.engine.data.config.training.cost),t.rules,t.trainHelp,t.bonus].forEach((s,i)=>this.text(195,y-8+33*i,15,s));
         }else{
             this.text(195,y-107,21,t.stage(p.stage)+' · '+t.ready,gold);
-            this.image(p.cleared&&!p.chest?'opened':'item_004',195,y-57);
+            this.image(p.cleared&&!p.chest?'opened':'item_004',195,y-49,.92);
             this.text(195,y-4,17,stageName+' · '+(p.chest?t.before:p.cleared?t.after:t.empty));
             this.text(195,y+28,16,this.message||t.book(p.value(p.stage)),mint);
             if(this.game.viewOnly)this.text(195,y+75,15,'当前只读',mint);
@@ -449,7 +494,7 @@ export class Landing {
             else if(!p.cleared)this.text(195,y+75,15,t.recordHint);
         }
         const side=this.modal==='sidebar'?56:50;
-        this.text(335,y-114,this.modal==='sidebar'&&this.large?30:24,'×');
+        this.closeSeal(335,y-114);
         this.target(335,y-114,side,side,close);
         this.btn(195,y+186,120,t.back,close,false);
     }
@@ -469,24 +514,28 @@ export class Landing {
         }
         if(this.training)this.growth();else this.home(info);
         const row=this.resourceY;
-        box(this.g,19,row-20,135,40,20,'#122e38ea');
+        this.countCapsule(19,row,135);
         this.image('item_012',39,row-1,.87);
         const canAdd=!this.game.viewOnly&&this.video.enabled('energy')&&p.energy+r.ad_energy<=r.energy_limit;
-        this.text(canAdd?91:99,row,17,p.energy+' / '+r.energy_limit);
+        this.text(canAdd?91:99,row,this.large?18:17,p.energy+' / '+r.energy_limit);
         if(canAdd)this.text(135,row,23,'+',gold);
         this.target(86,row,136,48,()=>this.open('energy'));
-        box(this.g,162,row-20,105,40,20,'#122e38ea');
-        this.image('item_003',180,row-1,.88);this.text(225,row,17,String(p.balance));
+        this.countCapsule(162,row,105);
+        this.image('item_003',180,row-1,.86);
+        this.text(225,row,p.balance>99999?14:this.large?18:17,String(p.balance));
         this.target(215,row,106,48,()=>this.open('help'));
-        box(this.g,0,h-80,390,80,0,'#10333df5');
+        box(this.g,0,h-80,390,80,0,'#0c132af7');
+        box(this.g,0,h-80,390,1.5,0,'#dfb565');
+        box(this.g,193,h-66,1.5,42,.7,'#a68a5a');
         for(let i=0;i<2;i++){
             const x=97.5+i*195,active=!!i===this.training;
             if(active){
-                box(this.g,x-94,h-78,188,66,12,'#286567');
-                box(this.g,x-73,h-80,146,4,2,gold);
+                plate(this.g,x-89,h-73,178,57,'soft',13);
+                box(this.g,x-43,h-74,86,2,1,gold);
+                inlay(this.g,x,h-23,4,25);
             }
-            this.image(i?'bloom':'cross',x-44,h-45);
-            this.text(x+20,h-45,18,i?t.growth:t.tab,active?gold:white);
+            this.image(i?'bloom':'cross',x-44,h-46,active?1:.85);
+            this.text(x+20,h-46,this.large?20:18,i?t.growth:t.tab,active?gold:'#d5e4ee');
             this.target(x,h-42,190,72,()=>this.tab(!!i));
         }
         if(this.modal)this.dialog(info.name);

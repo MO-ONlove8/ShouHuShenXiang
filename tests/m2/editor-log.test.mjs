@@ -13,3 +13,9 @@ test('Creator still rejects import, script and asset failures alongside statisti
       'Error: '+diagnostic,warnings[0]+' Missing class',warnings[0].replace('transport','compile')];
     assert.deepEqual(editorFailures([...warnings,...errors]),errors);
 });
+test('Creator accepts a terminated engine worker only in a clean successful shutdown',()=>{
+    const exit='2026-12-30 14:10:59 - debug: Error: Exit process with code:null, signal:SIGTERM in task build-engine';
+    const errors=[exit+' Missing class',exit.replace('debug','error'),exit.replace('SIGTERM','SIGKILL'),'Error: asset'];
+    assert.deepEqual(editorFailures([exit,exit+'\r    at ChildProcess.emit (node:events:519:28)',...errors],36),errors);
+    assert.deepEqual(editorFailures([exit],1),[exit]);
+});
