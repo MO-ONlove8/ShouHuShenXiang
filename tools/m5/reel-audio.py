@@ -2,7 +2,7 @@
 
 Python 3, NumPy and ffmpeg. Run with --write to rebuild the reel_* samples and
 their bank entries, or --check to verify the bank, durations and decoded peaks.
-Add --ice-only to regenerate or audition just the phoenix and orb.
+Use --ice-only for the phoenix and orb or --thunder-only for the first chain contact.
 """
 import argparse
 import importlib.util
@@ -229,20 +229,25 @@ def ffmpeg(*args, data=None):
                           check=True, stdout=subprocess.PIPE).stdout
 
 
-def local_phoenix(config):
-    """An optional local-only WAV replaces the entire call, including its tail.
-    Without it the normal original sound pack remains fully reproducible.
-    """
-    path = ROOT / 'production/local-audio/phoenix.wav'
+def local_effect(key, config):
+    """Use a complete local-only take if present. The authored pack is the fallback."""
+    name = 'phoenix' if key == 'reel_wing' else 'thunder-contact'
+    path = ROOT / 'production/local-audio' / (name+'.wav')
     if not path.exists():
         return None
     raw = ffmpeg('-i',str(path),'-ar',str(SR),'-ac','1','-f','f32le','pipe:1')
     source = np.frombuffer(raw,'<f4')
     if not 0 < len(source) <= 5 * SR or np.max(np.abs(source)) > 1.:
-        raise ValueError('Invalid local phoenix effect')
+        raise ValueError('Invalid local effect: '+name)
     pcm = np.repeat(source[:,None],2,axis=1)
     # No synthesis, pitch shift, time stretch or additional mix layers.
-    return pcm, dict(config,duration=round(len(source)/SR,4),gain=.53), -20.5
+    duration = round(len(source)/SR,4)
+    if key == 'reel_wing':
+        return pcm, dict(config,duration=duration,gain=.53), -20.5
+    # A cast is audible once at first contact. A paired chain shares its gap,
+    # independent of the longer repeat window for ordinary impact variants.
+    return pcm, dict(duration=duration,gain=.50,group='discharge',gap=.4,
+                     priority=config['priority'],duck_db=config['duck_db']), -22
 
 
 def main():
@@ -250,14 +255,17 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--write', action='store_true')
     mode.add_argument('--check', action='store_true')
-    parser.add_argument('--ice-only', action='store_true',
+    subset = parser.add_mutually_exclusive_group()
+    subset.add_argument('--ice-only', action='store_true',
                         help='Limit changed and verified clips to the phoenix and ice orb')
-    parser.add_argument('--phoenix-only',action='store_true',
+    subset.add_argument('--phoenix-only',action='store_true',
                         help='Only rebuild the large bird and its audio bank entry')
+    subset.add_argument('--thunder-only',action='store_true',
+                        help='Only rebuild the first chain contact and its audio bank entry')
     parser.add_argument('--preview',type=Path,help='Write the uncompressed, mastered phoenix to a new WAV')
     args = parser.parse_args()
     bank = json.loads(BANK.read_text(encoding='utf8'))
-    if args.write and not (args.ice_only or args.phoenix_only):
+    if args.write and not (args.ice_only or args.phoenix_only or args.thunder_only):
         bank['clips']['bless'].update(group='bless',priority=5,gap=.48)
     assert bank['clips']['bless']['group']=='bless'
     total = 0
@@ -266,8 +274,10 @@ def main():
             continue
         if args.phoenix_only and key!='reel_wing':
             continue
-        if key=='reel_wing':
-            override = local_phoenix(config)
+        if args.thunder_only and key!='reel_thunder0':
+            continue
+        if key in ('reel_wing','reel_thunder0'):
+            override = local_effect(key,config)
             if override is not None:
                 pcm,config,target = override
         if args.preview and key=='reel_wing':
@@ -308,6 +318,8 @@ def main():
         'counter': {'impact':.38},
         'impact': {'skill':.22},
     }.items():
+        if args.thunder_only:
+            continue
         if args.phoenix_only and key != 'phoenix':
             continue
         if args.ice_only and key not in ('phoenix', 'ice_orb'):

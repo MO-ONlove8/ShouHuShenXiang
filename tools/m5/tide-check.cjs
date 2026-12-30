@@ -6,12 +6,13 @@
 'use strict';
 const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
 const previous=process.argv.includes('--previous');
-const mist=process.env.M2_DELIVERY==='m5mist';
+const arc=process.env.M2_DELIVERY==='m5arc';
+const mist=arc||process.env.M2_DELIVERY==='m5mist';
 const crest=mist||process.env.M2_DELIVERY==='m5crest';
 const frost=crest||process.env.M2_DELIVERY==='m5frost';
-process.env.M2_DELIVERY=mist?'m5mist':crest?'m5crest':frost?'m5frost':previous?'m5trio':'m5tide';
+process.env.M2_DELIVERY=arc?'m5arc':mist?'m5mist':crest?'m5crest':frost?'m5frost':previous?'m5trio':'m5tide';
 const {run}=require('../m2/play.cjs');
-const out=path.resolve(__dirname,mist?'../../production/technical/mist-check':crest?'../../production/technical/crest-check':frost?'../../production/technical/frost-check':'../../production/technical/tide-check');
+const out=path.resolve(__dirname,arc?'../../production/technical/arc-check':mist?'../../production/technical/mist-check':crest?'../../production/technical/crest-check':frost?'../../production/technical/frost-check':'../../production/technical/tide-check');
 const cases=[
   {seed:7,god:'fire',grant:{90:'wind',180:'water'},end:380},
   {seed:20,god:'ice',grant:{},end:200}

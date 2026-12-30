@@ -2,11 +2,11 @@
 
 竖屏五神守城游戏。召唤神灵，合成同神同阶的角色，在战斗中选择强化，守住城墙和神像。
 
-## 紫电冰凰
+## 紫雷连锁
 
-雷神的普攻沿紫色电弧推进，接触敌人后从该点继续跳转。双链分头选敌，暂停、失锁和视口变化均按当前战斗状态更新。冰凤凰重绘了头部、翼尖和尾羽，每帧的有效像素从 252×260 提升到 336×296。
+雷神普攻从手边发出，电头碰到敌人后跟随目标。每隔 0.25 秒结算一次命中，上一段电弧在跳转后短暂保留。基础攻击间隔、每段伤害、双链分头索敌和 3 / 5 / 7 个目标上限保持原设定。冰凤凰已恢复到风刃潮汐版的 16 帧造型。
 
-公开版使用项目自制的 2.47 秒凤鸣。音频构建工具支持本地替换专用 WAV，仓库不分发替换音源。运行时只读取工程中已打包的声音。
+本仓库使用项目自制的电弧和声音，包括 2.47 秒凤鸣。构建工具也支持在本地替换电弧图集、雷电首跳声和凤鸣。运行时只读取已打包的资源。
 
 ## 风刃潮汐
 
@@ -66,7 +66,7 @@
 
 ```powershell
 node --test --test-concurrency=2 tests/t2/*.test.mjs tests/m2/*.test.mjs tests/m3/*.test.mjs tests/m4/*.test.mjs tests/m5/*.test.mjs
-$env:M2_DELIVERY = 'm5mist'
+$env:M2_DELIVERY = 'm5arc'
 node tools/m2/build.mjs web-mobile
 node tools/m2/offline.cjs
 node tools/m2/offline.cjs --check
@@ -94,4 +94,4 @@ node tools/m5/tide-vfx.cjs --check
 node tools/m5/surge-vfx.cjs --check
 ```
 
-运行时包使用本地账户，不包含平台登录凭据。离线试玩文件由构建命令生成到 production/technical/m5mist-2026-12-30。通过素材检查后，如需实际写回图集与音频，可在对应脚本中使用 --write 选项。
+运行时包使用本地账户，不包含平台登录凭据。离线试玩文件由构建命令生成到 production/technical/m5arc-2026-12-30。通过素材检查后，如需实际写回图集与音频，可在对应脚本中使用 --write 选项。

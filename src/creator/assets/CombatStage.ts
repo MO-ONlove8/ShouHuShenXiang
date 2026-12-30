@@ -1,5 +1,5 @@
 import { frontFrames } from './FrontFrames';
-import { Lightning } from './Lightning';
+import { Lightning, arcLift } from './Lightning';
 import { enemyFrames } from './EnemyFrames';
 import { EnemyMotion } from './EnemyMotion';
 import { Graphics, Node, Label, Color } from 'cc';
@@ -62,6 +62,7 @@ export class CombatStage {
     private scratch=new Map<string,any>();
     private drawOrder:any[]=[];
     private struck=new Map<string,number>();
+    private shocked=new Map<string,number>();
     private poses=new Map<string,number>();
     private changed=new Map<string,number>();
     private swings=new Map<string,number>();
@@ -90,7 +91,7 @@ export class CombatStage {
         this.sound.resetAttacks();
         this.fireTime=0;
         this.firePool.end();
-        this.arcs.reset();this.cursor=0;this.units.clear();this.motions.clear();this.struck.clear();this.poses.clear();this.changed.clear();
+        this.arcs.reset();this.cursor=0;this.units.clear();this.motions.clear();this.struck.clear();this.shocked.clear();this.poses.clear();this.changed.clear();
         this.swings.clear();this.steps.clear();this.effects.length=0;this.frostEnds.clear();this.castle=0;
         this.damage.clear();this.hud.reset();
     }
@@ -121,7 +122,7 @@ export class CombatStage {
             if(e.action!=='combat')continue;
             if(e.kind==='ability-start'){
                 let carrier:string|undefined;
-                this.hud.cast(e.sourceId,t,e.role==='core');
+                this.hud.cast(e.sourceId,t,e.role==='core',e.god==='thunder'&&e.role==='body');
                 if(e.role==='body'||(e.role==='innate'&&e.god==='wind')){
                     const source=frame.roster.units.find((u:any)=>u.id===e.sourceId);
                     if(source&&e.god==='thunder'&&e.role==='body')this.arcs.start(e.id,source.slot,this.h,t);
@@ -146,7 +147,10 @@ export class CombatStage {
                 const u=lookup(e.targetId);
                 if(!u)continue;
                 const chained=e.segmentId?.startsWith('chain:');
-                if(chained)this.arcs.contact(e.attackId,this.x(u.position),this.y(u.position)-(u.boss?57:20),t);
+                if(chained){
+                    this.arcs.contact(e.attackId,this.x(u.position),this.y(u.position)-arcLift(u.boss),t);
+                    if(e.hpLoss>0)this.shocked.set(e.targetId,t+.125);
+                }
                 const cast=battle.abilities.instances.get(e.attackId);
                 const accent=cast?.role==='innate'&&(cast.god==='wind'||cast.god==='thunder');
                 if(accent){
@@ -163,7 +167,7 @@ export class CombatStage {
                 // round hit here would make it look like the basic projectile.
                 if(!chained&&(!accent||cast.god!=='wind'))
                     this.burst(this.art.sheets[key]?key:'hit'+element(e.element),p,t,.41,quiet?.72:e.critical?1.35:1,lift);
-                if(!accent)this.sound.hit(e.element,!!e.critical,t,now,e.attackId);
+                if(!accent)this.sound.hit(e.element,!!e.critical,t,now,e.attackId,e.segmentId);
             }else if(e.kind==='overload-explosion')this.burst('ignite',e.center,t,.34);
             else if(e.kind==='actor-event'){
                 const a=e.event,u=lookup(a.enemyId);
@@ -253,7 +257,8 @@ export class CombatStage {
         const kick=quiet?0:clamp(1-(now-(this.struck.get(id)??-2))/.15);
         const zoom=u.boss?1.25:.52;
         this.ground.draw('shadow',0,x,y,zoom*shadow,zoom*shadow,0,shadow);
-        this.army.draw(key,pose,x,y-offset-kick*3,side*size,size,u.downed&&!frames?73:lean+kick*5,u.downed?.72:1,u.frozen);
+        const tone=!quiet&&this.shocked.has(id)?0xff555e:0xffffff;
+        this.army.draw(key,pose,x,y-offset-kick*3,side*size,size,u.downed&&!frames?73:lean+kick*5,u.downed?.72:1,u.frozen,tone);
         if(frames&&!u.downed)this.badge(u,x,y-offset-(u.boss?87:53));
         if(u.boss||pet){
             const w=u.boss?74:pet?35:23,top=Math.max(77+this.hud.headerOffset,y-(u.boss?106:pet?52:45));
@@ -346,6 +351,7 @@ export class CombatStage {
         this.flight.sync(f,engine.battle.field,current);
         this.arcs.sync(f,engine.battle.field,current,this.h);
         this.sound.flush(f.now);
+        for(const [id,until] of this.shocked)if(now>=until)this.shocked.delete(id);
         for(const id of this.motions.keys())if(!current.has(id))this.motions.delete(id);
         const ai=engine.battle.actors;
         for(const u of actors)this.actor(u,now,quiet,engine.data.actorConfig,ai.enemies.get(u.originalId),current);

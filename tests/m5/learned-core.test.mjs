@@ -15,7 +15,12 @@ for(const [side,engine] of [['client',client],['replay',replay]]){
         const action=(op,cardId)=>game.handle('choice',{choiceId:choice.id,action:{op,cardId}});
         assert.ok(action('select','water_core_1').accepted);
         game.advance(1);
-        const ready=()=>game.frame().roster.units.find(u=>u.god==='water').coreReadiness;
+        // The roster is in slot order. A later one-star summon can occupy
+        // a lower slot than the highest-tier, earliest-spawned first caster.
+        const [caster]=game.frame().roster.units.filter(u=>u.god==='water')
+            .sort((a,b)=>b.tier-a.tier||a.spawnOrder-b.spawnOrder);
+        assert.ok(caster);
+        const ready=()=>game.frame().roster.units.find(u=>u.id===caster.id).coreReadiness;
         assert.ok(!ready());
         assert.ok(action('confirm').accepted);
         const learned=game.frame().now;

@@ -123,7 +123,7 @@ if (require.main===module) {
     assert(client.includes('LOCAL_ONLY_BUILD')&&!client.includes('__m3Service'),'Unexpected account client');
   }
   const packed=pack(input,manifest);
-  const primary=['m5pocket','m5reel','m5trio','m5tide','m5frost','m5crest','m5mist'].includes(version)?packed.replaceAll('#102d2b','#0b1129')
+  const primary=['m5pocket','m5reel','m5trio','m5tide','m5frost','m5crest','m5mist','m5arc'].includes(version)?packed.replaceAll('#102d2b','#0b1129')
     .replaceAll('守护神像 · 潮膜来袭','守护神像 · 暮色石庭'):packed;
   const pages=[[demo,primary]];
   if(!localOnly&&(version==='m210'||campaign)){

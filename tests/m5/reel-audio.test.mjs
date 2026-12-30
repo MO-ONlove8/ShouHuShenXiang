@@ -35,10 +35,17 @@ test('innate feedback remains audible immediately after a plain hit',()=>{
 test('five elements keep their own impact variants and critical timbre',()=>{
     for(const god of ['wind','water','fire','ice','thunder']){
         const budget=new VoiceBudget(bank);
-        for(let i=0;i<7;i++)assert.equal(bank.clips['reel_'+god+i].family,'impact_'+god);
-        assert.ok(budget.take('reel_'+god+'0',0,0)>=0);
-        assert.equal(budget.take('reel_'+god+'1',.94,0),-1);
-        assert.ok(budget.take('reel_'+god+'1',.95,0)>=0);
+        const first=god==='thunder'&&bank.clips.reel_thunder0.group==='discharge'?1:0;
+        if(first){
+            assert.ok(budget.take('reel_thunder0',0,0)>=0);
+            assert.equal(budget.take('reel_thunder0',.39,0),-1);
+            assert.ok(budget.take('reel_thunder0',.40,0)>=0);
+            budget.reset();
+        }
+        for(let i=first;i<7;i++)assert.equal(bank.clips['reel_'+god+i].family,'impact_'+god);
+        assert.ok(budget.take('reel_'+god+first,0,0)>=0);
+        assert.equal(budget.take('reel_'+god+(first+1),.94,0),-1);
+        assert.ok(budget.take('reel_'+god+(first+1),.95,0)>=0);
         assert.ok(budget.take('reel_crit_'+god,1,.02)>=0);
     }
 });

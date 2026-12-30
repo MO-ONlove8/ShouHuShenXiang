@@ -61,6 +61,8 @@ function validateHost() {
 function tune(data, spec) {
     const {config,playerConfig}=data;
     playerConfig.learned_core_windup_s=spec.learned_core_windup_s;
+    // Seconds from each live thunder body lock to its one damage tick, including the first.
+    playerConfig.gods.thunder.body.pulse_s=spec.thunder_pulse_s;
     playerConfig.gods.ice.body.base_pierce_targets=spec.ice_base_pierce_targets;
     // Live first-contact tide and outer wind capture. T1 retains the original tables.
     playerConfig.gods.water.core.tide_radius_u=spec.pet_tide_radius_u;
@@ -131,6 +133,7 @@ async function generate(clientVersion,clientViews=false,clientProjection) {
                 assert.equal(sha(input),evidence.inputs[file]?.sha256,'T1 drift: '+file);
                 let contents=require('./targeted.cjs')(file,input);
                 contents=require('./tide.cjs')(file,contents);
+                contents=require('./arc.cjs')(file,contents);
                 for(const extend of extensions)contents=extend(file,contents);
                 if(clientViews)contents=require('./target-views.cjs')(file,contents);
                 if(clientViews)contents=require('./fast-events.cjs')(file,contents);

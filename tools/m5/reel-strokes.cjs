@@ -139,7 +139,18 @@ async function render(){
       for(let i=0;i<10;i++)cell(704+i*132,1840,132,132,128/68,66,66,()=>point(i,true));
       return canvas.toDataURL().split(',')[1];
     });
-    const png=await sharp(Buffer.from(data,'base64')).png({palette:true,colours:256,dither:.2,effort:7}).toBuffer();
+    // A local sheet replaces only the isolated arc, leader and discharge rows.
+    // Without it, the fully procedural sheet above remains reproducible.
+    const optional=path.join(root,'production/local-effects/thunder.png');
+    let atlas=sharp(Buffer.from(data,'base64'));
+    if(fs.existsSync(optional)){
+      const strip=await sharp(optional).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+      assert.deepEqual([strip.info.width,strip.info.height,strip.info.channels],[2048,516,4]);
+      const original=await atlas.ensureAlpha().raw().toBuffer();
+      original.set(strip.data,1456*2048*4);
+      atlas=sharp(original,{raw:{width:2048,height:1972,channels:4}});
+    }
+    const png=await atlas.png({palette:true,colours:256,dither:.2,effort:7}).toBuffer();
     const {data:rgba,info:{width:w,height:h}}=await sharp(png).ensureAlpha().raw().toBuffer({resolveWithObject:true});
     let x0=w,x1=0,y0=h,y1=0;
     for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(rgba[(y*w+x)*4+3]>1){

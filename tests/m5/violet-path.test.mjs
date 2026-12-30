@@ -32,13 +32,13 @@ const {handX,handY}=await import(header);
 const h=844;
 const close=(x,y)=>assert.ok(Math.abs(x-y)<1e-6,x+' != '+y);
 const worldX=x=>28+3.14*x;
-const worldY=(y,boss=false)=>h-300-y*4.24-(boss?57:20);
+const worldY=(y,boss=false)=>h-300-y*4.24-(boss?23:7);
 function model(){
     const sprites=[],view=new Lightning(sprites,{});
     const targets=new Map(),field=new Map();
     const rods=key=>sprites.map(s=>s.frame).filter(f=>f?.[0]==='reel_'+key);
     const shot=(id,target,x,y)=>{
-        field.set(id,{speed:240,lock:{originalId:target,lifeSegmentId:target+':1'}});
+        field.set(id,{speed:240,pulseS:.25,lock:{originalId:target,lifeSegmentId:target+':1'}});
         return {id,kind:'thunder',position:{x,y}};
     };
     const target=(id,x,y,boss=false)=>targets.set(id,{position:{x,y},boss,lifeSegmentId:id+':1'});
@@ -48,40 +48,46 @@ function model(){
     };
     return {view,sprites,rods,shot,target,sync};
 }
-test('a long lightning shot advances at field speed and interpolates between ticks without early discharge',()=>{
+test('a distant leader stretches, holds a moving lock, and cannot discharge on its own',()=>{
     const {view,rods,sync,target,shot}=model();
     const startX=handX(3,'thunder'),startY=handY(3,h,'thunder');
     target('a',50,96);
     view.start('first',3,h,0);
-    // The actor and field have stopped at .15 while the battle already reads .20.
-    sync(.20,[shot('first','a',50,36)],.15);
-    for(const time of [.20,.22,.24]){
+    sync(.05,[shot('first','a',50,96)],.04);
+    const span=Math.min(.25*.65,Math.hypot(worldX(50)-startX,worldY(96)-startY)/3100);
+    for(const time of [.05,.08,.12,.18,.20]){
         view.draw(time,false);
         const [head]=rods('leader'),[arc]=rods('arc');
-        close(head[2],startX+(worldX(50)-startX)*time/.4);
-        close(head[3],startY+(worldY(96)-startY)*time/.4);
+        const u=Math.min(1,time/span);
+        close(head[2],startX+(worldX(50)-startX)*u);
+        close(head[3],startY+(worldY(96)-startY)*u);
         close(arc[2],startX);close(arc[3],startY);
         assert.equal(rods('contact').length,0);
     }
     const frozen=rods('leader');
-    view.draw(.20,false);assert.deepEqual(rods('leader'),frozen);
-    sync(.25,[shot('first','a',50,60)]);
-    view.draw(.25,false);assert.ok(rods('leader')[0][3]<frozen[0][3]);
+    view.draw(.16,false);assert.deepEqual(rods('leader'),frozen);
+    target('a',49,93);
+    sync(.24,[shot('first','a',49,93)]);
+    view.draw(.24,false);
+    close(rods('leader')[0][2],worldX(49));
+    close(rods('leader')[0][3],worldY(93));
+    assert.equal(rods('contact').length,0);
     sync(.30);view.draw(.30,false);
     for(const key of ['arc','contact','leader'])assert.equal(rods(key).length,0);
 });
-test('retargeting starts at the confirmed hit, keeps a faint prior trace and removes short-hop clutter',()=>{
+test('retargeting starts at the confirmed hit and retains a four-frame overlapping arc',()=>{
     const {view,rods,sync,target,shot}=model();
     view.start('first',0,h,0);
     view.contact('first',worldX(25),worldY(70),.3);
     target('b',49,70);
-    sync(.35,[shot('first','b',37,70)]);
-    view.draw(.35,false);
+    sync(.39,[shot('first','b',49,70)]);
+    view.draw(.39,false);
     const arcs=rods('arc');
     assert.equal(arcs.length,2);
-    assert.ok(arcs[0][7]<.5&&arcs[1][7]>.8);
+    assert.equal(arcs[0][1],8);
+    assert.ok(arcs[0][7]>.85&&arcs[0][7]<arcs[1][7]);
     close(arcs[1][2],worldX(25));close(arcs[1][3],worldY(70));
-    close(rods('leader')[0][2],worldX(37));
+    close(rods('leader')[0][2],worldX(49));
     assert.equal(rods('contact').length,1);
     // Two subsequent contacts can both arrive before the next display frame.
     view.contact('first',worldX(49),worldY(70),.4);
@@ -90,8 +96,8 @@ test('retargeting starts at the confirmed hit, keeps a faint prior trace and rem
     assert.equal(rods('arc').length,1);
     assert.equal(rods('contact').length,3);
     assert.equal(rods('leader').length,0);
-    sync(.57);view.draw(.57,false);assert.equal(rods('arc').length,0);
-    sync(.76);view.draw(.76,false);assert.equal(rods('contact').length,0);
+    sync(.58);view.draw(.58,false);assert.equal(rods('arc').length,0);
+    sync(.79);view.draw(.79,false);assert.equal(rods('contact').length,0);
 });
 test('dual chains keep separate locks, discard a replaced target and clear on reset',()=>{
     const {view,rods,sprites,sync,target,shot}=model();
@@ -113,16 +119,16 @@ test('resuming mid-flight or mid-hop recovers the current segment without invent
     const {view,rods,target,shot}=model();
     const actors=target('enemy',50,96),q={...shot('bolt','enemy',50,48),bornAt:2};
     const f={now:2.2,projectiles:[q],roster:{units:[{id:'source',slot:3}]}};
-    const live={sourceId:'source',speed:240,lock:{originalId:'enemy',lifeSegmentId:'enemy:1'}};
+    const live={sourceId:'source',pulseS:.25,speed:240,lock:{originalId:'enemy',lifeSegmentId:'enemy:1'}};
     const field={now:f.now,get:()=>live};
     view.sync(f,field,actors,h);view.draw(f.now,false);
-    close(rods('leader')[0][3],(handY(3,h,'thunder')+worldY(96))*.5);
+    close(rods('leader')[0][3],worldY(96));
     view.reset();
     live.lastContact={time:2.1,targetId:'past',point:{x:50,y:48}};
     q.position.y=72;f.roster.units=[];
     view.sync(f,field,actors,h);view.draw(f.now,false);
     close(rods('arc')[0][3],worldY(48));
-    close(rods('leader')[0][3],worldY(72));
+    close(rods('leader')[0][3],worldY(48)-(.1-1/24)*3100);
     assert.equal(rods('contact').length,0);
 });
 test('three real chain contacts preserve the launch clock and never spawn extra hits on redraw',()=>{
@@ -169,6 +175,6 @@ test('a viewport change reprojects a jumping chain instead of using the old scre
     view.sync(f,field,actors,h);view.draw(f.now,false);
     close(rods('arc')[0][3],worldY(20));
     view.sync(f,field,actors,694);view.draw(f.now,false);
-    close(rods('arc')[0][3],694-300-20*2.74-20);
+    close(rods('arc')[0][3],694-300-20*2.74-7);
     assert.equal(rods('contact').length,0);
 });

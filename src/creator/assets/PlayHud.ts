@@ -100,7 +100,7 @@ export class PlayHud {
     private roster:any[]=[];
     private maxTier=0;
     private signature='';
-    private born=new Map<string,{at:number;core:boolean}>();
+    private born=new Map<string,{at:number;core:boolean;arc:boolean}>();
     private handClock=0;
     private canCharge=false;
     private quietHands=false;
@@ -340,10 +340,11 @@ export class PlayHud {
         else this.ghost.hide();
     }
     /** Example: cast(e.sourceId,e.at,e.role==='core'). Coalesce simultaneous dual shots. */
-    cast(id:string,time:number,core=false):void{
+    cast(id:string,time:number,core=false,arc=false):void{
         const last=this.born.get(id);
-        if(!last)this.born.set(id,{at:time,core});
+        if(!last)this.born.set(id,{at:time,core,arc});
         else if(time>=last.at){
+            last.arc=arc&&(last.at!==time||last.arc);
             last.core=core||(last.at===time&&last.core);
             last.at=time;
         }
@@ -356,10 +357,12 @@ export class PlayHud {
             const i=u.slot,s=this.slots[i],key=u.god;
             const last=this.born.get(u.id);
             let d=last?now-last.at:Infinity,big=!!last?.core;
+            let arc=!!last?.arc;
             if(d>=followThrough&&this.canCharge){
                 const body=u.bodyReadiness?.remaining,innate=u.innateReadiness?.remaining,core=u.coreReadiness?.remaining;
                 const next=Math.min(body>0?body:Infinity,innate>0?innate:Infinity);
                 big=core>0&&core<=coreWindup&&core<=next;
+                arc=!big&&key==='thunder'&&next===body;
                 // Never predict a release before the next authoritative tick.
                 const wait=(big?core:next)-residual;
                 d=wait<=(big?coreWindup:windup)?-Math.max(.001,wait):Infinity;
@@ -371,6 +374,13 @@ export class PlayHud {
             const spring=quiet?0:(big?3.5:1.95)*out-1.03*lift-.45*Math.sin(wave);
             const spin=quiet?0:.024*Math.sin(wave*.91)+(key==='water'?-1:1)*(.056*lift-.054*out);
             s.unit.put(miniKeys[key],pose?1:0,px(i),py(i,h)-2-spring,.91,.91,-spin*180/Math.PI);
+            if(arc&&!big){
+                // One small spark at release, including when both forks fire.
+                const alpha=smooth((d+.047)/.047)*(1-smooth(d/.069));
+                if(!(alpha>0)||this.dragId||this.preview)s.hand.hide();
+                else s.hand.put('reel_leader',0,handX(i,key),handY(i,h,key),1,1,0,quiet?.36*alpha:alpha);
+                continue;
+            }
             const glow=glowKeys[key],lead=big?coreWindup:windup;
             if(d< -lead||d>=followThrough||this.dragId||this.preview||!this.art.sheets[glow]){
                 s.hand.hide();continue;

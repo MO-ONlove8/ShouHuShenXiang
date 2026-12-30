@@ -10,16 +10,18 @@ type Point={x:number;y:number};
 type Target={position:Point;lifeSegmentId:string;boss?:boolean;downed?:boolean;attackable?:boolean};
 type Snapshot={now:number;projectiles:readonly {kind:string;id:string;position:Point;bornAt?:number}[];
     roster:{units:readonly {id:string;slot:number}[]}};
-type Field={now:number;get(id:string):{speed:number;sourceId:string;
+type Field={now:number;get(id:string):{speed:number;sourceId:string;pulseS?:number;
     lock?:{originalId:string;lifeSegmentId:string};
     lastContact?:{targetId:string;time:number;point:Point}|null}|null};
-type Arc={x:number;y:number;at:number;seed:number;hop:number};
+type Arc={x:number;y:number;at:number;hop:number};
 type Path=Arc&{slot:number;stamp:number;span:number;progress:number;tx:number;ty:number};
 type Flash=Arc&{id:string;tx:number;ty:number;hit:number;tail:boolean};
 const degrees=180/Math.PI;
-const fadeSeconds=.105,flashSeconds=.24;
+const fps=24,fadeSeconds=4/fps,flashSeconds=9/fps;
+const leaderSpeed=3100;
 const screenX=(p:Point)=>28+3.14*p.x;
-const screenY=(p:Point,h:number,boss=false)=>h-300-p.y*(h-420)/100-(boss?57:20);
+export const arcLift=(boss=false)=>boss?23:7;
+const screenY=(p:Point,h:number,boss=false)=>h-300-p.y*(h-420)/100-arcLift(boss);
 
 export class Lightning {
     private paths=new Map<string,Path>();
@@ -44,21 +46,21 @@ export class Lightning {
     /** For an actual basic cast, start(e.id,source.slot,height,e.at). */
     start(id:string,slot:number,h:number,time:number):void{
         this.paths.set(id,{slot,x:handX(slot,'thunder'),y:handY(slot,h,'thunder'),at:time,hop:0,
-            seed:slot*3,stamp:0,span:0,progress:0,tx:0,ty:0});
+            stamp:0,span:0,progress:0,tx:0,ty:0});
     }
     /** Only for a resolved chain segment, e.g. contact(e.attackId,x,y,e.at). */
     contact(id:string,x:number,y:number,at:number):void{
         const link=this.paths.get(id);
         if(!link||at<link.at)return;
-        // On a cluster of short hops, preserve every real star but only
+        // On a cluster of short hops, preserve every real flash but only
         // the most recent outgoing filament from this one chain.
         for(let i=this.flashes.length-1;i>=0;i--){
             const old=this.flashes[i];
             if(old.id===id){old.tail=false;break;}
         }
-        this.flashes.push({id,x:link.x,y:link.y,seed:link.seed,hop:link.hop,at:link.at,
+        this.flashes.push({id,x:link.x,y:link.y,hop:link.hop,at:link.at,
             tx:x,ty:y,hit:at,tail:true});
-        link.x=x;link.y=y;link.at=at;link.hop++;link.seed+=7;link.progress=0;
+        link.x=x;link.y=y;link.at=at;link.hop++;link.progress=0;
     }
     /** Call sync(frame,battle.field,current,height) after processing all hit events. */
     sync(f:Snapshot,field:Field,actors:ReadonlyMap<string,Target>,h:number):void{
@@ -92,11 +94,15 @@ export class Lightning {
             a.stamp=stamp;
             const p=target.position;
             a.tx=screenX(p);a.ty=screenY(p,h,target.boss);
-            // Field snapshots can lag the controller by a partial motion
-            // step. Use the field clock for travel already covered, then
-            // project the remaining distance using this leader's actual speed.
-            const remaining=Math.hypot(p.x-shot.position.x,p.y-shot.position.y);
-            a.span=Math.max(0,field.now-a.at)+remaining/live.speed;
+            // The leader reaches the moving lock early and stays attached.
+            // A resolved hit, never the animation, starts the next pulse.
+            if(live.pulseS){
+                const distance=Math.hypot(a.tx-a.x,a.ty-a.y);
+                a.span=Math.min(live.pulseS*.65,Math.max(1/fps,distance/leaderSpeed));
+            }else{
+                const remaining=Math.hypot(p.x-shot.position.x,p.y-shot.position.y);
+                a.span=Math.max(0,field.now-a.at)+remaining/live.speed;
+            }
         }
         for(const [id,a] of this.paths)if(a.stamp!==stamp)this.paths.delete(id);
     }
@@ -110,32 +116,33 @@ export class Lightning {
             if(age>=flashSeconds)continue;
             this.flashes[count++]=f;
             if(age>=0&&age<fadeSeconds&&f.tail){
-                const u=1-age/fadeSeconds;
-                this.line(f,f.tx,f.ty,f.hit,(quiet?.35:.93)*u*u,quiet);
+                const u=Math.min(1,(fadeSeconds-age)*fps/2);
+                this.line(f,f.tx,f.ty,6+Math.floor(age*fps),(quiet?.35:1)*u,quiet);
             }
         }
         this.flashes.length=count;
         for(const a of this.paths.values()){
-            const age=now-a.at;
+            const age=now-a.at-(a.hop?1/fps:0);
             if(age<0)continue;
             const u=a.progress=Math.max(a.progress,a.span>0?Math.min(1,age/a.span):1);
             const x=a.x+(a.tx-a.x)*u,y=a.y+(a.ty-a.y)*u;
-            this.line(a,x,y,now,quiet?.55:1,quiet);
-            this.take().put('reel_leader',quiet?3:age*28%8,x,y,1,1,0,quiet?.6:1);
+            const frame=Math.min(5,Math.floor(age*fps+.5));
+            this.line(a,x,y,Math.max(0,frame-1),quiet?.55:1,quiet);
+            this.take().put('reel_leader',quiet?3:frame,x,y,1,1,0,quiet?.6:1);
         }
         for(const f of this.flashes){
             const age=now-f.hit;
             if(age<0)continue;
-            const size=quiet?.75:f.hop?.9:1;
-            this.take().put('reel_contact',age*10/flashSeconds,f.tx,f.ty,size,size,0,quiet?.48:1);
+            const size=quiet?.75:1;
+            this.take().put('reel_contact',age*fps,f.tx,f.ty,size,size,0,quiet?.48:1);
         }
         for(let i=this.used;i<this.sprites.length;i++)this.sprites[i].hide();
     }
-    private line(a:Arc,x:number,y:number,time:number,alpha:number,quiet:boolean):void{
+    private line(a:Arc,x:number,y:number,phase:number,alpha:number,quiet:boolean):void{
         const dx=x-a.x,dy=y-a.y,length=Math.hypot(dx,dy);
         if(length<1)return;
-        const frame=quiet?0:Math.floor((time-a.at)*26+a.seed)%12;
-        const width=Math.min(1.08,.78+length/900);
+        const frame=quiet?2:phase;
+        const width=Math.min(1,.7+length/300);
         this.take().put('reel_arc',frame,a.x,a.y,width,length/200,-Math.atan2(dx,-dy)*degrees,alpha);
     }
 }

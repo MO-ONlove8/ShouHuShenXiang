@@ -22,6 +22,10 @@ export class BattleSound {
     private musicTimer?:ReturnType<typeof setTimeout>;
     private musicWanted=false;
     private readonly nextImpact:Record<string,number>=Object.create(null);
+    // Slot zero may be reserved for a complete discharge. Keep other thunder
+    // hits and the missing-clip fallback on the ordinary impact variants.
+    private firstThunderImpact=0;
+    private discharge=false;
     private readonly dragons=new Map<string,number>();
     private readonly accent:Cue={id:0,t:0,kind:''};
     // Preserve the phoenix call even if a dragon starts in this same simulation
@@ -64,6 +68,8 @@ export class BattleSound {
             }catch{if(!this.closed)console.warn('Missing sound',name);}
         });
         await Promise.all(pending);
+        this.firstThunderImpact=bank.clips.reel_thunder0?.group==='discharge'?1:0;
+        this.discharge=!!(this.firstThunderImpact&&this.sources.reel_thunder0);
         const music=await art.sound('soundtrack');
         if(!this.closed)this.music.clip=music;
     }
@@ -141,6 +147,7 @@ export class BattleSound {
     }
     /** Use the actual cast form, e.g. launch('ice','core',t,now,id,ray.kind). */
     launch(god:string,role:string,t:number,now:number,id?:string,carrier?:string):void{
+        if(role==='body'&&god==='thunder'&&this.discharge)return;
         if(role==='core'&&god==='ice'){
             if(carrier==='ice_ball')this.offer('reel_orb','core',t,now);
             if(carrier==='phoenix'&&this.enabled&&this.sources.reel_wing){
@@ -159,15 +166,21 @@ export class BattleSound {
     }
     /** The projectile is close enough for its lift transient to lead the contact. */
     approach(god:string,now:number):void{
+        if(god==='thunder'&&this.discharge)return;
         if(lift[god])this.offer(lift[god],'body',now,now);
     }
-    /** Example: hit(e.element,e.critical,e.at,now,e.attackId) after a resolved damaging contact. */
-    hit(god:string,critical:boolean,t:number,now:number,attackId?:string):void{
+    /** Example: hit(e.element,e.critical,e.at,now,e.attackId,e.segmentId) after a damaging contact. */
+    hit(god:string,critical:boolean,t:number,now:number,attackId?:string,segmentId?:string):void{
+        if(god==='thunder'&&this.discharge&&segmentId?.startsWith('chain:')){
+            if(segmentId==='chain:0')this.offer('reel_thunder0',god,t,now);
+            return;
+        }
         if(attackId&&this.dragons.delete(attackId)){
             this.offer('reel_crush','impact',t,now);
             return;
         }
-        const name=critical?'reel_crit_'+god:'reel_'+god+(this.nextImpact[god]??0);
+        const start=god==='thunder'?this.firstThunderImpact:0;
+        const name=critical?'reel_crit_'+god:'reel_'+god+(this.nextImpact[god]||start);
         this.offer(name,god,t,now);
     }
     /** Example: strike(2,t,now) once at the third ground strike, irrespective of target count. */
@@ -205,7 +218,10 @@ export class BattleSound {
         const slot=this.budget.take(e.sound,e.t,now-e.t,e.kind);
         if(slot<0)return 0;
         const clip=this.budget.bank.clips[e.sound];
-        if(clip.group==='impact')this.nextImpact[e.kind]=((this.nextImpact[e.kind]??0)+1)%7;
+        if(clip.group==='impact'){
+            const start=e.kind==='thunder'?this.firstThunderImpact:0;
+            this.nextImpact[e.kind]=((this.nextImpact[e.kind]||start)+1)%7;
+        }
         this.play(slot,e);
         return clip.duck_db??0;
     }
