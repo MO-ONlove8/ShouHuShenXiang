@@ -10,11 +10,12 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
 const {chromium}=require('playwright');
-const reel=process.env.M2_DELIVERY==='m5reel';
-process.env.M2_DELIVERY=reel?'m5reel':'m5pocket';
+const trio=process.env.M2_DELIVERY==='m5trio';
+const reel=trio||process.env.M2_DELIVERY==='m5reel';
+process.env.M2_DELIVERY=trio?'m5trio':reel?'m5reel':'m5pocket';
 const {directory,demo}=require('../m2/delivery.cjs');
 const file=pathToFileURL(path.join(directory,demo)).href;
-const qa=path.resolve(__dirname,reel?'../../production/technical/reel-check':'../../production/ui/pocket-court-2026-12-30/check');
+const qa=path.resolve(__dirname,trio?'../../production/technical/trio-check':reel?'../../production/technical/reel-check':'../../production/ui/pocket-court-2026-12-30/check');
 fs.mkdirSync(qa,{recursive:true});
 const source=fs.readFileSync(path.resolve(__dirname,'../../tests/m3/campaign-smoke.mjs'),'utf8');
 const policy=source.slice(source.indexOf('const priority='),source.indexOf('if(import.meta.main)'))
@@ -43,6 +44,10 @@ async function verify(browser,w,h,won){
       await f.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
     };
     const shot=async name=>p.screenshot({path:path.join(qa,'late-'+name+'-'+w+'.png')});
+    const animate=async seconds=>f.evaluate(t=>{
+      b.panels.update(t);
+      return new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())));
+    },seconds);
     const state=()=>f.evaluate(()=>({
       phase:b.frame.phase,now:b.frame.now,choice:b.frame.choice,acquired:b.frame.progression?.acquired,
       outcome:b.frame.result?.outcome,shop:b.frame.shop,mode:b.shop.mode,selected:b.shop.selected,
@@ -88,10 +93,23 @@ async function verify(browser,w,h,won){
     };
     if(won){
       assert.ok(await advance(true));
+      if(trio)await f.evaluate(()=>{
+        window.cardAudio=[];
+        for(const key of ['open','pick','confirm']){
+          const source=b.sound.sources['reel_offer_'+key],play=source.play.bind(source);
+          source.play=()=>{cardAudio.push(key);play();};
+        }
+      });
       await tap(195,H-52);
       await phase('choices');
       const {choice,now}=await state();
       assert.equal(choice.candidates.length,3);
+      if(trio){
+        await animate(.165);await shot('flip');
+        await tap(321,H/2-13);
+        assert.deepEqual((await state()).choice.selected,[],'tapping a card back only reveals it');
+        await animate(.9);
+      }
       await shot('cards');
       const i=await f.evaluate(()=>{
         let chosen;
@@ -104,16 +122,29 @@ async function verify(browser,w,h,won){
       });
       assert.ok(i>=0);
       const card=choice.candidates[i];
-      await tap(81+i*114,H/2-71);
+      await tap(trio?69+i*126:81+i*114,H/2-(trio?13:71));
+      if(trio)await animate(.36);
       assert.deepEqual((await state()).choice.selected,[card.id]);
       await shot('selected');
-      await tap(111,H/2+209);await phase('battle');
+      await tap(trio?195:111,H/2+(trio?237:209));await phase('battle');
       await tap(195,H-52);await phase('choices');
+      if(trio){
+        await tap(195,H/2+180);
+        assert.ok(!await f.evaluate(()=>b.panels.reel.flying),'an invisible button must not confirm');
+        await animate(.66);
+      }
       const again=await state();
       assert.equal(again.now,now);
       assert.equal(again.choice.id,choice.id);
       assert.deepEqual(again.choice.selected,[card.id]);
-      await tap(279,H/2+209);await phase('battle');
+      await tap(trio?195:279,H/2+(trio?180:209));
+      if(trio){
+        await animate(.32);await shot('flight');
+        assert.equal((await state()).now,now);
+        assert.deepEqual(await f.evaluate(()=>cardAudio),['open','pick','open','confirm']);
+        await animate(.45);
+      }
+      await phase('battle');
       assert.deepEqual((await state()).acquired,[card.id]);
       if(card.unit_type!=='team'){
         const side=await f.evaluate(()=>b.hud.side);

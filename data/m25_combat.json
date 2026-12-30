@@ -1,6 +1,7 @@
 {
   "body_interval_factor": 1.3,
   "skill_cooldown_factor": 1.2,
+  "learned_core_windup_s": 0.6,
   "unchanged_skills": ["tide_pet"],
   "spawn": {
     "max_gap_s": 1.25,

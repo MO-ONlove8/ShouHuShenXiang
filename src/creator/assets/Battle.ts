@@ -238,7 +238,7 @@ export class Battle {
         this.syncAssist();
         const phase=this.frame.phase;
         const on=!this.title&&!this.identity&&!this.video.busy&&!this.suspended&&this.prefs.audio&&phase!=='result'&&phase!=='lobby';
-        this.sound.sync(on,on&&phase==='battle'&&!this.showing&&!this.guide.opened);
+        this.sound.sync(on,on&&phase==='battle'&&!this.showing&&!this.guide.opened,phase==='choices');
     }
     /** Keep the account's entire scene, including damage and modal layers, off screen. */
     private coverAccount(failed:boolean):void{
@@ -379,6 +379,7 @@ export class Battle {
         }
         if(this.identity||this.showing||this.guide.opened||this.local.waiting)return;
         if(this.frame.phase==='lobby'){this.ready.animate(dt,this.prefs.quiet);return;}
+        if(this.frame.phase==='choices'){this.panels.update(dt);return;}
         if(this.frame.phase!=='battle')return;
         const delta=Math.min(.25,Math.max(0,dt));
         this.elapsed+=delta;
@@ -448,6 +449,7 @@ export class Battle {
     private note(message:string):void{this.hud.toast(message,this.frame.now);}
     private send(op:string,payload:any={}):any{
         if(this.identity||this.suspended||this.video.busy||this.startRequested||this.closed)return;
+        if(op==='offerSound'){if(this.prefs.audio)this.sound.offerCue(payload.key);return;}
         if(op==='start'&&(this.local.waiting||this.local.viewOnly))return;
         if(op==='start'&&this.frame.phase==='lobby'&&(!this.arenaReady||this.art.needsLater(this.local.profile.stage))){void this.prepare();return;}
         if(op==='pref'){

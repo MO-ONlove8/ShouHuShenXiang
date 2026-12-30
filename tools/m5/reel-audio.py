@@ -80,15 +80,19 @@ def parts():
 
     for god in GODS:
         choices = selections[god]
-        lead, pair = choices[0]
+        lead, pair = next(v for v in choices if v[1][0][0][0]>=1.4)
         if lead:
             at, name = lead[0][0][:2]
             # The first film accent is deliberately softened under the opening.
             # Use the normal attack level for battles that are already in progress.
             body = {'swish':-26,'fizz':-29,'flap':-27,'ring':-28}[name]
-            yield render('lift_'+god, lead, at, .27, body, 'lift', 2, .385, .95, pre=.09)
-        variants = sorted(choices, key=lambda v: v[1][0][0][3])
-        for i, (_, layers) in enumerate((variants[0], variants[-1])):
+            yield render('lift_'+god, lead, at, .27, body, 'lift', 2, .385, .95, pre=.054 if god=='thunder' else .09)
+        # Restore the film's seven pitch steps. Take the layer relationships from
+        # the actual released cue for this element rather than pitching an MP3.
+        base_pitch = dict(wind=.91, fire=1.74, ice=1.24, water=1.47, thunder=1.38)[god]
+        reference=pair[0][0][3]/base_pitch
+        for i, pitch in enumerate((.97,1.09,.89,1.04,.95,1.12,1.0)):
+            layers=[((*a[:3],a[3]*pitch/reference,*a[4:]),kw) for a,kw in pair]
             yield render(god+str(i), layers, layers[0][0][0], .41, -21.4 if god == 'fire' else -22,
                          'impact', 4, .385, .95, 'impact_'+god, duck=.72)
         # A critical is a single voice, including the elemental transient, boom and jade.
@@ -110,6 +114,27 @@ def parts():
     mix.flame(0, 0)
     yield render('roar', calls[:5], .55, 1.55, -16.2, 'core', 6, .72, pre=.11, duck=3.5)
     yield render('crush', calls[5:], .94, 1.13, -16.7, 'dragon_hit', 9, .26, pre=.024, duck=3.4)
+    calls.clear()
+    mix.hand()
+    for key,start,end,length,level_db in [('open',19.50,22,.82,-21.5),('pick',22.55,23,.42,-20.5),('confirm',23.23,25,1.21,-18.5)]:
+        layers=[(a,kw) for a,kw in calls if start<=a[0]<end]
+        assert layers
+        yield render('offer_'+key,layers,start,length,level_db,'interface',7,.08)
+
+    # The new skills share the reel's own transient kit. Match each material
+    # to its action: rushing air, breaking water, crystal wings and ground ice.
+    skills={
+        'vortex':[(0,'swish',-22,.82),(.08,'swell',-22,1.03),(.19,'flap',-21,.73),(.42,'swish',-24,.70),(.77,'flap',-24,1.07)],
+        'tide':[(0,'snap',-20,.85),(.04,'boom',-23,1.2),(.10,'chips',-20,.69),(.32,'flap',-22,.84),(.44,'ring',-26,1.29)],
+        'claw':[(0,'swish',-24,1.38),(.038,'slap',-20,1.36),(.081,'chips',-24,1.45)],
+        'wing':[(0,'edge',-22,.91),(.07,'wing',-22,1.42),(.15,'ring',-24,1.12),(.41,'chips',-23,1.56),(.66,'flap',-25,1.17)],
+        'frost':[(0,'ring',-27,1.64),(.35,'knock',-20,1.25),(.358,'edge',-21,1.72),(.41,'chips',-21,.95)]}
+    for key,parts_ in skills.items():
+        layers=[((t,name,level_db,pitch,0,115,10800),{}) for t,name,level_db,pitch in parts_]
+        if key=='claw':
+            yield render(key,layers,0,.39,-21,'skill',5,.48,duck=1.2)
+        else:
+            yield render(key,layers,0,1.26,-18.3,'frost' if key=='frost' else 'core',6,.72,duck=2.6)
 
 
 def level(x):
@@ -152,6 +177,7 @@ def main():
         'core': {'impact':.68,'lift':.58},
         'strike': {'impact':.40,'lift':.37,'critical':.28,'skill':.35},
         'dragon_hit': {'impact':.4,'lift':.37,'critical':.28,'skill':.35},
+        'frost': {'impact':.38,'lift':.25},
         'critical': {'impact':.385,'lift':.25},
         'skill': {'impact':.38,'lift':.25},
         'phase': {'impact':.5,'lift':.45},

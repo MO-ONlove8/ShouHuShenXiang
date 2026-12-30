@@ -60,6 +60,12 @@ function validateHost() {
 // The controller snapshots these per-enemy entries, including after a resume.
 function tune(data, spec) {
     const {config,playerConfig}=data;
+    playerConfig.learned_core_windup_s=spec.learned_core_windup_s;
+    // Live split volleys share double lightning's distinct-first-target rule.
+    // Preserve unmodified T1 tables for historical command replay and restoration.
+    for(const card of Object.values(playerConfig.normal_cards)){
+        if(card.projectiles)card.distinct_first_targets=true;
+    }
     const seconds=n=>Math.round(n*1000000)/1000000;
     for(const key of Object.keys(playerConfig.gods)){
         const god=playerConfig.gods[key];

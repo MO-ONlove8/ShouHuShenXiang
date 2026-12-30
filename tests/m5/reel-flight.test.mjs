@@ -17,12 +17,13 @@ const {ReelFlight}=await import(new URL('ReelFlight.ts',assets)).finally(()=>hoo
 function fixture(){
     const frames=[],sounds=[];
     const pool={draw(...args){frames.push(args);},end(){}};
-    const view=new ReelFlight(pool,pool,{strike(i,t){sounds.push([i,t]);}});
+    const view=new ReelFlight(pool,pool,{strike(i,t){sounds.push([i,t]);},approach(god,t){sounds.push([god,t]);}});
     const target={position:{x:50,y:40},lifeSegmentId:'first'};
     const field=new Map(),actors=new Map([['enemy',target]]);
-    const fire=(id)=>{
+    const fire=(id,enemy='enemy')=>{
         view.launch(id,3,'ice',0,'unit');
-        field.set(id,{lock:{originalId:'enemy',lifeSegmentId:'first'},speed:100});
+        if(enemy==='other')actors.set(enemy,{position:{x:70,y:40},lifeSegmentId:'other-life'});
+        field.set(id,{lock:{originalId:enemy,lifeSegmentId:actors.get(enemy).lifeSegmentId},speed:100});
         return {id,kind:'ice',bornAt:0,facing:{x:0,y:1},position:{x:50,y:20}};
     };
     const render=(now,projectiles=[],zones=[])=>{
@@ -33,6 +34,16 @@ function fixture(){
     };
     return {render,fire,sounds,frames,view};
 }
+test('a projectile approaching contact plays one lead and its curved trail uses three spans',()=>{
+    const {fire,render,sounds,frames}=fixture(),ice=fire('a');
+    ice.position.y=2;render(.02,[ice]);
+    assert.deepEqual(sounds,[]);
+    ice.position.y=20;render(.2,[ice]);render(.2,[ice]);
+    assert.deepEqual(sounds,[['ice',.2]]);
+    const ribbon=frames.filter(([name])=>!name.includes('head'));
+    assert.deepEqual(ribbon.map(([k])=>k),['reel_tail_ice','reel_ribbon_ice','reel_trail_ice']);
+    assert.notEqual(ribbon[0][6],ribbon[2][6]);
+});
 test('piercing ice starts the second segment at first contact, never at the hand',()=>{
     const {fire,render}=fixture(),ice=fire('a');
     render(.2,[ice]);
@@ -41,13 +52,17 @@ test('piercing ice starts the second segment at first contact, never at the hand
     assert.equal(head[3],844-300-4.24*40-20);
     assert.ok(Math.abs(head[6])<1e-6);
 });
-test('dual attacks split into distinct arcs then meet at a shared enemy',()=>{
-    const {fire,render}=fixture(),shots=[fire('a'),fire('b')];
+test('dual attacks split into distinct arcs and finish at their own enemies',()=>{
+    const {fire,render}=fixture(),shots=[fire('a'),fire('b','other')];
+    shots[1].position.x=60;
     const [a,b]=render(.2,shots);
     assert.ok(Math.abs(a[2]-b[2])>50);
     shots.forEach(s=>s.position.y=40);
+    shots[1].position.x=70;
     const [c,d]=render(.4,shots);
-    assert.ok(Math.hypot(c[2]-d[2],c[3]-d[3])<.01);
+    assert.ok(Math.abs(c[2]-(28+3.14*50))<.01);
+    assert.ok(Math.abs(d[2]-(28+3.14*70))<.01);
+    assert.ok(Math.abs(c[3]-d[3])<.01);
 });
 test('removing a zone at its final strike keeps the third transient once and clears on reset',()=>{
     const {render,sounds,view,frames}=fixture();

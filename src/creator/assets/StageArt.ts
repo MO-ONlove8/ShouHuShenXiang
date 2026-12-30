@@ -26,7 +26,7 @@ type Host = {__loadArena?:(ok:()=>void,fail:(reason:unknown)=>void,name:string)=
 declare const tt:unknown;
 type Resource = Texture2D | JsonAsset | AudioClip;
 const arenaTimeoutMs=30000;
-const reelTextures=['reel_strokes','reel_special'];
+const reelTextures=['reel_strokes','reel_special','trio_vfx','offer_atlas'];
 
 /** Scene-local references. No mutation of imported frames. */
 export class StageArt {
@@ -153,23 +153,39 @@ export class StageArt {
     // Keep pivots on the contact point even when a bolt or trail is stretched.
     private reel(name:string,texture:Texture2D):void{
         const cut=(id:string,top:number,cw:number,ch:number,cols:number,count:number,
-            w:number,h:number,ox:number,oy:number,start=0)=>{
+            w:number,h:number,ox:number,oy:number,start=0,left=0,slice=-1)=>{
             const frames:SpriteFrame[]=[];
             for(let i=start;i<start+count;i++){
                 const f=new SpriteFrame();
-                f.reset({texture,rect:new Rect(i%cols*cw+2,top+Math.floor(i/cols)*ch+2,cw-4,ch-4)});
+                const x=slice<0?2:15+slice*97;
+                f.reset({texture,rect:new Rect(left+i%cols*cw+x,top+Math.floor(i/cols)*ch+2,slice<0?cw-4:98,ch-4)});
                 f.packable=false;frames.push(f);
             }
-            this.sheets['reel_'+id]={w,h,cw,ch,ox,oy,cols,count,frames};
+            this.sheets[(name==='offer_atlas'?'offer_':'reel_')+id]={w,h,cw,ch,ox,oy,cols,count,frames};
         };
-        if(name==='reel_strokes'){
+        if(name==='offer_atlas'){
+            const tile=(key:string,x:number,y:number,w:number,h:number)=>cut(key,y,2*w+4,2*h+4,1,1,w,h,w/2,h/2,0,x);
+            cut('bg',0,724,1444,1,1,390,780,195,390);
+            ['wind','water','fire','thunder','ice','team','back'].forEach((key,i)=>
+                tile(key,724+i%3*244,Math.floor(i/3)*468,120,232));
+            tile('no',968,936,160,40);tile('yes',968,1020,160,40);
+            tile('check',968,1104,32,32);tile('star',1036,1104,26,26);tile('shine',1300,936,54,206);
+        }else if(name==='trio_vfx'){
+            cut('wind',0,256,244,8,16,228,216,114,164);
+            cut('tide',488,256,186,8,16,250,181,125,125);
+            cut('claw',860,168,144,12,12,142,121,71,63);
+            cut('phoenix',1004,256,264,8,16,244,251,122,77);
+            cut('orb',1532,168,164,12,12,141,138,70.5,46);
+            cut('frost',1696,256,176,8,16,212,145,106,89);
+        }else if(name==='reel_strokes'){
             ['wind','water','fire','thunder','ice'].forEach((key,i)=>{
                 cut('hand_'+key,0,128,128,16,14,74,74,37,37,i*14);
                 cut('hit_'+key,0,128,128,16,10,74,74,37,37,70+i*10);
             });
             ['wind','water','fire','ice'].forEach((key,i)=>{
                 cut('head_'+key,0,128,128,16,6,74,74,37,37,120+i*6);
-                cut('trail_'+key,1152+i*76,340,76,6,6,91,19.5,82.33,9.75);
+                for(let j=0;j<3;j++)cut(['tail_','ribbon_','trail_'][j]+key,
+                    1152+i*76,340,76,6,6,53,19.5,52.5,9.75,0,0,j);
             });
             cut('arc',1456,160,384,12,12,84,206,42,203);
         }else{

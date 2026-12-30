@@ -6,6 +6,7 @@ export const panelText = {
     title:'神像赐福', choose:'点卡选择，再点取消', lockHint:'刷新保留锁定卡',
     deity:{wind:'风神',thunder:'雷神',water:'水神',fire:'火神',ice:'冰神',team:'全队'} as Record<string,string>,
     technique:'绝技', chosen:'已选',
+    enhanced:'强化',deferOffer:'暂缓选择',
     short:'可用强化不足三张', expired:'已失效的卡片已移除', unavailable:'暂无可选强化',
     selected:(n:number,limit:number)=>`已选 ${n} / ${limit}`,
     locked:(n:number)=>`已锁 ${n} / 2`,
@@ -41,6 +42,39 @@ export interface Offer {
 const fmt=(value:number)=>String(Number(value.toFixed(2)));
 const pct=(value:number)=>fmt(value*100)+'%';
 
+/** Compact reel face plus the detailed line displayed after a tap. */
+export function offerCopy(card:Offer):[string,string,string,string] {
+    const s=card.stats;
+    if(!s)return [card.name,'',benefit(card),''];
+    const detail=benefit(card).replace(/\n/g,' · ');
+    if(card.kind==='core'){
+        const up=card.level===2, power=pct(s.coefficient);
+        switch(card.unit_type){
+            case 'wind':return ['持续龙卷',up?'范围扩大':'卷起群敌',`持续${s.duration}秒`,
+                up?detail:`每 ${s.tick} 秒造成攻击力 ${power} 的伤害`];
+            case 'thunder':return ['天雷三击',`连续${s.count}击`,`每击${power}`,detail];
+            case 'water':return ['潮汐灵宠',up?'强化灵宠':'召唤灵宠',`生命${s.hp}`,
+                up?`每击${power} · 归零最多再战${s.tail}秒，不超原寿命`:detail];
+            case 'fire':case 'ice':return [card.unit_type==='fire'?'火龙穿行':'冰球与凤凰',
+                up?'范围扩大':'沿途贯穿',`${power}伤害`,up?detail:`沿途每名敌人受到攻击力 ${power} 的伤害`];
+        }
+    }
+    if(card.id.endsWith('_attack'))return [panelText.deity[card.unit_type]+'强化','攻击力','+'+pct(s.attackMultiplier-1),''];
+    switch(card.id){
+        case 'team_critical':return ['会心','全队暴击率',`+${fmt(s.criticalBonusBp/100)}个百分点`,''];
+        case 'wind_enlarge':return ['风刃扩大','风刃大小','+'+pct(s.scale-1),detail];
+        case 'thunder_5':case 'thunder_7':return ['雷增传导','雷链目标',`${s.oldTargets}→${s.targets}敌`,detail];
+        case 'fire_speed':return ['火神加速','普攻频率','+'+pct(s.frequency-1),''];
+        case 'ice_pierce':return ['冰锥穿透','额外穿透',`${s.extra} 名敌人`,detail];
+        case 'wind_multi':case 'fire_dual':case 'ice_dual':case 'thunder_dual':{
+            const loss=pct(1-(s.multiplier??s.primary/s.basePrimary));
+            const unit=card.id==='thunder_dual'?'链':'发';
+            return [card.name,'分攻不同敌人',`每${unit}−${loss}`,`多敌时分 ${s.count} ${unit}，各攻一敌 · 单敌保留原普攻`];
+        }
+        default:return [card.name,'',detail,''];
+    }
+}
+
 /** Read-only three-column summary. Keep each line within six full-width glyphs. */
 export function shelfCopy(card:Offer):[string,string] {
     const s=card.stats;
@@ -68,10 +102,10 @@ export function shelfCopy(card:Offer):[string,string] {
         case 'team_critical':body=`全队暴击率\n+${fmt(s.criticalBonusBp/100)} 个百分点`;break;
         case 'wind_enlarge':body=`风刃大小\n+${pct(s.scale-1)}\n扩散范围扩大`;break;
         case 'thunder_5':case 'thunder_7':body=`雷链目标数\n${s.oldTargets} → ${s.targets}`;break;
-        case 'thunder_dual':body=`有多个敌人时\n雷链 +${s.count-1}\n每链伤害\n-${pct(1-s.multiplier)}`;break;
+        case 'thunder_dual':body=`${s.count} 链分攻\n不同敌人\n每链伤害\n-${pct(1-s.multiplier)}\n单敌不变`;break;
         case 'fire_speed':body=`普攻频率\n+${pct(s.frequency-1)}`;break;
         case 'ice_pierce':body=`多穿透 ${s.extra} 人\n穿透伤害为\n首击的 ${pct(s.multiplier)}`;break;
-        default:body=`弹道数量 +${s.count-1}\n单发伤害\n-${pct(1-s.primary/s.basePrimary)}`;
+        default:body=`${s.count} 发分攻\n不同敌人\n单发伤害\n-${pct(1-s.primary/s.basePrimary)}\n单敌不变`;
     }
     return [title,body];
 }
@@ -104,11 +138,11 @@ export function benefit(card:Offer):string {
         case 'team_critical':return `全队暴击率\n+${fmt(s.criticalBonusBp/100)} 个百分点`;
         case 'wind_enlarge':return `风刃大小 +${pct(s.scale-1)}\n扩散范围扩大`;
         case 'thunder_5':case 'thunder_7':return `雷链目标 +${s.targets-s.oldTargets}`;
-        case 'thunder_dual':return `多敌时雷链 +${s.count-1}\n每链伤害 -${pct(1-s.multiplier)}`;
+        case 'thunder_dual':return `${s.count} 链各攻一敌\n每链伤害 -${pct(1-s.multiplier)}\n单敌不变`;
         case 'fire_speed':return `普攻频率 +${pct(s.frequency-1)}`;
         case 'ice_pierce':return `多穿透 ${s.extra} 名敌人\n穿透伤害为首击 ${pct(s.multiplier)}`;
         case 'wind_multi':case 'fire_dual':case 'ice_dual':
-            return `弹道数量 +${s.count-1}\n单发伤害 -${pct(1-s.primary/s.basePrimary)}`;
+            return `${s.count} 发各攻一敌\n单发伤害 -${pct(1-s.primary/s.basePrimary)}\n单敌不变`;
         default:return missing;
     }
 }

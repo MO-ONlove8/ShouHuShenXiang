@@ -52,8 +52,8 @@ export class Lightning {
         const u=Math.max(0,Math.min(1,age/duration));
         const tx=a.x+(x-a.x)*u, ty=a.y+(y-a.y)*u;
         this.line(a,tx,ty,now,quiet?.48:1,quiet);
-        const size=quiet?.56:.83;
-        this.take().put('chargeTip',quiet?0:(age*24+a.seed)%8,tx,ty,size,size,0,quiet?.6:1);
+        const size=quiet?.75:1.54;
+        this.take().put('reel_hand_thunder',8,tx,ty,size,size,age*150,quiet?.6:1);
     }
     end():void{
         this.paths.forEach((_,id)=>{if(!this.live.has(id))this.paths.delete(id);});

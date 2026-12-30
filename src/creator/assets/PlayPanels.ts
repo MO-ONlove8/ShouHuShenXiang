@@ -1,7 +1,8 @@
 import { Color, Graphics, Label, Node, UITransform } from 'cc';
 import { layer, Piece, StageArt } from './StageArt';
-import { box, label, plate, Preferences } from './StageHud';
-import { Offer, panelText as t, shelfCopy } from './PanelText';
+import { label, plate, Preferences } from './StageHud';
+import { Offer, panelText as t, offerCopy } from './PanelText';
+import { OfferView } from './OfferView';
 
 import type { Attempt, ChoiceVideo, Outcome } from './ChoiceVideo';
 
@@ -14,17 +15,12 @@ type Action=()=>void;
 type Target={x:number;y:number;w:number;h:number;run:Action};
 type Overlay='bag'|'leave'|'single'|'';
 const ink='#16213B', gold='#FFE195', cream='#FFFAE9', edge='#DBAF6D';
-// Dark ribbon, jewel and halo, in the same order for every deity.
-const tones:Record<string,[string,string,string]>={
-    wind:['#105351','#178879','#70D6AA'],thunder:['#3D295F','#6946A8','#BF9AFF'],
-    water:['#184170','#246FA4','#65CDE8'],fire:['#84262B','#C74B27','#FFAA4C'],
-    ice:['#233C70','#3A66B0','#90DFFF'],team:['#663918','#AF6C2F','#FFCD69'],
-};
 const color=(hex:string)=>new Color().fromHEX(hex);
 
 /** One modal layer. Only UI confirmation and input focus live here. */
 export class PlayPanels {
     private root:Node;
+    private reel:OfferView;
     private g:Graphics;
     private ring:Graphics;
     private labels:Label[]=[];
@@ -45,15 +41,19 @@ export class PlayPanels {
     }
     constructor(parent:Node,private art:StageArt,private send:(op:string,payload?:any)=>void,private video:ChoiceVideo){
         this.root=layer(parent,'PlayPanels');
+        this.reel=new OfferView(this.root,art);
         this.g=layer(this.root,'PanelSurface').addComponent(Graphics);
         this.ring=layer(this.root,'PanelFocus').addComponent(Graphics);
         this.root.active=false;
     }
+    /** Advance the independent UI clock while the battle phase is choices. */
+    update(dt:number):void{this.reel.update(dt);}
     /** Render a projection after an engine command or viewport change. */
     show(frame:any,height:number,prefs:Preferences):void {
         if(frame.runId!==this.frame?.runId||frame.choice?.id!==this.frame?.choice?.id||frame.choice?.attempt)this.feedback='';
         if(frame.choice?.attempt?.status!==this.frame?.choice?.attempt?.status||frame.phase!==this.frame?.phase || frame.choice?.id!==this.frame?.choice?.id ||
             frame.runId!==this.frame?.runId || frame.choice?.attempt?.id!==this.frame?.choice?.attempt?.id){
+            this.reel.hide();
             this.overlay='';
             this.focus=-1;
         }
@@ -64,22 +64,25 @@ export class PlayPanels {
     }
     /** Accept a completed tap in top-left design coordinates. Dispatch only one target. */
     tap(x:number,y:number):void {
+        if(this.reel.flying){this.reel.skipFlight();return;}
+        if(this.reel.reveal())return;
         this.focus=-1;
         this.drawFocus();
         const hit=this.targets.find(b=>Math.abs(x-b.x)<=b.w/2 && Math.abs(y-this.height/2-b.y)<=b.h/2);
         hit?.run();
     }
     /** Dismiss the innermost dialog, preserving the current selection. */
-    back():void {this.cancel?.();}
+    back():void {if(this.reel.flying)this.reel.skipFlight();else this.cancel?.();}
     /** Shared keyboard and controller traversal. */
     moveFocus(step:number):void {
+        if(this.reel.flying)return;
         const n=this.targets.length;
         if(!n)return;
         this.focus=this.focus<0?(step<0?n-1:0):(this.focus+step+n)%n;
         this.drawFocus();
     }
     /** Trigger the focused action only. */
-    activate():void {this.targets[this.focus]?.run();}
+    activate():void {if(this.reel.flying)this.reel.skipFlight();else if(!this.reel.reveal())this.targets[this.focus]?.run();}
 
     private drawFocus():void {
         this.ring.clear();
@@ -101,13 +104,17 @@ export class PlayPanels {
         this.used=this.drawn=0;
         const f=this.frame;
         const visible=['choices','paused','expansion'].includes(f.phase);
+        const cards=f.phase==='choices'&&!f.choice?.attempt&&this.overlay!=='single';
+        if(!cards)this.reel.hide();
         this.root.active=visible;
         if(!visible)return;
         this.root.setPosition(0,-this.height/2);
-        this.g.clear();
-        this.g.fillColor=new Color(9,10,33,this.prefs.contrast?214:178);
-        this.g.rect(0,-this.height/2,390,this.height);
-        this.g.fill();
+        this.g.node.active=true;this.g.clear();
+        if(!cards){
+            this.g.fillColor=new Color(9,10,33,this.prefs.contrast?214:178);
+            this.g.rect(0,-this.height/2,390,this.height);
+            this.g.fill();
+        }
         if(f.phase==='expansion')this.expansion(f.expansion);
         else if(f.phase==='choices')this.choices(f.choice);
         else if(f.phase==='paused')this.pause();
@@ -115,6 +122,13 @@ export class PlayPanels {
         for(let i=this.drawn;i<this.images.length;i++)this.images[i].hide();
         if(this.focus>=this.targets.length)this.focus=-1;
         this.drawFocus();
+        this.ring.node.setSiblingIndex(-1);
+        if(this.reel.flying)this.hideActions();
+    }
+    private hideActions():void{
+        this.ring.clear();this.g.node.active=false;
+        for(const img of this.images)img.hide();
+        for(const l of this.labels)l.node.active=false;
     }
     private rect(x:number,y:number,w:number,h:number,r:number,tint:string):void {
         this.g.fillColor=color(tint);
@@ -196,44 +210,6 @@ export class PlayPanels {
         this.pair(70,left,right,()=>this.open(''),accept);
     }
 
-    /** 108-wide cards leave a six-unit gutter, including the selection rim. */
-    private offer(card:Offer,x:number,y:number,selected:boolean):void {
-        const g=this.g,team=card.unit_type==='team';
-        const [ribbon,stone,halo]=tones[card.unit_type]??tones.team;
-        const [title,body]=shelfCopy(card);
-        const name=t.deity[card.unit_type]+(card.kind==='core'?t.technique:'');
-        if(selected)box(g,x-56,y-2,112,258,14,'#FFE468');
-        plate(g,x-54,y,108,254,selected?'selected':'paper',12);
-        box(g,x-51,y+3,102,145,9,stone);
-        g.fillColor=color(halo);
-        g.circle(x,-y-73,44);g.fill();
-        // The engraved star stays behind the original hero illustration.
-        g.strokeColor=color('#FFF1C08C');g.lineWidth=1;
-        for(let i=0;i<24;i++){
-            const angle=i*Math.PI/12,r=i%2?36:48;
-            const px=x+r*Math.sin(angle),py=-y-73+r*Math.cos(angle);
-            if(i)g.lineTo(px,py);else g.moveTo(px,py);
-        }
-        g.close();g.stroke();
-        this.rect(x,y+16,94,23,8,ribbon);
-        this.text(x,y+16,14,selected?t.chosen:name,selected?gold:cream);
-        if(selected){
-            g.strokeColor=color(gold);
-            g.lineWidth=2.5;
-            g.moveTo(x-36,-y-15);g.lineTo(x-31,-y-20);g.lineTo(x-24,-y-11);g.stroke();
-        }
-        this.image(team?'idol':'hero_'+card.unit_type,x,y+73,team?1.24:.91);
-        this.rect(x,y+139,102,41,3,ribbon);
-        this.rect(x,y+118,102,1.5,.7,gold);
-        this.rect(x,y+160,102,1.5,.7,edge);
-        this.text(x,y+139,title.length<=4?17:13,title,cream);
-        const lines=body.split('\n');
-        if(lines.length===2&&lines[1].length<=5){
-            this.text(x,y+190,15,lines[0],ink);
-            this.text(x,y+218,21,lines[1],this.prefs.contrast?ink:ribbon);
-        }else this.text(x,y+206,13,body,this.prefs.contrast?ink:'#26334B');
-    }
-
     private choices(c:Choice):void {
         const choice=(op:string,cardId?:string)=>this.send('choice',{choiceId:c.id,action:{op,cardId}});
         const a=c.attempt;
@@ -254,44 +230,63 @@ export class PlayPanels {
             }));
             return;
         }
+        const accept=()=>{
+            if(this.reel.flying)return;
+            this.send('offerSound',{key:'confirm'});
+            this.hideActions();
+            this.reel.accept(()=>choice('confirm'));
+        };
         if(this.overlay==='single'){
-            this.confirm(t.single,t.singleHint,t.more,t.one,()=>choice('confirm'));
+            this.confirm(t.single,t.singleHint,t.more,t.one,()=>{this.open('');accept();});
             return;
         }
         const n=c.candidates.length, limit=c.doubleEntitled?2:1;
         const canRefresh=c.doubleEntitled||(n>1&&this.video.enabled('choice'));
-        const offset=canRefresh?0:46;
-        this.panel(614-offset*2,t.title);
-        this.text(195,-228+offset,14,this.feedback||(c.invalidatedIds.length?t.expired:n>0&&n<3?t.short:
-            canRefresh?t.choose+' · '+t.lockHint:t.pickOne));
+        if(this.reel.show(c,this.frame.roster.units,this.height,this.prefs,canRefresh))
+            this.send('offerSound',{key:'open'});
+        const selectedCard=c.candidates.find(card=>card.id===c.selected[c.selected.length-1]);
+        const info=selectedCard?offerCopy(selectedCard)[3]:this.feedback||
+            (c.invalidatedIds.length?t.expired:n>0&&n<3?t.short:canRefresh?t.lockHint:'');
         c.candidates.forEach((card,i)=>{
-            const x=195+(i-(n-1)/2)*114, y=-198+offset;
+            const x=195+(i-(n-1)/2)*126;
             const selected=c.selected.includes(card.id),locked=c.locked.includes(card.id);
             const canLock=locked||c.locked.length<2;
-            this.offer(card,x,y,selected);
             if(selected||c.selected.length<limit){
-                this.targets.push({x,y:y+127,w:108,h:254,run:()=>choice('select',card.id)});
+                this.targets.push({x,y:canRefresh?-32:-13,w:120,h:canRefresh?207:248,run:()=>{
+                    this.send('offerSound',{key:'pick'});
+                    choice('select',card.id);
+                }});
             }
             if(!canRefresh)return;
-            plate(this.g,x-48,66,96,42,locked?'primary':canLock?'soft':'dim',11);
-            this.image('padlock',x-20,86,1);
-            this.text(x+10,86,14,locked?t.unlock:canLock?t.lock:t.full,locked?ink:cream);
-            if(canLock)this.targets.push({x,y:87,w:100,h:48,run:()=>choice('lock',card.id)});
+            plate(this.g,x-48,89,96,42,locked?'primary':canLock?'soft':'dim',11);
+            this.image('padlock',x-20,109,1);
+            this.text(x+10,109,14,locked?t.unlock:canLock?t.lock:t.full,locked?ink:cream);
+            if(canLock)this.targets.push({x,y:110,w:100,h:48,run:()=>choice('lock',card.id)});
         });
-        if(!n)this.text(195,-42+offset,15,t.unavailable);
+        if(!n)this.text(195,-20,17,t.unavailable);
+        if(info)this.text(195,canRefresh?205:143,info.length>23?13:14,info,cream);
+        const defer=()=>choice('defer');
+        const confirm=!c.selected.length?undefined:()=>{
+            if(c.doubleEntitled&&c.selected.length===1&&n>1)this.open('single');
+            else accept();
+        };
+        if(!canRefresh){
+            this.cancel=defer;
+            this.text(195,237,14,t.deferOffer,'#FFE6B0');
+            this.targets.push({x:195,y:237,w:122,h:46,run:defer});
+            if(confirm)this.targets.push({x:195,y:180,w:164,h:48,run:confirm});
+            return;
+        }
         if(c.doubleEntitled){
             const reason=c.refreshReason;
-            this.button(195,148,324,!reason?t.refresh:reason==='no_replaceable_slot'?t.unlockFirst:t.noOther,
+            this.button(195,161,324,!reason?t.refresh:reason==='no_replaceable_slot'?t.unlockFirst:t.noOther,
                 reason?undefined:()=>choice('refresh'));
         }else if(canRefresh){
-            this.button(195,148,324,t.upgrade,()=>this.send('beginChoiceAd',{choiceId:c.id}));
+            this.button(195,161,324,t.upgrade,()=>this.send('beginChoiceAd',{choiceId:c.id}));
         }
-        this.text(canRefresh?111:195,199-offset,16,t.selected(c.selected.length,limit),gold);
-        if(canRefresh)this.text(279,199,16,t.locked(c.locked.length));
-        this.pair(255-offset,t.defer,t.confirm,()=>choice('defer'),!c.selected.length?undefined:()=>{
-            if(c.doubleEntitled && c.selected.length===1 && n>1)this.open('single');
-            else choice('confirm');
-        });
+        this.text(111,234,16,t.selected(c.selected.length,limit),gold);
+        this.text(279,234,16,t.locked(c.locked.length));
+        this.pair(278,t.defer,t.confirm,defer,confirm);
     }
     private pause():void {
         const daily=this.frame.daily;

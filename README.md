@@ -2,6 +2,12 @@
 
 竖屏五神守城游戏。召唤神灵，合成同神同阶的角色，在战斗中选择强化，守住城墙和神像。
 
+## 五神赐福
+
+本次更新加入风卷、水宠破浪和爪击、冰凤凰、冰晶球与霜环。翻牌从金色法阵展开，确认后所选牌飞向阵位。多发普攻分头索敌，只有一个目标时保留原普攻威力。首次学习一级核心技能后，优先出手的神灵只需准备 0.6 秒。
+
+[多发普攻与技能首发](design/quick-specs/split-attack-2026-12-30.md) · [翻牌操作](design/ux/blessing-reel.md)
+
 ## 五神战技
 
 五神从手掌或杖尖发射，双弹分路，冰弹贯穿后继续飞行。战斗使用项目样片的绘制代码和分轨素材，按真实目标、技能和命中播放。三连天雷逐击发声，火龙分出场和首击两个阶段。
@@ -36,7 +42,7 @@
 
 ```powershell
 node --test --test-concurrency=2 tests/t2/*.test.mjs tests/m2/*.test.mjs tests/m3/*.test.mjs tests/m4/*.test.mjs tests/m5/*.test.mjs
-$env:M2_DELIVERY = 'm5reel'
+$env:M2_DELIVERY = 'm5trio'
 node tools/m2/build.mjs web-mobile
 node tools/m2/offline.cjs
 node tools/m2/offline.cjs --check
@@ -58,6 +64,8 @@ python tools/m5/pocket-sound.py --check
 python tools/m5/reel-audio.py --check
 node tools/m5/reel-strokes.cjs --check
 node tools/m5/reel-special.cjs --check
+node tools/m5/reel-cards.cjs --check
+node tools/m5/trio-vfx.cjs --check
 ```
 
-运行时包使用本地账户，不包含平台登录凭据。离线试玩文件由构建命令生成到 production/technical/m5reel-2026-12-30。通过素材检查后，如需实际写回图集与音频，可在对应脚本中使用 --write 选项。
+运行时包使用本地账户，不包含平台登录凭据。离线试玩文件由构建命令生成到 production/technical/m5trio-2026-12-30。通过素材检查后，如需实际写回图集与音频，可在对应脚本中使用 --write 选项。

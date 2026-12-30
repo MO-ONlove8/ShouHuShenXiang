@@ -445,6 +445,7 @@ export class PlayHud {
             }
         }
         this.guide(f,sel,tier,firstStage,tierChanged);
+        this.hint.node.active=f.phase!=='choices';
         const sig=[f.wall.hp,f.xp,f.pendingChoices,f.coins,buttonText,r.capacity,sel?.id,...f.progression.acquired,...active.map((a:any)=>a.id),...r.units.map((u:any)=>u.id)].join('/');
         if(this.signature!==sig){
             this.signature=sig;

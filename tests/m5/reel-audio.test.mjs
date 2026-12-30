@@ -7,6 +7,7 @@ import bank from '../../src/creator/assets/resources/audio_bank.json' with {type
 test('five elements keep their own impact variants and critical timbre',()=>{
     for(const god of ['wind','water','fire','ice','thunder']){
         const budget=new VoiceBudget(bank);
+        for(let i=0;i<7;i++)assert.equal(bank.clips['reel_'+god+i].family,'impact_'+god);
         assert.ok(budget.take('reel_'+god+'0',0,0)>=0);
         assert.equal(budget.take('reel_'+god+'1',.94,0),-1);
         assert.ok(budget.take('reel_'+god+'1',.95,0)>=0);
@@ -20,6 +21,12 @@ test('one hit leaves a 385ms gap without suppressing other elements for a full s
     assert.equal(budget.take('reel_ice0',.78,0),-1);
     assert.ok(budget.take('reel_water0',.785,.04)>=0);
     assert.equal(budget.take('reel_crit_fire',1,bank.stale+.01),-1);
+});
+test('a preceding ice hit does not suppress the frost ring announcement',()=>{
+    const budget=new VoiceBudget(bank);
+    assert.ok(budget.take('reel_ice1',21.5835,.0165)>=0);
+    assert.ok(budget.take('reel_frost',21.66,.04)>=0);
+    assert.equal(budget.take('reel_frost',21.73,0),-1);
 });
 test('all three strikes survive storm windup and the final bolt gets the strongest dip',()=>{
     const budget=new VoiceBudget(bank);

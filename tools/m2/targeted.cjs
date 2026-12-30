@@ -113,6 +113,28 @@ module.exports=function targeted(file,source){
     const playerConfig = battle.#daily.playerConfig`);
     }
     if(file==='core/abilities.mjs'){
+        // design/quick-specs/split-attack-2026-12-30.md. Only a confirmed
+        // first unlock can create the short opening timer. onRoster still
+        // owns summons and merges; existing clocks survive upgrades unchanged.
+        replace('  onProgression(now) {\n    this.advanceClocks(now);',`  onProgression(now) {
+    this.advanceClocks(now);
+    const windup = this.config.learned_core_windup_s;
+    const first = new Map();
+    if (windup > 0) {
+      // units is already sorted by spawn order. Preserve the first tie.
+      for (const unit of this.units) {
+        if (this._level(unit.god) !== 1 || this.records.get(unit.id)?.core) continue;
+        const chosen = first.get(unit.god);
+        if (!chosen || unit.tier > chosen.tier) first.set(unit.god, unit);
+      }
+    }`);
+        const unlock='if (!record.core && this._level(unit.god) > 0) record.core = this._newClock(`${unit.id}:core`, this._spec(unit).core.cooldown_s, now);';
+        replace(unlock,`if (!record.core && this._level(unit.god) > 0) {
+        const duration = this._spec(unit).core.cooldown_s, id = unit.id + ':core';
+        record.core = first.get(unit.god)?.id === unit.id
+          ? ReadinessSlot.restore({version:1,id,duration,now,remaining:Math.min(windup,duration),lastConsumedAt:null})
+          : this._newClock(id,duration,now);
+      }`);
         // Freeze the visual aim before the first hit can remove the target.
         // Non-enumerable so snapshots and deterministic replay data stay unchanged.
         const fire="instance.direction = direction(instance.origin, target.position);";
@@ -124,6 +146,23 @@ module.exports=function targeted(file,source){
     const focus=allowFocus && this.runtime.focus;
     const priority=t=>focus && t.originalId===focus.targetId && t.lifeSegmentId===focus.targetLifeSegmentId ? 1 : 0;`);
         replace('.sort((left, right) => distance(origin, left.position)', '.sort((left, right) => priority(right)-priority(left) || distance(origin, left.position)');
+        // Split volleys, 2026-12-30. Rank once at release, including A03. Only
+        // dedicated first targets are exclusive; splash, chains and piercing
+        // still use their own hit rules after that first contact.
+        replace('body, target = this._first(unit), origin = this.runtime.origin(unit),',
+            'body, ranked = this._nearest(unit), origin = this.runtime.origin(unit),');
+        replace('      const heads = cards.thunder_dual ? this._nearest(unit).slice(0, this.config.normal_cards.thunder_dual.chains) : [target];',
+            '      const heads = ranked.slice(0, cards.thunder_dual ? this.config.normal_cards.thunder_dual.chains : 1);');
+        const splitKey="unit.god === 'wind' ? 'wind_multi' : `${unit.god}_dual`";
+        replace(`    const multi = cards[${splitKey}];
+    const count = multi ? this.config.normal_cards[${splitKey}].projectiles : 1;`,
+        `    const key = ${splitKey};
+    const split = cards[key] && this.config.normal_cards[key];
+    const distinct = split && split.distinct_first_targets;
+    const count = !split ? 1 : distinct ? Math.min(ranked.length, split.projectiles) : split.projectiles;
+    const multi = count > 1;`);
+        replace('this._tracking(instance, target, origin, spec.speed_u_s, unit.god);',
+            'this._tracking(instance, ranked[distinct ? index : 0], origin, spec.speed_u_s, unit.god);');
         replace('    const target = this._first(unit);','    const target = unit.god===\'ice\' ? this._nearest(unit,false)[0] : this._first(unit);');
     }
     return source;

@@ -542,6 +542,317 @@
       "group": "dragon_hit",
       "gain": 0.56,
       "duck_db": 3.4
+    },
+    "reel_wind2": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_wind",
+      "duck_db": 0.72
+    },
+    "reel_wind3": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_wind",
+      "duck_db": 0.72
+    },
+    "reel_wind4": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_wind",
+      "duck_db": 0.72
+    },
+    "reel_wind5": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_wind",
+      "duck_db": 0.72
+    },
+    "reel_wind6": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_wind",
+      "duck_db": 0.72
+    },
+    "reel_water2": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_water",
+      "duck_db": 0.72
+    },
+    "reel_water3": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_water",
+      "duck_db": 0.72
+    },
+    "reel_water4": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_water",
+      "duck_db": 0.72
+    },
+    "reel_water5": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_water",
+      "duck_db": 0.72
+    },
+    "reel_water6": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_water",
+      "duck_db": 0.72
+    },
+    "reel_fire2": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_fire",
+      "duck_db": 0.72
+    },
+    "reel_fire3": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_fire",
+      "duck_db": 0.72
+    },
+    "reel_fire4": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_fire",
+      "duck_db": 0.72
+    },
+    "reel_fire5": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_fire",
+      "duck_db": 0.72
+    },
+    "reel_fire6": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_fire",
+      "duck_db": 0.72
+    },
+    "reel_thunder2": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_thunder",
+      "duck_db": 0.72
+    },
+    "reel_thunder3": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_thunder",
+      "duck_db": 0.72
+    },
+    "reel_thunder4": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_thunder",
+      "duck_db": 0.72
+    },
+    "reel_thunder5": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_thunder",
+      "duck_db": 0.72
+    },
+    "reel_thunder6": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_thunder",
+      "duck_db": 0.72
+    },
+    "reel_ice2": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_ice",
+      "duck_db": 0.72
+    },
+    "reel_ice3": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_ice",
+      "duck_db": 0.72
+    },
+    "reel_ice4": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_ice",
+      "duck_db": 0.72
+    },
+    "reel_ice5": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_ice",
+      "duck_db": 0.72
+    },
+    "reel_ice6": {
+      "duration": 0.41,
+      "priority": 4,
+      "gap": 0.385,
+      "group": "impact",
+      "gain": 0.56,
+      "repeat": 0.95,
+      "family": "impact_ice",
+      "duck_db": 0.72
+    },
+    "reel_offer_open": {
+      "duration": 0.82,
+      "priority": 7,
+      "gap": 0.08,
+      "group": "interface",
+      "gain": 0.56
+    },
+    "reel_offer_pick": {
+      "duration": 0.42,
+      "priority": 7,
+      "gap": 0.08,
+      "group": "interface",
+      "gain": 0.56
+    },
+    "reel_offer_confirm": {
+      "duration": 1.21,
+      "priority": 7,
+      "gap": 0.08,
+      "group": "interface",
+      "gain": 0.56
+    },
+    "reel_vortex": {
+      "duration": 1.26,
+      "priority": 6,
+      "gap": 0.72,
+      "group": "core",
+      "gain": 0.56,
+      "duck_db": 2.6
+    },
+    "reel_tide": {
+      "duration": 1.26,
+      "priority": 6,
+      "gap": 0.72,
+      "group": "core",
+      "gain": 0.56,
+      "duck_db": 2.6
+    },
+    "reel_claw": {
+      "duration": 0.39,
+      "priority": 5,
+      "gap": 0.48,
+      "group": "skill",
+      "gain": 0.56,
+      "duck_db": 1.2
+    },
+    "reel_wing": {
+      "duration": 1.26,
+      "priority": 6,
+      "gap": 0.72,
+      "group": "core",
+      "gain": 0.56,
+      "duck_db": 2.6
+    },
+    "reel_frost": {
+      "duration": 1.26,
+      "priority": 6,
+      "gap": 0.72,
+      "group": "frost",
+      "gain": 0.56,
+      "duck_db": 2.6
     }
   },
   "holds": {
@@ -601,6 +912,10 @@
       "lift": 0.37,
       "critical": 0.28,
       "skill": 0.35
+    },
+    "frost": {
+      "impact": 0.38,
+      "lift": 0.25
     }
   }
 }

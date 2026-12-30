@@ -5,14 +5,14 @@ import type {BattleSound} from './BattleSound';
 type Point={x:number;y:number};
 type Projectile={id:string;kind:string;bornAt:number;position:Point;facing?:Point;direction?:Point};
 type Flight={slot:number;god:string;at:number;source:string;split:number;stamp:number;
-    shot?:Projectile;target?:Point;lift:number;speed:number;span:number};
+    shot?:Projectile;target?:Point;lift:number;speed:number;span:number;led:boolean};
 type Storm={id:string;center:Point;strikeTimes:number[];next:number};
 type Sprites={draw(...args:Parameters<Piece['put']>):void;end():void};
 const clamp=(u:number)=>Math.min(1,Math.max(0,u));
 const deg=180/Math.PI;
-const trails:Record<string,string>={},heads:Record<string,string>={};
+const trails:Record<string,string[]>={},heads:Record<string,string>={};
 for(const g of ['fire','ice','water','wind']){
-    trails[g]='reel_trail_'+g;heads[g]='reel_head_'+g;
+    trails[g]=['reel_tail_'+g,'reel_ribbon_'+g,'reel_trail_'+g];heads[g]='reel_head_'+g;
 }
 
 /** Event-driven presentation of the pocket reel. Never send a command or compute a hit here.
@@ -37,7 +37,7 @@ export class ReelFlight {
                 other.split=-1;split=1;break;
             }
         }
-        this.flying.set(id,{slot,god,at,source,split,stamp:0,lift:20,speed:0,span:0});
+        this.flying.set(id,{slot,god,at,source,split,stamp:0,lift:20,speed:0,span:0,led:false});
     }
     sync(f:any,field:any,actors:Map<string,any>):void{
         const now=this.clock=f.now,stamp=++this.stamp;
@@ -54,6 +54,11 @@ export class ReelFlight {
                 launch.lift=target.boss?57:20;
                 const left=Math.hypot(to.x-a.position.x,to.y-a.position.y)/launch.speed;
                 launch.span=Math.max(.01,now-a.bornAt+left);
+                // Reel peak = contact -113ms, including 90ms lift and 18ms impact pre-roll.
+                if(!launch.led&&a.kind===launch.god&&left<=.21){
+                    launch.led=true;
+                    this.audio.approach(launch.god,now);
+                }
             }
         }
         for(const [id,flight] of this.flying)if(flight.stamp!==stamp)this.flying.delete(id);
@@ -113,31 +118,43 @@ export class ReelFlight {
                 continue;
             }
             if(!heads[f.god])continue;
-            let x=px,y=py-f.lift,dx=vx*3.14,dy=-vy*unit,len=0;
+            const frame=quiet?0:age*30%6,scale=a.kind==='gust'?1.55:1;
+            let x=px,y=py-f.lift,dx=vx*3.14,dy=-vy*unit;
             if(f.target){
                 const ex=28+3.14*f.target.x,ey=ground-f.target.y*unit-f.lift;
-                const p=clamp(age/f.span),back=clamp((age-.145)/f.span);
-                const curve=f.split?f.split*32:(ex-sx)*.086+(f.god==='water'?-13:13);
+                const p=clamp(age/f.span),back=clamp((age-(quiet?.07:.145))/f.span);
+                const curve=(ex-sx)*.086+(f.split?f.split*17:f.god==='water'?-13:13);
                 const lift=f.god==='water'?29:0;
-                const bend=Math.sin(Math.PI*p),prev=Math.sin(Math.PI*back);
+                const bend=Math.sin(Math.PI*p),prev=Math.sin(Math.PI*(p-.03));
                 x=sx+(ex-sx)*p+curve*bend;y=sy+(ey-sy)*p-lift*bend;
-                dx=(ex-sx)*(p-back)+curve*(bend-prev);
-                dy=(ey-sy)*(p-back)-lift*(bend-prev);
-                len=Math.hypot(dx,dy);
-                if(len<.01){dx=ex-sx;dy=ey-sy;}
+                dx=(ex-sx)*.03+curve*(bend-prev);
+                dy=(ey-sy)*.03-lift*(bend-prev);
+                // Three contiguous sections of the original tapered ribbon follow
+                // the last 145 ms of the curve. Draw the head on its own tangent.
+                let lastX=sx+(ex-sx)*back+curve*Math.sin(Math.PI*back);
+                let lastY=sy+(ey-sy)*back-lift*Math.sin(Math.PI*back);
+                for(let j=0;j<3;j++){
+                    const u=back+(p-back)*(j+1)/3,arc=Math.sin(Math.PI*u);
+                    const X=sx+(ex-sx)*u+curve*arc,Y=sy+(ey-sy)*u-lift*arc;
+                    this.ribbon(f.god,j,frame,X,Y,X-lastX,Y-lastY,scale,quiet);
+                    lastX=X;lastY=Y;
+                }
             }else{
                 // Free travel after ice pierces its first target follows the real segment.
                 // continueIce keeps the ID but resets bornAt at first contact.
                 const inset=a.kind==='ice_continuation'?0:clamp(1-age/.16);
                 x+=(sx-x)*inset;y+=(sy-y)*inset;
-                len=Math.min(age,.145)*f.speed*Math.hypot(dx,dy);
+                const part=Math.min(age,quiet?.07:.145)*f.speed/3;
+                for(let j=0;j<3;j++)this.ribbon(f.god,j,frame,x-(2-j)*part*dx,y-(2-j)*part*dy,part*dx,part*dy,scale,quiet);
             }
-            const angle=-Math.atan2(dy,dx)*deg,frame=quiet?0:age*30%6;
-            const scale=a.kind==='gust'?1.42:1;
-            if(len>1)this.shots.draw(trails[f.god],frame,x,y,Math.min(2.35,len/79)*(quiet?.5:1),scale,angle,quiet?.45:.95);
-            this.shots.draw(heads[f.god],frame,x,y,scale,scale,angle);
+            this.shots.draw(heads[f.god],frame,x,y,scale,scale,-Math.atan2(dy,dx)*deg);
         }
         this.shots.end();this.sky.end();
         return quiet?0:dim;
+    }
+    private ribbon(god:string,index:number,frame:number,x:number,y:number,dx:number,dy:number,size:number,quiet:boolean):void{
+        const length=Math.hypot(dx,dy);
+        if(length>.4)this.shots.draw(trails[god][index],frame,x,y,(length+.4)/52.5,size,
+            -Math.atan2(dy,dx)*deg,quiet?.44:1);
     }
 }

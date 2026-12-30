@@ -67,6 +67,7 @@ export class CombatStage {
     private swings=new Map<string,number>();
     private steps=new Map<string,number>();
     private effects:Burst[]=[];
+    private frostEnds=new Map<string,number>();
     private serial=0;
     private castle=0;
     private x(p:Point){return 28+3.14*p.x;}
@@ -90,7 +91,7 @@ export class CombatStage {
         this.fireTime=0;
         this.firePool.end();
         this.arcs.reset();this.cursor=0;this.units.clear();this.motions.clear();this.struck.clear();this.poses.clear();this.changed.clear();
-        this.swings.clear();this.steps.clear();this.effects.length=0;this.castle=0;
+        this.swings.clear();this.steps.clear();this.effects.length=0;this.frostEnds.clear();this.castle=0;
         this.damage.clear();this.hud.reset();
     }
     layout(h:number,viewWidth=390,viewHeight=h):void {
@@ -154,7 +155,10 @@ export class CombatStage {
                     if(pet)this.burst('splash',pet.position,t,.35);
                     this.emit('exit',t,now);
                 }else if(a.kind==='pet-attack'){
-                    this.poses.set(a.petId,t);this.emit('slap',t,now);
+                    this.poses.set(a.petId,t);
+                    const prey=lookup(a.targetId);
+                    if(prey)this.burst('reel_claw',prey.position,t,.42,quiet?.57:1,prey.boss?55:20);
+                    this.emit('reel_claw',t,now);
                 }else if(a.kind==='wall-projectile'||a.kind==='pet-projectile'){
                     this.poses.set(a.enemyId,t);this.emit(u?.type==='tide_thunder'?'foe_tide_thunder':'toss',t,now);
                 }else if(a.kind==='wall-damage'||a.kind==='pet-hit'){
@@ -190,6 +194,11 @@ export class CombatStage {
         let side=pet&&this.units.get(u.targetId)?.position.x<p.x?-1:1;
         if(pet){
             key='waterpet';
+            const emerged=now-u.bornAt;
+            if(emerged>=0&&emerged<.8){
+                this.ground.draw('reel_tide',emerged*20,x,y,.94,.94,0,quiet?.55:1);
+                if(!quiet)offset=9*Math.sin(Math.PI*emerged/.8);
+            }
             pose=now-u.bornAt<.38?(now-u.bornAt)*28:prep>=0?31+prep*8:age<.23?39+age*21:
                 distance>.01?11+walk%1*10:21+now*10%10;
         }else if(frames){
@@ -320,14 +329,25 @@ export class CombatStage {
         this.scratch=this.units;
         this.scratch.clear();
         this.units=current;
+        for(const [id,end] of this.frostEnds)if(now>end+.72)this.frostEnds.delete(id);
         for(const z of f.zones){
             const x=this.x(z.center??z.origin),y=this.y(z.center??z.origin),age=now-z.bornAt;
             if(z.kind==='fire_beam')this.startFire(z);
             else if(z.kind==='thunder')continue;
             else if(z.kind.endsWith('vortex')){
-                this.fx.draw('vortex',age*20%48,x,y,.85,.85,0,quiet?.55:.9);
-                if(z.kind==='fire_vortex')this.fx.draw('ignite',age*20%8,x,y,.8,.8,0,.73);
-            }else this.fx.draw(z.kind==='frost_warning'?'frost':'warning',age*24,x,y,.72,.72);
+                const fade=clamp(age/.18)*clamp((z.endAt-now)/.18);
+                const radius=z.radius??8;
+                const size=(radius>=10?1:.84)*(quiet?.83:.92+.08*fade);
+                this.fx.draw('reel_wind',age*(quiet?10:24)%16,x,y,size,size,0,fade*(quiet?.55:.96));
+                if(z.kind==='fire_vortex')this.fx.draw('ignite',age*20%8,x,y-25,size,size,0,.73);
+            }else if(z.kind==='frost_warning'){
+                this.fx.draw('frost',age*24,x,y,.72,.72,0,quiet?.56:.84);
+                // Queue once at the warning's actual end, including a whiff.
+                if(!this.frostEnds.has(z.id)){
+                    this.frostEnds.set(z.id,z.endAt);
+                    this.burst('reel_frost',z.center,z.endAt,.72,quiet?.56:.83);
+                }
+            }else this.fx.draw('warning',age*24,x,y,.72,.72);
         }
         // At 120 Hz the fixed-step remainder can be a few ulps below zero.
         this.animateFire(now+Math.max(0,residual),quiet);
@@ -347,14 +367,17 @@ export class CombatStage {
             if(a.kind==='phoenix'||a.kind==='ice_ball'){
                 // D356. The same ice skill has two distinct carriers. Use actual
                 // centerline and level width. No ordinary ice shot behind either.
-                const phase=quiet?0:(age*(a.kind==='phoenix'?25:19))%16;
+                const phase=age*(quiet?8:24);
                 const width=2*a.halfWidth;
                 const center=this.y(a.position);
                 if(a.kind==='phoenix'){
-                    const size=width/20;
-                    this.fx.draw('crystalWing',phase,x,center,size,size,angle);
-                    if(a.synergy==='thunder_phoenix')this.fx.draw('chargedWing',phase,x,center,size,size,angle);
-                }else this.fx.draw('iceOrb',phase,x,center,width/9,width/9,angle);
+                    const size=(width>=16?1:.82)*(.65+.35*clamp(age/.19));
+                    this.fx.draw('reel_phoenix',phase%16,x,center,size,size,angle,quiet?.68:1);
+                    if(a.synergy==='thunder_phoenix')this.fx.draw('chargedWing',phase%16,x,center,size*1.7,size*1.7,angle);
+                }else{
+                    const size=width/9;
+                    this.fx.draw('reel_orb',phase%12,x,center,size,size,angle,quiet?.7:1);
+                }
                 continue;
             }
             if(a.kind.startsWith('enemy_')){
@@ -369,6 +392,7 @@ export class CombatStage {
         for(const e of this.effects){
             if(!(now-e.at<e.duration))continue;
             this.effects[alive++]=e;
+            if(now<e.at)continue;
             const frame=(now-e.at)/e.duration*this.art.sheets[e.key].count;
             this.fx.draw(e.key,frame,this.x(e.pos),this.y(e.pos)-e.lift,e.size,e.size,0,quiet?.55:1);
         }

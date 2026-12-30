@@ -1,10 +1,11 @@
 // Dense-layout QA only. A disposable frame tests all 14 cells, including corners of
 // row 2. It is drawn in memory without changing roster/economy/ads or save data.
-const reel=process.env.M2_DELIVERY==='m5reel';
-process.env.M2_DELIVERY=reel?'m5reel':'m5pocket';
+const trio=process.env.M2_DELIVERY==='m5trio';
+const reel=trio||process.env.M2_DELIVERY==='m5reel';
+process.env.M2_DELIVERY=trio?'m5trio':reel?'m5reel':'m5pocket';
 const path=require('node:path'),assert=require('node:assert/strict');
 const {run}=require('../m2/play.cjs');
-const out=path.resolve(__dirname,reel?'../../production/technical/reel-check':'../../production/ui/pocket-court-2026-12-30/check');
+const out=path.resolve(__dirname,trio?'../../production/technical/trio-check':reel?'../../production/technical/reel-check':'../../production/ui/pocket-court-2026-12-30/check');
 require('node:fs').mkdirSync(out,{recursive:true});
 run(async open=>{
   for(const [w,h] of [[390,844],[360,640]]){

@@ -3,8 +3,8 @@ import { StageArt, layer } from './StageArt';
 import { VoiceBudget } from './VoiceBudget';
 import type { Cue } from './Rehearsal';
 
-const core:Record<string,string>={wind:'vortex',water:'birth',fire:'reel_roar',ice:'cast_ice',thunder:'reel_storm'};
-const innate:Record<string,string>={water:'bless',fire:'beam'};
+const core:Record<string,string>={wind:'reel_vortex',water:'reel_tide',fire:'reel_roar',ice:'reel_wing',thunder:'reel_storm'};
+const innate:Record<string,string>={water:'bless',fire:'beam',ice:'reel_frost'};
 const lift:Record<string,string>={wind:'reel_lift_wind',fire:'reel_lift_fire',ice:'reel_lift_ice',thunder:'reel_lift_thunder'};
 const bolts=['reel_bolt0','reel_bolt1','reel_bolt2'];
 
@@ -30,6 +30,8 @@ export class BattleSound {
     private best=-1;
     private closed=false;
     private enabled=false;
+    private inOffer=false;
+    private readonly offerKeys=['reel_offer_open','reel_offer_pick','reel_offer_confirm'];
     constructor(private parent:Node){
         this.music=this.source('Music');
     }
@@ -62,10 +64,19 @@ export class BattleSound {
         if(!this.closed)this.music.clip=music;
     }
     /** D350. Example: sync(true,false) keeps musical time through a combat pause. */
-    sync(musicOn:boolean,combatOn:boolean):void{
+    sync(musicOn:boolean,combatOn:boolean,choosing=false):void{
         if(this.closed)return;
         if(!combatOn)this.stopEffects();
         this.enabled=combatOn;
+        const wasChoosing=this.inOffer;
+        this.inOffer=musicOn&&choosing;
+        if(!musicOn||wasChoosing&&!this.inOffer){
+            for(const key of this.offerKeys){
+                if(!musicOn||key!=='reel_offer_confirm')this.sources[key]?.stop();
+            }
+            if(this.budget)this.music.volume=this.budget.bank.music;
+        }
+        if(this.inOffer&&this.budget)this.music.volume=this.budget.bank.music*.708;
         if(!this.music.clip)return;
         // Pause immediately. Collapse rapid off/on changes until the old pause drains.
         const changed=this.musicWanted!==musicOn;
@@ -76,6 +87,14 @@ export class BattleSound {
                 this.musicTimer=setTimeout(this.resumeMusic,0);
             }
         }else if(this.musicTimer===undefined&&!this.music.playing)this.music.play();
+    }
+    /** The hand animates while simulation time is frozen. Example: offerCue('pick'). */
+    offerCue(key:'open'|'pick'|'confirm'):void{
+        if(!this.inOffer||this.closed||!this.budget)return;
+        const s=this.sources['reel_offer_'+key];
+        if(!s)return;
+        this.music.volume=this.budget.bank.music*(key==='confirm'?.575:.708);
+        s.play();
     }
     private readonly resumeMusic=():void=>{
         this.musicTimer=undefined;
@@ -122,8 +141,13 @@ export class BattleSound {
             this.dragons.set(id,t);
         }
         // Water has no lift in the film. A missed projectile never creates an impact.
-        const name=role==='core'?core[god]:role==='innate'?innate[god]??lift[god]:lift[god];
+        const name=role==='core'?core[god]:role==='innate'?innate[god]??lift[god]:
+            god==='thunder'?lift[god]:undefined;
         if(name)this.offer(name,role,t,now);
+    }
+    /** The projectile is close enough for its lift transient to lead the contact. */
+    approach(god:string,now:number):void{
+        if(lift[god])this.offer(lift[god],'body',now,now);
     }
     /** Example: hit(e.element,e.critical,e.at,now,e.attackId) after a resolved damaging contact. */
     hit(god:string,critical:boolean,t:number,now:number,attackId?:string):void{
@@ -165,7 +189,7 @@ export class BattleSound {
         const slot=this.budget.take(e.sound,e.t,now-e.t,e.kind);
         if(slot<0){this.duck(now,0);return;}
         const clip=this.budget.bank.clips[e.sound];
-        if(clip.group==='impact')this.nextImpact[e.kind]=1-(this.nextImpact[e.kind]??0);
+        if(clip.group==='impact')this.nextImpact[e.kind]=((this.nextImpact[e.kind]??0)+1)%7;
         this.duck(now,clip.duck_db??0);
         this.play(slot,e);
     }
@@ -228,6 +252,7 @@ export class BattleSound {
         this.resetAttacks();
         this.music.stop();
         this.music.clip=null;
+        for(const key of this.offerKeys)this.sources[key]?.stop();
         for(const key in this.sources)this.sources[key].clip=null;
     }
 }

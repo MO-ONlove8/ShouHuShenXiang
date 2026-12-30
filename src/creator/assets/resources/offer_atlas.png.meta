@@ -1,0 +1,134 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "f1a24600-d354-4b82-b998-e63bdea67294",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "uuid": "f1a24600-d354-4b82-b998-e63bdea67294@6c48a",
+      "displayName": "offer_atlas",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "imageUuidOrDatabaseUri": "f1a24600-d354-4b82-b998-e63bdea67294",
+        "isUuid": true,
+        "visible": false,
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "uuid": "f1a24600-d354-4b82-b998-e63bdea67294@f9941",
+      "displayName": "offer_atlas",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": -23.5,
+        "offsetY": 0,
+        "trimX": 2,
+        "trimY": 2,
+        "width": 1449,
+        "height": 1440,
+        "rawWidth": 1500,
+        "rawHeight": 1444,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "vertices": {
+          "rawPosition": [
+            -724.5,
+            -720,
+            0,
+            724.5,
+            -720,
+            0,
+            -724.5,
+            720,
+            0,
+            724.5,
+            720,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            2,
+            1442,
+            1451,
+            1442,
+            2,
+            2,
+            1451,
+            2
+          ],
+          "nuv": [
+            0.0013333333333333333,
+            0.0013850415512465374,
+            0.9673333333333334,
+            0.0013850415512465374,
+            0.0013333333333333333,
+            0.9986149584487535,
+            0.9673333333333334,
+            0.9986149584487535
+          ],
+          "minPos": [
+            -724.5,
+            -720,
+            0
+          ],
+          "maxPos": [
+            724.5,
+            720,
+            0
+          ]
+        },
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "f1a24600-d354-4b82-b998-e63bdea67294@6c48a",
+        "atlasUuid": "",
+        "trimType": "auto"
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "type": "sprite-frame",
+    "fixAlphaTransparencyArtifacts": false,
+    "hasAlpha": true,
+    "redirect": "f1a24600-d354-4b82-b998-e63bdea67294@6c48a"
+  }
+}
